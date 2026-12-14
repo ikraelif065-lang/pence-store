@@ -12,22 +12,22 @@ Bu sənəd siteyi internətə çıxarmaq üçün addımları göstərir.
 Sayt kodu GitHub-a yüklənməlidir — Railway oradan oxuyur.
 
 ```
-github.com → Sign up (pulsuz)
+github.com → New repository → ad: pence-store → Create
 ```
 
-Sonra bu qovluğu repo kimi yüklə:
+Sonra bu qovluqda (git artıq hazırdır, commit edilib):
 
 ```powershell
 cd "C:\Users\V-TECH\Documents\Varsayılan Proje\pence-store"
-git init
-git add .
-git commit -m "Pəncə store"
-git branch -M main
+
+# GitHub-da yaratdığın repo-nun linkini yaz:
 git remote add origin https://github.com/SENIN_ADIN/pence-store.git
+git branch -M main
 git push -u origin main
 ```
 
-> `ADMIN_TOKEN` və `CJ_API_KEY` `.env`-dədir və `.gitignore`-dadır — güvənlidir.
+> `ADMIN_TOKEN` və `CJ_API_KEY` `.env`-dədir və `.gitignore`-dadır — GitHub-a **getmir**.
+> Yoxlamaq üçün: `git ls-files | findstr env` → yalnız `.env.example` görünməlidir.
 
 ---
 
