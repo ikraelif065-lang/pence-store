@@ -1,0 +1,29 @@
+{
+  "name": "pence-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pəncə — CJ Dropshipping avtomatik sifariş sistemi",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/cj.js && node --check src/store.js && node --check src/catalog.js",
+    "images:fetch": "node scripts/fetch-images.js",
+    "images:download": "node scripts/download-images.js",
+    "images:optimize": "node scripts/optimize-images.js",
+    "videos:fetch": "node scripts/fetch-videos.js",
+    "videos:download": "node scripts/download-videos.js",
+    "ads:build": "node scripts/build-ads.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

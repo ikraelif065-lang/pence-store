@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fountain",
+    "name": "Axan Su Fontanı",
+    "cjVid": "2602030646461611000",
+    "price": 45,
+    "old": 59,
+    "cost": 6.97,
+    "weight": 140,
+    "shipDays": "45-90",
+    "note": "CJ$1.74 + kargo$5.23 = $6.97 → 11.8₼ maya"
+  },
+  {
+    "id": "glove",
+    "name": "Tük Təmizləyici Əlcək",
+    "cjVid": "2503191148021601500",
+    "price": 19,
+    "old": 25,
+    "cost": 2.74,
+    "weight": 40,
+    "shipDays": "12-50",
+    "note": "CJ$0.64 + kargo$2.10 = $2.74 → 4.7₼ maya"
+  },
+  {
+    "id": "ball",
+    "name": "Pəncə Aktiv Top",
+    "cjVid": "2409030737241626400",
+    "price": 29,
+    "old": 39,
+    "cost": 4.16,
+    "weight": 68,
+    "shipDays": "45-90",
+    "note": "CJ$0.95 + kargo$3.21 = $4.16 → 7.1₼ maya"
+  },
+  {
+    "id": "brush",
+    "name": "Tükləmə Fırçası",
+    "cjVid": "1803019858301833216",
+    "price": 25,
+    "old": 32,
+    "cost": 5.25,
+    "weight": 81,
+    "shipDays": "12-50",
+    "note": "CJ$2.14 + kargo$3.11 = $5.25 → 8.9₼ maya"
+  },
+  {
+    "id": "clipper",
+    "name": "Dırnaq Qayçısı",
+    "cjVid": "1681560433485946880",
+    "price": 15,
+    "old": 22,
+    "cost": 2.19,
+    "weight": 25,
+    "shipDays": "12-50",
+    "note": "CJ$0.46 + kargo$1.73 = $2.19 → 3.7₼ maya"
+  },
+  {
+    "id": "sisal",
+    "name": "Dönən Oyuncaq Platforması",
+    "cjVid": "1838095334976147456",
+    "price": 35,
+    "old": 45,
+    "cost": 8.17,
+    "weight": 200,
+    "shipDays": "12-50",
+    "note": "CJ$2.15 + kargo$6.02 = $8.17 → 13.9₼ maya"
+  }
+]

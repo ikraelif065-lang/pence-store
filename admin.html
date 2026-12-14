@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Pəncə — İdarəetmə paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#146C54; --green-dark:#0E4E3C; --green-soft:#E4F0EB;
+    --cream:#FBF7F0; --surface:#FFFDF8; --ink:#1E2A26; --muted:#68786F;
+    --line:#E4DED2; --amber:#F2A93B; --amber-soft:#FCEFD8;
+    --red:#B0402B; --red-soft:#FBEAE6; --blue:#2E5C8A; --blue-soft:#E7EFF7;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0;font-weight:600;letter-spacing:-.01em}
+  button,input,select{font-family:inherit;font-size:.92rem}
+  button{cursor:pointer}
+  :focus-visible{outline:2.5px solid var(--green);outline-offset:2px}
+  .hidden{display:none !important}
+
+  /* Login */
+  .login{min-height:100vh;display:grid;place-items:center;padding:1.5rem}
+  .login-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:2rem;width:min(400px,100%);box-shadow:0 24px 60px -32px rgba(20,60,45,.4)}
+  .login-card .brand{display:flex;align-items:center;gap:.5rem;font-family:"Fraunces",serif;font-size:1.5rem;font-weight:700;margin-bottom:.4rem}
+  .login-card .mark{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:#fff}
+  .login-card .mark svg{width:19px;height:19px}
+  .login-card p{color:var(--muted);font-size:.88rem;margin:.2rem 0 1.4rem}
+  .field{display:grid;gap:.35rem;margin-bottom:1rem}
+  .field label{font-size:.8rem;font-weight:700}
+  .field input,.field select{padding:.72rem .85rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(20,108,84,.12)}
+  .btn{border:1.5px solid transparent;border-radius:999px;padding:.72rem 1.3rem;font-weight:700;background:var(--green);color:#fff;transition:background .15s,transform .1s}
+  .btn:hover{background:var(--green-dark)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.wide{width:100%}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--green);color:var(--green);background:transparent}
+  .btn.small{padding:.42rem .8rem;font-size:.8rem}
+  .err{color:var(--red);font-size:.82rem;margin-top:.6rem;min-height:1.2em}
+
+  /* Shell */
+  header.bar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .bar-in{max-width:1200px;margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .bar-in .brand{display:flex;align-items:center;gap:.5rem;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+  .bar-in .mark{width:30px;height:30px;border-radius:9px;background:var(--green);display:grid;place-items:center;color:#fff}
+  .bar-in .mark svg{width:17px;height:17px}
+  .spacer{flex:1}
+  .chips{display:flex;gap:.4rem;flex-wrap:wrap}
+  .chip{font-size:.74rem;font-weight:700;padding:.32rem .62rem;border-radius:999px;background:var(--green-soft);color:var(--green-dark);display:inline-flex;align-items:center;gap:.3rem}
+  .chip.warn{background:var(--amber-soft);color:#8a5a0c}
+  .chip.bad{background:var(--red-soft);color:var(--red)}
+
+  main{max-width:1200px;margin:0 auto;padding:1.4rem 1.25rem 4rem}
+  .tabs{display:flex;gap:.4rem;margin-bottom:1.4rem;border-bottom:1px solid var(--line);padding-bottom:.1rem;flex-wrap:wrap}
+  .tab{background:none;border:none;padding:.6rem .9rem;font-weight:700;font-size:.9rem;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+  .tab[aria-selected="true"]{color:var(--green);border-color:var(--green)}
+  .tab:focus-visible{outline-offset:-2px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.4rem}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+  .stat b{display:block;font-family:"Fraunces",serif;font-size:1.5rem;line-height:1.1}
+  .stat span{font-size:.76rem;color:var(--muted);font-weight:600}
+
+  /* Orders */
+  .order{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.7rem;overflow:hidden}
+  .order-head{display:flex;gap:.8rem;align-items:center;padding:.85rem 1rem;cursor:pointer;flex-wrap:wrap}
+  .order-head:hover{background:var(--cream)}
+  .onum{font-family:"Fraunces",serif;font-weight:700;font-size:.98rem}
+  .odate{font-size:.76rem;color:var(--muted)}
+  .oamount{font-weight:800;font-size:.95rem;margin-left:auto}
+  .status{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:.28rem .55rem;border-radius:999px;white-space:nowrap}
+  .s-new{background:var(--blue-soft);color:var(--blue)}
+  .s-fulfilled{background:var(--green-soft);color:var(--green-dark)}
+  .s-failed{background:var(--red-soft);color:var(--red)}
+  .s-needs_attention{background:var(--amber-soft);color:#8a5a0c}
+  .s-cancelled,.s-delivered{background:#EFEDE6;color:#6b6a63}
+
+  .order-body{padding:0 1rem 1rem;border-top:1px solid var(--line);display:none}
+  .order.open .order-body{display:block}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:.3rem .8rem;font-size:.85rem;margin:.9rem 0}
+  .kv dt{color:var(--muted);font-weight:600}
+  .kv dd{margin:0;word-break:break-word}
+  .items{width:100%;border-collapse:collapse;font-size:.85rem;margin:.4rem 0 .9rem}
+  .items th{text-align:left;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:.35rem 0;border-bottom:1px solid var(--line)}
+  .items td{padding:.4rem 0;border-bottom:1px solid #F1ECE2}
+  .items td.num,.items th.num{text-align:right}
+  .cjbox{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font-size:.8rem;margin-bottom:.8rem}
+  .cjbox b{font-weight:800}
+  .cjerr{color:var(--red);font-weight:600}
+  .cjbox.payok{background:var(--green-soft);border-color:#BFDDD2;color:var(--green-dark);font-weight:700}
+  .cjbox.paywait{background:var(--amber-soft);border-color:#F0DDB8;color:#6b4a10;font-weight:700}
+  .btn.warnbtn{background:var(--amber);color:#3a2a08}
+  .btn.warnbtn:hover{background:#e69a26}
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap}
+  .toolbar{display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap}
+  .toolbar input,.toolbar select{padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:.88rem}
+  .toolbar input{flex:1;min-width:180px}
+  .toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(20,108,84,.12)}
+  .empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+  .empty b{display:block;font-family:"Fraunces",serif;font-size:1.2rem;color:var(--ink);margin-bottom:.3rem}
+
+  /* Catalog */
+  .prod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:.7rem}
+  .prod-top{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .prod-name{font-weight:800}
+  .prod-price{font-family:"Fraunces",serif;font-weight:700}
+  .link-status{font-size:.76rem;font-weight:700;padding:.25rem .55rem;border-radius:999px}
+  .link-status.ok{background:var(--green-soft);color:var(--green-dark)}
+  .link-status.no{background:var(--amber-soft);color:#8a5a0c}
+  .prod-tools{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+  .prod-tools input{padding:.55rem .75rem;border:1.5px solid var(--line);border-radius:10px;min-width:200px}
+
+  .results{display:grid;gap:.5rem;margin-top:.8rem}
+  .res{display:flex;gap:.7rem;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;font-size:.82rem}
+  .res img{width:44px;height:44px;object-fit:cover;border-radius:8px;background:#eee;flex:none}
+  .res .rn{flex:1;min-width:0}
+  .res .rn b{display:block;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .res .rn small{color:var(--muted)}
+  .variants{margin-top:.5rem;display:grid;gap:.35rem}
+  .variant{display:flex;gap:.6rem;align-items:center;font-size:.8rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+  .variant code{font-size:.72rem;color:var(--muted);word-break:break-all}
+  .toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:999px;font-size:.85rem;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.bad{background:var(--red)}
+
+  /* Xəbərdarlıq zolağı */
+  .alert{display:flex;gap:.7rem;align-items:flex-start;border-radius:var(--radius);padding:.85rem 1rem;font-size:.86rem;margin-bottom:1rem;border:1px solid}
+  .alert .ai{font-size:1.1rem;line-height:1.2;flex:none}
+  .alert b{display:block;margin-bottom:.15rem}
+  .alert.warn{background:var(--amber-soft);border-color:#F0DDB8;color:#6b4a10}
+  .alert.bad{background:var(--red-soft);border-color:#F0D2CB;color:#8a3324}
+  .alert.info{background:var(--blue-soft);border-color:#CFDDEB;color:#22496e}
+  .alert a{font-weight:700;text-decoration:underline}
+
+  @media (max-width:820px){
+    .stats{grid-template-columns:1fr 1fr}
+    .kv{grid-template-columns:1fr}
+    .kv dt{margin-top:.4rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div class="login" id="loginView">
+  <form class="login-card" id="loginForm">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.6" cy="9.6" rx="2.05" ry="2.65"/><ellipse cx="12" cy="7.6" rx="2.1" ry="2.8"/><ellipse cx="17.4" cy="9.6" rx="2.05" ry="2.65"/><path d="M12 12.1c3.45 0 6.3 2.55 6.3 5.2 0 2.05-1.65 3.15-3.7 2.8-1.75-.3-3.45-.3-5.2 0-2.05.35-3.7-.75-3.7-2.8 0-2.65 2.85-5.2 6.3-5.2z"/></svg></span> Pəncə</div>
+    <h1 style="font-size:1.3rem;margin-bottom:.3rem">İdarəetmə paneli</h1>
+    <p>Sifarişləri və CJ bağlantılarını buradan idarə edin.</p>
+    <div class="field">
+      <label for="token">Admin şifrəsi</label>
+      <input id="token" type="password" autocomplete="current-password" required />
+    </div>
+    <button class="btn wide" type="submit">Daxil ol</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</div>
+
+<!-- App -->
+<div id="appView" class="hidden">
+  <header class="bar">
+    <div class="bar-in">
+      <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.6" cy="9.6" rx="2.05" ry="2.65"/><ellipse cx="12" cy="7.6" rx="2.1" ry="2.8"/><ellipse cx="17.4" cy="9.6" rx="2.05" ry="2.65"/><path d="M12 12.1c3.45 0 6.3 2.55 6.3 5.2 0 2.05-1.65 3.15-3.7 2.8-1.75-.3-3.45-.3-5.2 0-2.05.35-3.7-.75-3.7-2.8 0-2.65 2.85-5.2 6.3-5.2z"/></svg></span> Pəncə</div>
+      <div class="chips" id="healthChips"></div>
+      <div class="spacer"></div>
+      <button class="btn ghost small" id="refreshBtn">Yenilə</button>
+      <button class="btn ghost small" id="logoutBtn">Çıxış</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="alertBar"></div>
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabOrders" aria-selected="true" aria-controls="panelOrders">Sifarişlər</button>
+      <button class="tab" role="tab" id="tabCatalog" aria-selected="false" aria-controls="panelCatalog">Məhsullar və CJ</button>
+    </div>
+
+    <section id="panelOrders" role="tabpanel" aria-labelledby="tabOrders">
+      <div class="toolbar">
+        <input type="search" id="orderSearch" placeholder="Axtar: sifariş no, ad, telefon…" aria-label="Sifarişlərdə axtar" />
+        <select id="orderFilter" aria-label="Statusa görə süz">
+          <option value="">Hamısı</option>
+          <option value="new">Yeni</option>
+          <option value="needs_attention">Diqqət</option>
+          <option value="fulfilled">Göndərildi</option>
+          <option value="delivered">Çatdırıldı</option>
+          <option value="failed">Uğursuz</option>
+          <option value="cancelled">Ləğv</option>
+        </select>
+        <select id="payFilter" aria-label="Ödənişə görə süz">
+          <option value="">Ödəniş: hamısı</option>
+          <option value="unpaid">Ödənilməmiş</option>
+          <option value="paid">Ödənilmiş</option>
+        </select>
+        <button class="btn ghost small" id="exportBtn" type="button">CSV yüklə</button>
+      </div>
+      <div id="ordersList"></div>
+    </section>
+    <section id="panelCatalog" role="tabpanel" aria-labelledby="tabCatalog" class="hidden">
+      <p style="color:var(--muted);font-size:.88rem;margin:0 0 1rem">Hər məhsulu CJ-də axtarıb variantını (vid) bağlayın. Bağlanmayan məhsul sifarişi CJ-ə göndərilmir.</p>
+      <div id="catalogList"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const TOKEN_KEY = "pence_admin_token";
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  let token = localStorage.getItem(TOKEN_KEY) || "";
+  let orders = [];
+  let catalog = [];
+
+  const STATUS_LABEL = {
+    new: "Yeni",
+    fulfilled: "Göndərildi",
+    failed: "Uğursuz",
+    needs_attention: "Diqqət",
+    cancelled: "Ləğv",
+    delivered: "Çatdırıldı",
+    sandbox: "Test"
+  };
+
+  function toast(msg, bad = false) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.toggle("bad", bad);
+    el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  async function api(path, { method = "GET", body } = {}) {
+    const res = await fetch(path, {
+      method,
+      headers: { "Content-Type": "application/json", "x-admin-token": token },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.ok === false) {
+      throw new Error(json.error || `Xəta (${res.status})`);
+    }
+    return json;
+  }
+
+  /* ── Login ── */
+  $("#loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const candidate = $("#token").value.trim();
+    $("#loginErr").textContent = "";
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: candidate })
+      });
+      if (!res.ok) {
+        $("#loginErr").textContent = "Şifrə yanlışdır";
+        return;
+      }
+      token = candidate;
+      localStorage.setItem(TOKEN_KEY, token);
+      start();
+    } catch {
+      $("#loginErr").textContent = "Serverə qoşulmaq alınmadı";
+    }
+  });
+
+  $("#logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem(TOKEN_KEY);
+    token = "";
+    location.reload();
+  });
+
+  /* ── Health ── */
+  let healthCache = null;
+
+  async function loadHealth() {
+    const chips = $("#healthChips");
+    try {
+      const h = await api("/api/admin/health");
+      healthCache = h;
+      chips.innerHTML = "";
+      chips.appendChild(chip(
+        h.cjConfigured ? "CJ bağlıdır" : "CJ açarı yoxdur",
+        h.cjConfigured ? "" : "bad"
+      ));
+      if (h.balance) {
+        chips.appendChild(chip(`Balans: $${h.balance.amount.toFixed(2)}`, h.balance.amount < 10 ? "warn" : ""));
+      }
+      chips.appendChild(chip(h.autoFulfill ? "Avtomatik göndəriş" : "Əl ilə göndəriş", h.autoFulfill ? "" : "warn"));
+      if (h.sandbox) chips.appendChild(chip("Sandbox (test)", "warn"));
+      if (h.balanceError) chips.appendChild(chip("Balans alınmadı", "warn"));
+      renderAlert();
+    } catch (err) {
+      chips.innerHTML = "";
+      chips.appendChild(chip(err.message.slice(0, 50), "bad"));
+    }
+  }
+
+  function renderAlert() {
+    const box = $("#alertBar");
+    if (!box || !healthCache) return;
+    const h = healthCache;
+    const pending = orders.filter((o) => ["new", "failed", "needs_attention"].includes(o.status)).length;
+    const balance = h.balance?.amount ?? 0;
+    const parts = [];
+
+    if (!h.cjConfigured) {
+      parts.push(`<div class="alert bad"><span class="ai" aria-hidden="true">⚠️</span><div><b>CJ bağlantısı yoxdur</b>server/.env faylında CJ_API_KEY doldurulmayıb.</div></div>`);
+    } else if (h.sandbox) {
+      parts.push(`<div class="alert warn"><span class="ai" aria-hidden="true">🧪</span><div><b>Sandbox rejimi aktivdir</b>Sifarişlər yaranır amma <b>pul çıxmır, mal göndərilmir</b>. Canlıya keçmək üçün <code>.env</code> → <code>CJ_SANDBOX=false</code>.</div></div>`);
+    } else if (balance <= 0) {
+      parts.push(`<div class="alert warn"><span class="ai" aria-hidden="true">💰</span><div><b>Balans: $0.00</b>Sifarişlər gözləyəcək. <a href="https://www.cjdropshipping.com/mine/wallet" target="_blank" rel="noopener">CJ cüzdanına bakiye yüklə</a>, sonra sifarişin yanındakı “CJ-ə göndər” düyməsini bas.</div></div>`);
+    } else if (balance < 15 && pending > 0) {
+      parts.push(`<div class="alert warn"><span class="ai" aria-hidden="true">💰</span><div><b>Balans azalır: $${balance.toFixed(2)}</b>${pending} gözləyən sifariş üçün kifayət etməyə bilər. <a href="https://www.cjdropshipping.com/mine/wallet" target="_blank" rel="noopener">Bakiye yüklə</a>.</div></div>`);
+    }
+
+    if (pending > 0 && h.cjConfigured && balance > 0) {
+      parts.push(`<div class="alert info"><span class="ai" aria-hidden="true">📦</span><div><b>${pending} sifariş CJ-ə göndərilməyi gözləyir</b>Aşağıdakı sifarişin yanındakı “CJ-ə göndər” düyməsini bas.</div></div>`);
+    }
+
+    box.innerHTML = parts.join("");
+  }
+
+  function chip(text, cls = "") {
+    const el = document.createElement("span");
+    el.className = "chip " + cls;
+    el.textContent = text;
+    return el;
+  }
+
+  /* ── Orders ── */
+  async function loadOrders() {
+    const { orders: list } = await api("/api/admin/orders");
+    orders = list;
+    renderOrders();
+    renderStats();
+    renderAlert();
+  }
+
+  function renderStats() {
+    const count = (s) => orders.filter((o) => o.status === s).length;
+    const revenue = orders
+      .filter((o) => o.status !== "cancelled")
+      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+    $("#stats").innerHTML = [
+      ["Cəmi sifariş", orders.length],
+      ["Göndərilən", count("fulfilled")],
+      ["Diqqət tələb edən", count("needs_attention") + count("failed")],
+      ["Dövriyyə", revenue + " ₼"]
+    ]
+      .map(([label, value]) => `<div class="stat"><b>${value}</b><span>${label}</span></div>`)
+      .join("");
+  }
+
+  function visibleOrders() {
+    const q = ($("#orderSearch")?.value || "").trim().toLowerCase();
+    const st = $("#orderFilter")?.value || "";
+    const pay = $("#payFilter")?.value || "";
+
+    return orders.filter((o) => {
+      if (st && o.status !== st) return false;
+      if (pay === "paid" && !o.payment?.paid) return false;
+      if (pay === "unpaid" && o.payment?.paid) return false;
+      if (!q) return true;
+      const haystack = [
+        o.number,
+        o.id,
+        o.customer?.name,
+        o.customer?.phone,
+        o.customer?.city,
+        o.customer?.address,
+        o.customer?.note
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }
+
+  function renderOrders() {
+    const box = $("#ordersList");
+    if (!orders.length) {
+      box.innerHTML = `<div class="empty"><b>Hələ sifariş yoxdur</b><p>Mağazadan ilk sifariş gələndə burada görünəcək.</p></div>`;
+      return;
+    }
+
+    const list = visibleOrders();
+    if (!list.length) {
+      box.innerHTML = `<div class="empty"><b>Nəticə tapılmadı</b><p>Süzgəci dəyişin.</p></div>`;
+      return;
+    }
+
+    box.innerHTML = list
+      .map((o) => {
+        const date = new Date(o.createdAt).toLocaleString("az-AZ", {
+          day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+        const itemsRows = o.items
+          .map(
+            (i) =>
+              `<tr><td>${escapeHtml(i.name)}</td><td class="num">${i.qty}</td><td class="num">${i.sum} ₼</td></tr>`
+          )
+          .join("");
+
+        let cjBox = "";
+        if (o.cj && (o.cj.orderId || o.cj.error || o.cj.trackingNumber)) {
+          const parts = [];
+          if (o.cj.error) {
+            parts.push(`<span class="cjerr">CJ xətası: ${escapeHtml(o.cj.error)}</span>`);
+          } else if (o.cj.orderId) {
+            parts.push(
+              `<b>CJ sifariş:</b> ${escapeHtml(String(o.cj.orderId))} · ${escapeHtml(o.cj.logisticName || "")} · $${Number(
+                o.cj.shippingCost || 0
+              ).toFixed(2)} · ${escapeHtml(o.cj.aging || "")}`
+            );
+          }
+          if (o.cj.trackingNumber) {
+            parts.push(`<b>Trek:</b> <code style="font-weight:800">${escapeHtml(o.cj.trackingNumber)}</code>`);
+          }
+          cjBox = `<div class="cjbox">${parts.join("<br>")}</div>`;
+        }
+
+        const payBox = o.payment?.paid
+          ? `<div class="cjbox payok">✅ Ödəniş alındı${o.payment.paidAt ? " · " + new Date(o.payment.paidAt).toLocaleDateString("az-AZ") : ""}</div>`
+          : `<div class="cjbox paywait">⏳ Ödəniş gözlənilir — müştəri ilə əlaqə saxlayın</div>`;
+
+        const canFulfil = ["new", "failed", "needs_attention"].includes(o.status);
+        const isPaid = Boolean(o.payment?.paid);
+        const actions = [
+          !isPaid
+            ? `<button class="btn small warnbtn" data-act="paid" data-id="${o.id}">Ödəniş alındı</button>`
+            : "",
+          canFulfil ? `<button class="btn small" data-act="fulfil" data-id="${o.id}">CJ-ə göndər</button>` : "",
+          `<button class="btn ghost small" data-act="tracking" data-id="${o.id}">Trek nömrəsi</button>`,
+          o.status !== "delivered" && o.status !== "cancelled"
+            ? `<button class="btn ghost small" data-act="delivered" data-id="${o.id}">Çatdırıldı</button>`
+            : "",
+          o.status !== "cancelled"
+            ? `<button class="btn ghost small" data-act="cancelled" data-id="${o.id}">Ləğv et</button>`
+            : ""
+        ]
+          .filter(Boolean)
+          .join("");
+
+        return `
+          <article class="order" data-order="${o.id}">
+            <div class="order-head" data-toggle="${o.id}" role="button" tabindex="0" aria-expanded="false">
+              <div>
+                <div class="onum">${escapeHtml(o.number || o.id)}</div>
+                <div class="odate">${date}</div>
+              </div>
+              <span class="status s-${o.status}">${STATUS_LABEL[o.status] || o.status}</span>
+              <span class="oamount">${o.total} ₼</span>
+            </div>
+            <div class="order-body">
+              <dl class="kv">
+                <dt>Müştəri</dt><dd>${escapeHtml(o.customer.name)}</dd>
+                <dt>Telefon</dt><dd><a href="tel:${escapeHtml(o.customer.phone)}">${escapeHtml(o.customer.phone)}</a></dd>
+                <dt>Şəhər</dt><dd>${escapeHtml(o.customer.city)}</dd>
+                <dt>Ünvan</dt><dd>${escapeHtml(o.customer.address)}</dd>
+                ${o.customer.note ? `<dt>Qeyd</dt><dd>${escapeHtml(o.customer.note)}</dd>` : ""}
+              </dl>
+              <table class="items">
+                <thead><tr><th>Məhsul</th><th class="num">Say</th><th class="num">Məbləğ</th></tr></thead>
+                <tbody>${itemsRows}</tbody>
+              </table>
+              <div class="cjbox">
+                Məhsullar: <b>${o.subtotal} ₼</b>${o.discount ? ` · Endirim: <b style="color:#C0392B">−${o.discount} ₼</b>` : ""} · Çatdırılma: <b>${o.shipping === 0 ? "Pulsuz" : o.shipping + " ₼"}</b> · Cəm: <b>${o.total} ₼</b>
+              </div>
+              ${payBox}
+              ${cjBox}
+              <div class="actions">${actions}</div>
+            </div>
+          </article>`;
+      })
+      .join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  document.addEventListener("click", async (e) => {
+    const toggle = e.target.closest("[data-toggle]");
+    if (toggle) {
+      const card = toggle.closest(".order");
+      const open = card.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      return;
+    }
+
+    const action = e.target.closest("[data-act]");
+    if (!action) return;
+    const { act, id } = action.dataset;
+    action.disabled = true;
+    try {
+      if (act === "fulfil") {
+        await api(`/api/admin/orders/${id}/fulfil`, { method: "POST" });
+        toast("CJ-ə göndərildi");
+      } else if (act === "paid") {
+        await api(`/api/admin/orders/${id}/payment`, {
+          method: "POST",
+          body: { paid: true, method: "bank" }
+        });
+        toast("Ödəniş qeyd edildi");
+      } else if (act === "tracking") {
+        const current = orders.find((o) => o.id === id);
+        const value = prompt(
+          "Trek nömrəsini yazın (CJ panelindən):",
+          current?.cj?.trackingNumber || ""
+        );
+        if (value === null) {
+          action.disabled = false;
+          return;
+        }
+        await api(`/api/admin/orders/${id}/tracking`, {
+          method: "POST",
+          body: { trackingNumber: value.trim() }
+        });
+        toast("Trek nömrəsi yadda saxlanıldı");
+      } else {
+        await api(`/api/admin/orders/${id}/status`, { method: "POST", body: { status: act } });
+        toast("Status yeniləndi");
+      }
+      await loadOrders();
+      await loadHealth();
+    } catch (err) {
+      toast(err.message, true);
+      action.disabled = false;
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const toggle = e.target.closest("[data-toggle]");
+    if (!toggle) return;
+    e.preventDefault();
+    toggle.click();
+  });
+
+  /* ── Catalog ── */
+  async function loadCatalog() {
+    const { catalog: list } = await api("/api/admin/catalog");
+    catalog = list;
+    renderCatalog();
+  }
+
+  function renderCatalog() {
+    $("#catalogList").innerHTML = catalog
+      .map(
+        (p) => `
+        <article class="prod" data-prod="${p.id}">
+          <div class="prod-top">
+            <span class="prod-name">${escapeHtml(p.name)}</span>
+            <span class="prod-price">${p.price} ₼</span>
+            <span class="link-status ${p.cjVid ? "ok" : "no"}">${p.cjVid ? "CJ bağlıdır" : "CJ bağlanmayıb"}</span>
+            <div class="spacer"></div>
+            <button class="btn ghost small" data-search="${p.id}">CJ-də axtar</button>
+          </div>
+          <div class="prod-tools">
+            <input type="text" data-vid="${p.id}" placeholder="vid (CJ variant ID)" value="${escapeHtml(p.cjVid)}" aria-label="${escapeHtml(
+          p.name
+        )} üçün CJ variant ID" />
+            <button class="btn small" data-savevid="${p.id}">Yadda saxla</button>
+          </div>
+          <div class="results hidden" data-results="${p.id}"></div>
+        </article>`
+      )
+      .join("");
+  }
+
+  document.addEventListener("click", async (e) => {
+    const search = e.target.closest("[data-search]");
+    if (search) {
+      const id = search.dataset.search;
+      const product = catalog.find((p) => p.id === id);
+      const box = document.querySelector(`[data-results="${id}"]`);
+      box.classList.remove("hidden");
+      box.innerHTML = `<div class="res">Axtarılır…</div>`;
+      try {
+        const { results } = await api(`/api/admin/cj/search?q=${encodeURIComponent(product.name)}`);
+        if (!results.length) {
+          box.innerHTML = `<div class="res">Nəticə tapılmadı. My CJ-də əl ilə axtarıb vid-i yuxarıdakı xanaya yazın.</div>`;
+          return;
+        }
+        box.innerHTML = results
+          .map(
+            (r) => `
+            <div class="res">
+              ${r.image ? `<img src="${escapeHtml(r.image)}" alt="" loading="lazy" />` : ""}
+              <div class="rn"><b>${escapeHtml(r.name)}</b><small>${escapeHtml(r.sku || "")}${r.price ? " · $" + r.price : ""}</small></div>
+              <button class="btn small" data-open="${escapeHtml(r.pid)}" data-for="${id}">Variantlar</button>
+            </div>`
+          )
+          .join("");
+      } catch (err) {
+        box.innerHTML = `<div class="res">${escapeHtml(err.message)}</div>`;
+      }
+      return;
+    }
+
+    const open = e.target.closest("[data-open]");
+    if (open) {
+      const box = document.querySelector(`[data-results="${open.dataset.for}"]`);
+      try {
+        const { product } = await api(`/api/admin/cj/product/${open.dataset.open}`);
+        const variants = product.variants.length
+          ? product.variants
+              .map(
+                (v) => `
+              <div class="variant">
+                <div style="flex:1;min-width:0">
+                  <b>${escapeHtml(v.name || "standart")}</b>
+                  <code>${escapeHtml(v.vid)}</code>
+                </div>
+                <span>$${v.price ?? "?"}</span>
+                <button class="btn small" data-pick="${escapeHtml(v.vid)}" data-for="${open.dataset.for}">Seç</button>
+              </div>`
+              )
+              .join("")
+          : `<div class="res">Variant yoxdur</div>`;
+        box.insertAdjacentHTML("beforeend", `<div class="variants">${variants}</div>`);
+      } catch (err) {
+        toast(err.message, true);
+      }
+      return;
+    }
+
+    const pick = e.target.closest("[data-pick]");
+    if (pick) {
+      const input = document.querySelector(`[data-vid="${pick.dataset.for}"]`);
+      input.value = pick.dataset.pick;
+      toast("vid yazıldı — indi yadda saxlayın");
+      input.focus();
+      return;
+    }
+
+    const save = e.target.closest("[data-savevid]");
+    if (save) {
+      const id = save.dataset.savevid;
+      const value = document.querySelector(`[data-vid="${id}"]`).value.trim();
+      try {
+        await api(`/api/admin/catalog/${id}`, { method: "POST", body: { cjVid: value } });
+        toast("Yadda saxlanıldı");
+        await loadCatalog();
+      } catch (err) {
+        toast(err.message, true);
+      }
+    }
+  });
+
+  /* ── Tabs ── */
+  function selectTab(which) {
+    const isOrders = which === "orders";
+    $("#tabOrders").setAttribute("aria-selected", String(isOrders));
+    $("#tabCatalog").setAttribute("aria-selected", String(!isOrders));
+    $("#panelOrders").classList.toggle("hidden", !isOrders);
+    $("#panelCatalog").classList.toggle("hidden", isOrders);
+  }
+  $("#tabOrders").addEventListener("click", () => selectTab("orders"));
+  $("#tabCatalog").addEventListener("click", () => selectTab("catalog"));
+
+  $("#refreshBtn").addEventListener("click", () => {
+    loadOrders().then(loadHealth).catch((e) => toast(e.message, true));
+  });
+
+  /* ── Süzgəc və axtarış ── */
+  $("#orderSearch").addEventListener("input", renderOrders);
+  $("#orderFilter").addEventListener("change", renderOrders);
+  $("#payFilter").addEventListener("change", renderOrders);
+
+  /* ── CSV eksport ── */
+  $("#exportBtn").addEventListener("click", () => {
+    const list = visibleOrders();
+    if (!list.length) {
+      toast("Eksport üçün sifariş yoxdur", true);
+      return;
+    }
+
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = [
+      "Sifariş", "Tarix", "Status", "Ödəniş", "Müştəri", "Telefon",
+      "Şəhər", "Ünvan", "Məhsullar", "Cəm (AZN)", "Trek"
+    ];
+    const rows = list.map((o) => [
+      o.number || o.id,
+      new Date(o.createdAt).toISOString(),
+      o.status,
+      o.payment?.paid ? "ödənilib" : "ödənilməyib",
+      o.customer?.name,
+      o.customer?.phone,
+      o.customer?.city,
+      o.customer?.address,
+      o.items.map((i) => `${i.name} x${i.qty}`).join("; "),
+      o.total,
+      o.cj?.trackingNumber || ""
+    ]);
+
+    const csv = [header, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
+    // BOM — Excel Azərbaycan hərflərini düzgün göstərsin
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pence-sifarisler-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast(`${list.length} sifariş yükləndi`);
+  });
+
+  /* ── Start ── */
+  async function start() {
+    $("#loginView").classList.add("hidden");
+    $("#appView").classList.remove("hidden");
+    try {
+      await Promise.all([loadHealth(), loadOrders(), loadCatalog()]);
+    } catch (err) {
+      toast(err.message, true);
+      if (/Giriş rədd/.test(err.message)) {
+        localStorage.removeItem(TOKEN_KEY);
+        location.reload();
+      }
+    }
+  }
+
+  if (token) start();
+
+  // Hər 30 saniyədə sifarişləri yenilə
+  setInterval(() => {
+    if (!$("#appView").classList.contains("hidden")) {
+      loadOrders().catch(() => {});
+    }
+  }, 30_000);
+})();
+</script>
+</body>
+</html>

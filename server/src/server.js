@@ -1,0 +1,570 @@
+import "dotenv/config";
+import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import * as cj from "./cj.js";
+import {
+  getCatalog,
+  updateProduct,
+  getOrders,
+  saveOrder,
+  updateOrder,
+  nextOrderNumber
+} from "./store.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(__dirname, "..", ".."); // pence-store/
+
+const app = express();
+app.disable("x-powered-by");
+app.set("trust proxy", 1); // Railway/Proxy arxasında real IP
+app.use(express.json({ limit: "32kb" }));
+
+const PORT = Number(process.env.PORT || 3000);
+const FREE_SHIP_LIMIT = Number(process.env.FREE_SHIP_LIMIT || 50);
+const SHIP_FEE = Number(process.env.SHIP_FEE || 5);
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
+const IS_PROD = process.env.NODE_ENV === "production";
+
+/* ── Köməkçilər ──────────────────────────────────────────── */
+
+function log(...args) {
+  console.log(new Date().toISOString(), ...args);
+}
+
+/* Təhlükəsizlik başlıqları (helmet əvəzinə, asılılıq əlavə etmədən) */
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "geolocation=(), microphone=(), camera=()");
+  if (IS_PROD) {
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
+  next();
+});
+
+async function notifyTelegram(text) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chat) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chat, text, parse_mode: "HTML" })
+    });
+  } catch (err) {
+    log("telegram xətası:", err.message);
+  }
+}
+
+/* Balans keşi — CJ sorğu limitini qorumaq üçün 60 saniyə */
+let balanceCache = { value: null, at: 0 };
+async function cachedBalance() {
+  if (balanceCache.value && Date.now() - balanceCache.at < 60_000) {
+    return balanceCache.value;
+  }
+  const value = await cj.getBalance();
+  balanceCache = { value, at: Date.now() };
+  return value;
+}
+
+/* Sadə IP limiti — dəqiqədə 10 sifariş */
+const hits = new Map();
+function rateLimit(req, res, next) {
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  const rec = hits.get(ip) || { count: 0, reset: now + 60_000 };
+  if (now > rec.reset) {
+    rec.count = 0;
+    rec.reset = now + 60_000;
+  }
+  rec.count += 1;
+  hits.set(ip, rec);
+  if (rec.count > 10) {
+    return res.status(429).json({ ok: false, error: "Çox sayda sorğu. Bir dəqiqə sonra cəhd edin." });
+  }
+  next();
+}
+
+function requireAdmin(req, res, next) {
+  if (!ADMIN_TOKEN) {
+    return res.status(503).json({ ok: false, error: "ADMIN_TOKEN .env faylında təyin olunmayıb" });
+  }
+  const token = req.get("x-admin-token") || "";
+  if (token !== ADMIN_TOKEN) {
+    return res.status(401).json({ ok: false, error: "Giriş rədd edildi" });
+  }
+  next();
+}
+
+/* ── Sifarişin CJ-ə ötürülməsi ───────────────────────────── */
+
+async function fulfilOrder(orderId) {
+  const orders = await getOrders();
+  const order = orders.find((o) => o.id === orderId);
+  if (!order) throw new Error("Sifariş tapılmadı");
+
+  if (!cj.isConfigured()) {
+    return updateOrder(orderId, {
+      status: "needs_attention",
+      cj: { error: "CJ API açarı .env faylında təyin olunmayıb" }
+    });
+  }
+
+  const catalog = await getCatalog();
+  const products = [];
+  const missing = [];
+
+  for (const item of order.items) {
+    const product = catalog.find((p) => p.id === item.id);
+    if (!product?.cjVid) {
+      missing.push(item.name);
+      continue;
+    }
+    products.push({ vid: product.cjVid, quantity: item.qty });
+  }
+
+  if (missing.length) {
+    return updateOrder(orderId, {
+      status: "needs_attention",
+      cj: { error: `CJ məhsulu bağlanmayıb: ${missing.join(", ")}` }
+    });
+  }
+
+  try {
+    const shipping = await cj.cheapestShipping(products);
+    const sandbox = String(process.env.CJ_SANDBOX).toLowerCase() === "true";
+    const result = await cj.createOrder({
+      orderNumber: order.number,
+      customer: order.customer,
+      products,
+      logisticName: shipping.logisticName,
+      sandbox
+    });
+
+    const updated = await updateOrder(orderId, {
+      status: sandbox ? "sandbox" : "fulfilled",
+      cj: {
+        orderId: result.cjOrderId,
+        orderNumber: result.cjOrderNumber,
+        logisticName: shipping.logisticName,
+        shippingCost: shipping.price,
+        aging: shipping.aging,
+        paid: result.paid,
+        sandbox,
+        error: null
+      }
+    });
+
+    await notifyTelegram(
+      `${sandbox ? "🧪" : "✅"} <b>${sandbox ? "Sandbox sifariş" : "Yeni sifariş"}</b> ${order.number}\n` +
+        `CJ-ə ötürüldü (${shipping.logisticName})\n` +
+        `Məbləğ: ${order.total} ₼\n` +
+        `${order.customer.name} · ${order.customer.phone}`
+    );
+
+    log(`sifariş ${order.number} → CJ ${result.cjOrderId}${sandbox ? " [sandbox]" : ""}`);
+    return updated;
+  } catch (err) {
+    const message = err instanceof cj.CjError ? err.message : String(err.message || err);
+    log(`sifariş ${order.number} uğursuz:`, message);
+
+    await updateOrder(orderId, {
+      status: "failed",
+      cj: { error: message, code: err.code || null }
+    });
+    await notifyTelegram(
+      `⚠️ <b>Sifariş CJ-ə getmədi</b> ${order.number}\n${message}\n/admin səhifəsindən təkrar cəhd edin.`
+    );
+    throw err;
+  }
+}
+
+/* ── API: sağlamlıq (Railway healthcheck) ────────────────── */
+
+app.get("/health", (req, res) => {
+  res.json({ ok: true, uptime: Math.round(process.uptime()), ts: Date.now() });
+});
+
+/* ── API: kataloq (ictimai) ──────────────────────────────── */
+
+app.get("/api/catalog", async (req, res) => {
+  const catalog = await getCatalog();
+  res.json({
+    ok: true,
+    freeShipLimit: FREE_SHIP_LIMIT,
+    shipFee: SHIP_FEE,
+    campaignEndsAt: process.env.CAMPAIGN_ENDS_AT || "2026-12-31T23:59:00+04:00",
+    products: catalog.map((p) => ({ id: p.id, name: p.name, price: p.price, old: p.old }))
+  });
+});
+
+/* ── API: sifariş izləmə (müştəri üçün) ──────────────────── */
+
+const TRACK_STATUS = {
+  new: { label: "Qəbul edildi", step: 1 },
+  needs_attention: { label: "Ödəniş gözlənilir", step: 1 },
+  fulfilled: { label: "Hazırlanır / yolda", step: 2 },
+  delivered: { label: "Çatdırıldı", step: 3 },
+  failed: { label: "Problem var — bizimlə əlaqə", step: 0 },
+  cancelled: { label: "Ləğv edildi", step: 0 },
+  sandbox: { label: "Test sifarişi", step: 0 }
+};
+
+const trackHits = new Map();
+app.get("/api/track/:number", (req, res) => {
+  const ip = req.ip || "unknown";
+  const rec = trackHits.get(ip) || { count: 0, reset: Date.now() + 60_000 };
+  if (Date.now() > rec.reset) {
+    rec.count = 0;
+    rec.reset = Date.now() + 60_000;
+  }
+  rec.count++;
+  trackHits.set(ip, rec);
+  if (rec.count > 30) {
+    return res.status(429).json({ ok: false, error: "Çox sorğu. Bir az sonra cəhd edin." });
+  }
+
+  const number = String(req.params.number || "").trim().toUpperCase();
+  if (number.length < 6) {
+    return res.status(400).json({ ok: false, error: "Sifariş nömrəsini tam yazın" });
+  }
+
+  getOrders()
+    .then((orders) => {
+      const order = orders.find((o) => String(o.number || o.id).toUpperCase() === number);
+      if (!order) {
+        return res.status(404).json({ ok: false, error: "Bu nömrə ilə sifariş tapılmadı" });
+      }
+      const st = TRACK_STATUS[order.status] || { label: order.status, step: 0 };
+      res.json({
+        ok: true,
+        order: {
+          number: order.number || order.id,
+          createdAt: order.createdAt,
+          status: order.status,
+          statusLabel: st.label,
+          step: st.step,
+          items: order.items.map((i) => ({ name: i.name, qty: i.qty, sum: i.sum })),
+          subtotal: order.subtotal,
+          discount: order.discount || 0,
+          shipping: order.shipping,
+          total: order.total,
+          trackingNumber: order.cj?.trackingNumber || null,
+          logisticName: order.cj?.logisticName || null,
+          aging: order.cj?.aging || null,
+          shippedAt: order.cj?.shippedAt || null
+        }
+      });
+    })
+    .catch(() => res.status(500).json({ ok: false, error: "Server xətası" }));
+});
+
+/* ── API: sifariş ────────────────────────────────────────── */
+
+app.post("/api/order", rateLimit, async (req, res) => {
+  try {
+    const { items, customer } = req.body || {};
+
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ ok: false, error: "Səbət boşdur" });
+    }
+    if (items.length > 20) {
+      return res.status(400).json({ ok: false, error: "Çox sayda məhsul" });
+    }
+    if (!customer || typeof customer !== "object") {
+      return res.status(400).json({ ok: false, error: "Müştəri məlumatı çatışmır" });
+    }
+
+    const catalog = await getCatalog();
+    const lines = [];
+
+    for (const raw of items) {
+      const product = catalog.find((p) => p.id === raw?.id);
+      const qty = Math.floor(Number(raw?.qty));
+      if (!product) return res.status(400).json({ ok: false, error: "Naməlum məhsul" });
+      if (!Number.isFinite(qty) || qty < 1 || qty > 10) {
+        return res.status(400).json({ ok: false, error: "Yanlış miqdar" });
+      }
+      lines.push({
+        id: product.id,
+        name: product.name,
+        qty,
+        price: product.price,
+        sum: product.price * qty
+      });
+    }
+
+    const name = String(customer.name || "").trim();
+    const phone = String(customer.phone || "").trim();
+    const city = String(customer.city || "").trim();
+    const address = String(customer.address || "").trim();
+    const note = String(customer.note || "").trim().slice(0, 500);
+
+    if (name.length < 2) return res.status(400).json({ ok: false, error: "Ad düzgün deyil" });
+    if (!/^[+\d][\d\s()\-]{6,}$/.test(phone)) {
+      return res.status(400).json({ ok: false, error: "Telefon düzgün deyil" });
+    }
+    if (!city) return res.status(400).json({ ok: false, error: "Şəhər seçilməyib" });
+    if (address.length < 5) return res.status(400).json({ ok: false, error: "Ünvan düzgün deyil" });
+
+    const subtotal = lines.reduce((s, l) => s + l.sum, 0);
+
+    // Endirim — serverdə ÖZÜ hesablanır (frontendə güvənmirik)
+    const tiers = [
+      { qty: 3, off: 15 },
+      { qty: 2, off: 10 }
+    ];
+    const campaignEnd = new Date(process.env.CAMPAIGN_ENDS_AT || "2026-12-31T23:59:00+04:00");
+    const campaignOn = Date.now() < campaignEnd.getTime();
+
+    let discount = 0;
+    const discountLines = [];
+    if (campaignOn) {
+      for (const l of lines) {
+        const tier = tiers.find((t) => l.qty >= t.qty);
+        if (tier) {
+          const d = Math.round(l.sum * tier.off / 100);
+          discount += d;
+          discountLines.push({ id: l.id, qty: l.qty, off: tier.off, amount: d });
+        }
+      }
+    }
+
+    const afterDiscount = subtotal - discount;
+    const shipping = afterDiscount >= FREE_SHIP_LIMIT ? 0 : SHIP_FEE;
+    const total = afterDiscount + shipping;
+
+    const order = await saveOrder({
+      id: nextOrderNumber(),
+      number: null,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      status: "new",
+      customer: { name, phone, city, address, note },
+      items: lines,
+      subtotal,
+      discount,
+      discountLines,
+      shipping,
+      total,
+      payment: { paid: false, paidAt: null, method: null, note: "" },
+      cj: null
+    });
+    order.number = order.id;
+    await updateOrder(order.id, { number: order.id });
+
+    res.json({ ok: true, orderNumber: order.id, total });
+
+    // Cavabı göndərdikdən sonra CJ-ə ötür
+    if (String(process.env.AUTO_FULFILL).toLowerCase() !== "false") {
+      setImmediate(async () => {
+        try {
+          await fulfilOrder(order.id);
+        } catch {
+          /* artıq loglandı */
+        }
+      });
+    }
+  } catch (err) {
+    log("sifariş xətası:", err.message);
+    res.status(500).json({ ok: false, error: "Server xətası" });
+  }
+});
+
+/* ── API: admin ──────────────────────────────────────────── */
+
+app.post("/api/admin/login", (req, res) => {
+  if (!ADMIN_TOKEN) {
+    return res.status(503).json({ ok: false, error: "ADMIN_TOKEN təyin olunmayıb" });
+  }
+  if (String(req.body?.token || "") !== ADMIN_TOKEN) {
+    return res.status(401).json({ ok: false, error: "Şifrə yanlışdır" });
+  }
+  res.json({ ok: true });
+});
+
+app.get("/api/admin/health", requireAdmin, async (req, res) => {
+  const out = {
+    ok: true,
+    cjConfigured: cj.isConfigured(),
+    autoFulfill: String(process.env.AUTO_FULFILL).toLowerCase() !== "false",
+    payType: Number(process.env.CJ_PAY_TYPE || 2),
+    sandbox: String(process.env.CJ_SANDBOX).toLowerCase() === "true",
+    balance: null
+  };
+
+  if (out.cjConfigured) {
+    try {
+      out.balance = await cachedBalance();
+    } catch (err) {
+      // Bakiye alınmadı — paneli kilidləmirik, sadəcə bildiririk
+      out.balanceError = err.message;
+    }
+  }
+
+  res.json(out);
+});
+
+app.get("/api/admin/orders", requireAdmin, async (req, res) => {
+  const orders = await getOrders();
+  res.json({ ok: true, orders: orders.slice(0, 200) });
+});
+
+app.post("/api/admin/orders/:id/fulfil", requireAdmin, async (req, res) => {
+  try {
+    const order = await fulfilOrder(req.params.id);
+    res.json({ ok: true, order });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.post("/api/admin/orders/:id/status", requireAdmin, async (req, res) => {
+  const status = String(req.body?.status || "");
+  const allowed = ["new", "fulfilled", "failed", "needs_attention", "cancelled", "delivered"];
+  if (!allowed.includes(status)) {
+    return res.status(400).json({ ok: false, error: "Yanlış status" });
+  }
+  const order = await updateOrder(req.params.id, { status });
+  if (!order) return res.status(404).json({ ok: false, error: "Tapılmadı" });
+  res.json({ ok: true, order });
+});
+
+/* Ödəniş vəziyyəti — ödəniş əl ilə qeyd olunur (bank köçürməsi) */
+app.post("/api/admin/orders/:id/payment", requireAdmin, async (req, res) => {
+  const paid = Boolean(req.body?.paid);
+  const order = await updateOrder(req.params.id, {
+    payment: {
+      paid,
+      paidAt: paid ? new Date().toISOString() : null,
+      method: String(req.body?.method || "bank").slice(0, 40),
+      note: String(req.body?.note || "").slice(0, 200)
+    }
+  });
+  if (!order) return res.status(404).json({ ok: false, error: "Tapılmadı" });
+  res.json({ ok: true, order });
+});
+
+/* Çatdırılma trek nömrəsi — CJ-dən əl ilə daxil edilir */
+app.post("/api/admin/orders/:id/tracking", requireAdmin, async (req, res) => {
+  const orders = await getOrders();
+  const current = orders.find((o) => o.id === req.params.id);
+  if (!current) return res.status(404).json({ ok: false, error: "Tapılmadı" });
+  const trackingNumber = String(req.body?.trackingNumber || "").trim().slice(0, 60);
+  const order = await updateOrder(req.params.id, {
+    cj: {
+      ...(current.cj || {}),
+      trackingNumber,
+      shippedAt: trackingNumber ? new Date().toISOString() : null
+    }
+  });
+  res.json({ ok: true, order });
+});
+
+app.get("/api/admin/catalog", requireAdmin, async (req, res) => {
+  res.json({ ok: true, catalog: await getCatalog() });
+});
+
+app.post("/api/admin/catalog/:id", requireAdmin, async (req, res) => {
+  const patch = {};
+  if (typeof req.body?.cjVid === "string") patch.cjVid = req.body.cjVid.trim();
+  if (req.body?.price !== undefined) {
+    const price = Number(req.body.price);
+    if (!Number.isFinite(price) || price <= 0) {
+      return res.status(400).json({ ok: false, error: "Yanlış qiymət" });
+    }
+    patch.price = price;
+  }
+  const item = await updateProduct(req.params.id, patch);
+  if (!item) return res.status(404).json({ ok: false, error: "Tapılmadı" });
+  res.json({ ok: true, product: item });
+});
+
+app.get("/api/admin/cj/search", requireAdmin, async (req, res) => {
+  try {
+    const q = String(req.query.q || "").trim();
+    if (q.length < 2) return res.status(400).json({ ok: false, error: "Ən azı 2 hərf yazın" });
+    res.json({ ok: true, results: await cj.searchProducts(q) });
+  } catch (err) {
+    res.status(502).json({ ok: false, error: err.message });
+  }
+});
+
+app.get("/api/admin/cj/product/:pid", requireAdmin, async (req, res) => {
+  try {
+    res.json({ ok: true, product: await cj.getProduct(req.params.pid) });
+  } catch (err) {
+    res.status(502).json({ ok: false, error: err.message });
+  }
+});
+
+/* ── Statik fayllar ──────────────────────────────────────── */
+
+app.use((req, res, next) => {
+  const segments = req.path.toLowerCase().split("/").filter(Boolean);
+  // video/ads açıqdır — yalnız video/raw bağlıdır
+  const isAdVideo = segments[0] === "video" && segments[1] === "ads";
+  const blocked =
+    (!isAdVideo && segments.includes("video")) ||
+    segments.includes("server") ||
+    segments.includes("data") ||
+    segments.some((s) => s.startsWith(".")) ||
+    req.path.includes("..");
+  if (blocked) return res.status(404).end();
+  next();
+});
+
+// Reklam klipləri açıqdır (video/raw bağlıdır)
+app.use("/video/ads", express.static(path.join(ROOT, "video", "ads"), { maxAge: "1y", fallthrough: false }));
+
+app.use(express.static(ROOT, {
+  index: "index.html",
+  maxAge: "1y",
+  setHeaders(res, filePath) {
+    if (/\.html$/i.test(filePath)) {
+      res.setHeader("Cache-Control", "no-cache, must-revalidate");
+    }
+  }
+}));
+
+app.get("/admin", (req, res) => res.sendFile(path.join(ROOT, "admin.html")));
+app.get("/track", (req, res) => res.sendFile(path.join(ROOT, "track.html")));
+app.get("/haqqimizda", (req, res) => res.sendFile(path.join(ROOT, "about.html")));
+
+app.get("/sitemap.xml", (req, res) => {
+  const base = (process.env.SITE_URL || "https://pence.az").replace(/\/$/, "");
+  res.type("application/xml").send(
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${base}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>${base}/track</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>${base}/haqqimizda</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>`
+  );
+});
+
+app.get("/robots.txt", (req, res) => {
+  const base = (process.env.SITE_URL || "https://pence.az").replace(/\/$/, "");
+  res.type("text/plain").send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\nSitemap: ${base}/sitemap.xml\n`);
+});
+
+app.use((req, res) => res.status(404).json({ ok: false, error: "Tapılmadı" }));
+
+const server = app.listen(PORT, "0.0.0.0", () => {
+  log(`Pəncə işləyir → http://localhost:${PORT}`);
+  log(`Admin panel → http://localhost:${PORT}/admin`);
+  log(`Mühit: ${IS_PROD ? "production" : "development"}`);
+  log(`CJ API: ${cj.isConfigured() ? "bağlıdır ✓" : "açar yoxdur ✗ (.env)"}`);
+});
+
+// Təmiz bağlanma (Railway deploy zamanı)
+for (const sig of ["SIGTERM", "SIGINT"]) {
+  process.on(sig, () => {
+    log(`${sig} alındı — bağlanır`);
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 8000);
+  });
+}

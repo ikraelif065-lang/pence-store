@@ -1,0 +1,28 @@
+﻿node_modules/
+.env
+.env.deploy
+.env.local
+server.log
+*.log
+*.tmp
+
+# Canlı data — deployda yenidən yaranır
+server/data/*.json
+!server/data/catalog.json
+video/raw/
+video/ads/manifest.json
+
+# İşlənməmiş mənbələr
+server/data/found-*.json
+server/data/images*.json
+server/data/videos.json
+
+# ƏS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Preview şəkilləri (repo-nu şişirdir)
+preview-*.png
+
+# Sharp (yalnız lokal skriptlər üçün)

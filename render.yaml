@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: pence-store
+    runtime: node
+    plan: starter
+    buildCommand: cd server && npm ci --omit=dev
+    startCommand: cd server && node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CJ_API_KEY
+        sync: false
+      - key: AUTO_FULFILL
+        value: "false"
+      - key: CJ_PAY_TYPE
+        value: "2"
+      - key: CJ_SANDBOX
+        value: "false"
+      - key: CJ_FROM_COUNTRY
+        value: CN
+      - key: CJ_DEST_COUNTRY
+        value: AZ
+      - key: CJ_DEST_COUNTRY_NAME
+        value: Azerbaijan
+      - key: FREE_SHIP_LIMIT
+        value: "50"
+      - key: SHIP_FEE
+        value: "5"
+      - key: SITE_URL
+        value: https://pence.az
+      - key: CAMPAIGN_ENDS_AT
+        value: "2026-12-31T23:59:00+04:00"
+      - key: ADMIN_TOKEN
+        sync: false

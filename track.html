@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,follow" />
+<title>Sifarişi izlə — Pəncə</title>
+<meta name="theme-color" content="#146C54" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#146C54; --green-dark:#0E4E3C; --green-soft:#E4F0EB;
+    --cream:#FBF7F0; --surface:#FFFDF8; --ink:#1E2A26; --muted:#68786F;
+    --line:#E4DED2; --amber:#F2A93B; --amber-soft:#FCEFD8; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0;font-weight:600;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  button,input{font-family:inherit}
+  :focus-visible{outline:2.5px solid var(--green);outline-offset:3px}
+  .container{max-width:720px;margin:0 auto;padding:0 1.25rem}
+
+  header{border-bottom:1px solid var(--line);background:rgba(251,247,240,.9);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+  .brand{display:flex;align-items:center;gap:.5rem;font-family:"Fraunces",serif;font-weight:700;font-size:1.25rem}
+  .brand svg{width:32px;height:32px;background:var(--green);color:#fff;padding:6px;border-radius:10px}
+  .back{font-size:.86rem;font-weight:700;color:var(--green)}
+
+  main{padding:2.4rem 0 4rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+  h1{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:.4rem}
+  .lede{color:var(--muted);font-size:.94rem;margin:0 0 1.6rem}
+
+  .field{display:grid;gap:.35rem;margin-bottom:1rem}
+  .field label{font-size:.82rem;font-weight:700}
+  .field input{padding:.8rem .9rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;background:#fff}
+  .field input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(20,108,84,.12)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1.5px solid transparent;border-radius:999px;padding:.85rem 1.4rem;font-weight:700;font-size:.96rem;background:var(--green);color:#fff;cursor:pointer;transition:background .15s,transform .1s}
+  .btn:hover{background:var(--green-dark)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .btn.wide{width:100%}
+  .err{color:#b0402b;font-size:.86rem;margin-top:.8rem;min-height:1.2em}
+
+  /* Nəticə */
+  .result{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.6rem}
+  .order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .onum{font-family:"Fraunces",serif;font-size:1.3rem;font-weight:700}
+  .odate{font-size:.78rem;color:var(--muted)}
+  .status-pill{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:.35rem .7rem;border-radius:999px;background:var(--green-soft);color:var(--green-dark)}
+
+  .steps{display:grid;gap:.7rem;margin:1.4rem 0}
+  .step{display:flex;gap:.85rem;align-items:flex-start}
+  .dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.75rem;font-weight:800;background:#EFEDE6;color:#8a8878;border:1.5px solid var(--line)}
+  .step.done .dot{background:var(--green);color:#fff;border-color:var(--green)}
+  .step.now .dot{background:var(--amber);color:#3a2a08;border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+  .step b{display:block;font-size:.9rem}
+  .step small{color:var(--muted);font-size:.78rem}
+
+  .track-box{background:var(--cream);border:1px dashed var(--line);border-radius:10px;padding:.8rem 1rem;font-size:.88rem;margin:1rem 0}
+  .track-box code{font-size:.94rem;font-weight:800;letter-spacing:.05em;background:#fff;padding:.15rem .4rem;border-radius:5px;border:1px solid var(--line);display:inline-block;margin-top:.2rem}
+
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0}
+  th{text-align:left;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;padding:.4rem 0;border-bottom:1px solid var(--line)}
+  td{padding:.5rem 0;border-bottom:1px solid #F1ECE2}
+  td.num,th.num{text-align:right}
+  .totals{display:grid;gap:.35rem;font-size:.9rem;margin-top:.8rem}
+  .trow{display:flex;justify-content:space-between;color:var(--muted)}
+  .trow.grand{color:var(--ink);font-weight:800;font-size:1.05rem;border-top:1px dashed var(--line);padding-top:.55rem;margin-top:.35rem}
+  .trow.disc{color:#C0392B;font-weight:700}
+
+  .help{margin-top:1.6rem;font-size:.85rem;color:var(--muted);text-align:center}
+  .help a{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="Pəncə ana səhifə">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.6" cy="9.6" rx="2.05" ry="2.65"/><ellipse cx="12" cy="7.6" rx="2.1" ry="2.8"/><ellipse cx="17.4" cy="9.6" rx="2.05" ry="2.65"/><path d="M12 12.1c3.45 0 6.3 2.55 6.3 5.2 0 2.05-1.65 3.15-3.7 2.8-1.75-.3-3.45-.3-5.2 0-2.05.35-3.7-.75-3.7-2.8 0-2.65 2.85-5.2 6.3-5.2z"/></svg>
+      Pəncə
+    </a>
+    <a class="back" href="/">← Mağazaya qayıt</a>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="card">
+      <h1>Sifarişi izlə</h1>
+      <p class="lede">Sifariş nömrənizi yazın — vəziyyəti və trek nömrəsini görəcəksiniz.</p>
+
+      <form id="trackForm">
+        <div class="field">
+          <label for="orderNo">Sifariş nömrəsi</label>
+          <input id="orderNo" name="orderNo" placeholder="PNC-261214-ABCD" required
+                 autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        </div>
+        <button class="btn wide" type="submit" id="trackBtn">Vəziyyəti yoxla</button>
+        <div class="err" id="trackErr" role="alert"></div>
+      </form>
+
+      <section class="result" id="result" hidden aria-live="polite">
+        <div class="order-head">
+          <div>
+            <div class="onum" id="rNumber">—</div>
+            <div class="odate" id="rDate"></div>
+          </div>
+          <span class="status-pill" id="rStatus">—</span>
+        </div>
+
+        <div class="steps" id="rSteps"></div>
+
+        <div class="track-box" id="rTrackBox" hidden>
+          <div><b>Trek nömrəsi</b></div>
+          <code id="rTracking">—</code>
+          <div style="margin-top:.4rem;color:var(--muted)" id="rCarrier"></div>
+        </div>
+
+        <table>
+          <thead><tr><th>Məhsul</th><th class="num">Say</th><th class="num">Məbləğ</th></tr></thead>
+          <tbody id="rItems"></tbody>
+        </table>
+
+        <div class="totals" id="rTotals"></div>
+      </section>
+
+      <p class="help">Sifariş nömrəsini tapmırsınız? <a href="mailto:salam@pence.az">salam@pence.az</a> yazın və ya <a href="/haqqimizda">əlaqə</a> səhifəsinə baxın.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const form = $("#trackForm");
+  const btn = $("#trackBtn");
+  const err = $("#trackErr");
+
+  // URL-də ?no=... varsa avtomatik doldur
+  const params = new URLSearchParams(location.search);
+  const preset = params.get("no");
+  if (preset) {
+    $("#orderNo").value = preset.toUpperCase();
+    setTimeout(() => form.requestSubmit(), 150);
+  }
+
+  const STEPS = [
+    { key: 1, title: "Sifariş qəbul edildi", desc: "Ödəniş təsdiqlənir" },
+    { key: 2, title: "Hazırlanır / yolda", desc: "Anbardan göndərildi" },
+    { key: 3, title: "Çatdırıldı", desc: "Sifariş tamamlandı" }
+  ];
+
+  function money(n) {
+    return (Math.round(Number(n) * 100) / 100) + " ₼";
+  }
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function renderSteps(step) {
+    $("#rSteps").innerHTML = STEPS.map((s) => {
+      let cls = "step";
+      if (step >= s.key) cls += " done";
+      if (step === s.key) cls += " now";
+      return `<div class="${cls}">
+        <span class="dot" aria-hidden="true">${step >= s.key ? "✓" : s.key}</span>
+        <div><b>${s.title}</b><small>${s.desc}</small></div>
+      </div>`;
+    }).join("");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.textContent = "";
+    const no = $("#orderNo").value.trim().toUpperCase();
+    if (no.length < 6) {
+      err.textContent = "Sifariş nömrəsini tam yazın";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Yoxlanılır…";
+
+    try {
+      const res = await fetch("/api/track/" + encodeURIComponent(no));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || "Sifariş tapılmadı");
+      }
+      const o = data.order;
+
+      $("#rNumber").textContent = o.number;
+      $("#rDate").textContent = new Date(o.createdAt).toLocaleString("az-AZ", {
+        day: "2-digit", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      $("#rStatus").textContent = o.statusLabel;
+      renderSteps(o.step);
+
+      if (o.trackingNumber) {
+        $("#rTrackBox").hidden = false;
+        $("#rTracking").textContent = o.trackingNumber;
+        $("#rCarrier").textContent = [o.logisticName, o.aging].filter(Boolean).join(" · ");
+      } else {
+        $("#rTrackBox").hidden = true;
+      }
+
+      $("#rItems").innerHTML = o.items.map((i) =>
+        `<tr><td>${esc(i.name)}</td><td class="num">${i.qty}</td><td class="num">${money(i.sum)}</td></tr>`
+      ).join("");
+
+      const rows = [`<div class="trow"><span>Məhsullar</span><span>${money(o.subtotal)}</span></div>`];
+      if (o.discount > 0) {
+        rows.push(`<div class="trow disc"><span>Endirim</span><span>−${money(o.discount)}</span></div>`);
+      }
+      rows.push(`<div class="trow"><span>Çatdırılma</span><span>${o.shipping === 0 ? "Pulsuz" : money(o.shipping)}</span></div>`);
+      rows.push(`<div class="trow grand"><span>Cəm</span><span>${money(o.total)}</span></div>`);
+      $("#rTotals").innerHTML = rows.join("");
+
+      $("#result").hidden = false;
+      $("#result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (e2) {
+      $("#result").hidden = true;
+      err.textContent = e2.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Vəziyyəti yoxla";
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pəncə — Sevimli dostun üçün ən yaxşısı</title>
+<meta name="description" content="Pişik və itlər üçün seçilmiş keyfiyyətli məhsullar. Azərbaycan üzrə çatdırılma, trek nömrəsi ilə izləmə." />
+<meta name="theme-color" content="#146C54" />
+<link rel="canonical" href="https://pence.az/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Pəncə" />
+<meta property="og:locale" content="az_AZ" />
+<meta property="og:title" content="Pəncə — Sevimli dostunuz üçün daha sağlam bir gündəlik" />
+<meta property="og:description" content="Pişik və itlər üçün seçilmiş məhsullar. Azərbaycan üzrə çatdırılma, trek nömrəsi ilə izləmə, 14 gün qaytarma." />
+<meta property="og:url" content="https://pence.az/" />
+<meta property="og:image" content="https://pence.az/img/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Pəncə — pişik və itlər üçün məhsullar" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://pence.az/img/og.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23146C54'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='7' cy='9.8' rx='1.8' ry='2.3'/%3E%3Cellipse cx='12' cy='8' rx='1.85' ry='2.45'/%3E%3Cellipse cx='17' cy='9.8' rx='1.8' ry='2.3'/%3E%3Cpath d='M12 12.2c3 0 5.5 2.2 5.5 4.5 0 1.8-1.45 2.75-3.25 2.45-1.5-.26-3-.26-4.5 0-1.8.3-3.25-.65-3.25-2.45 0-2.3 2.5-4.5 5.5-4.5z'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#146C54;
+    --green-dark:#0E4E3C;
+    --green-soft:#E4F0EB;
+    --cream:#FBF7F0;
+    --surface:#FFFDF8;
+    --ink:#1E2A26;
+    --muted:#68786F;
+    --line:#E4DED2;
+    --amber:#F2A93B;
+    --amber-soft:#FCEFD8;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 18px 40px -24px rgba(20,60,45,.35);
+    --max:1180px;
+    --sp:1rem;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    margin:0;
+    font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.08;margin:0;font-weight:600;letter-spacing:-.01em}
+  .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+  .skip{position:absolute;left:-999px;top:0;background:var(--green);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:200}
+  .skip:focus{left:0}
+  :focus-visible{outline:2.5px solid var(--green);outline-offset:3px}
+
+  /* Announcement */
+  .announce{background:var(--green-dark);color:#EAF4EF;font-size:.8rem;letter-spacing:.02em}
+  .announce .container{display:flex;gap:.6rem;justify-content:center;align-items:center;padding:.55rem 1.25rem;text-align:center;flex-wrap:wrap}
+  .announce span{display:inline-flex;align-items:center;gap:.35rem}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--amber);display:inline-block}
+  .countdown{font-variant-numeric:tabular-nums;font-weight:800;color:#fff;background:rgba(255,255,255,.14);padding:.16rem .5rem;border-radius:6px;letter-spacing:.03em}
+
+  /* Header */
+  header.site{position:sticky;top:0;z-index:60;background:rgba(251,247,240,.86);backdrop-filter:blur(11px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .brand{display:flex;align-items:center;gap:.55rem;font-family:"Fraunces",serif;font-weight:700;font-size:1.4rem;letter-spacing:-.02em}
+  .brand .mark{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff}
+  .brand .mark svg{width:21px;height:21px}
+  nav.links{display:flex;gap:1.4rem;font-size:.92rem;font-weight:600}
+  nav.links a{color:#3c4a44;padding:.3rem 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+  nav.links a:hover{color:var(--green);border-color:var(--green)}
+  .nav-right{display:flex;align-items:center;gap:.55rem}
+  .cart-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--green);color:#fff;border:none;padding:.62rem .95rem;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .15s,background .2s}
+  .cart-btn:hover{background:var(--green-dark)}
+  .cart-btn:active{transform:scale(.97)}
+  .cart-count{background:var(--amber);color:#3a2a08;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;font-size:.72rem;font-weight:800;padding:0 5px}
+  .menu-toggle{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:40px;height:40px;font-size:1.15rem;color:var(--ink);place-items:center}
+  .menu-toggle:hover{border-color:var(--green);color:var(--green)}
+  .mobile-menu{display:none;border-top:1px solid var(--line);background:var(--surface)}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:.85rem 1.25rem;font-weight:600;font-size:.95rem;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:none}
+
+  /* Hero */
+  .hero{padding:clamp(2.2rem,6vw,4.5rem) 0 2.5rem}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--green);background:var(--green-soft);padding:.4rem .8rem;border-radius:999px}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,4rem);margin:1.1rem 0 1rem}
+  .hero h1 em{font-style:normal;color:var(--green);position:relative;z-index:0;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.16em;background:var(--amber);opacity:.55;border-radius:4px;z-index:-1}
+  .lede{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--muted);max-width:46ch;margin:0 0 1.7rem}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:.98rem;border-radius:999px;padding:.9rem 1.5rem;border:1.5px solid transparent;transition:transform .15s,background .2s,border-color .2s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .hero-trust{display:flex;gap:1.2rem;margin-top:1.6rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+  .hero-trust span{display:inline-flex;align-items:center;gap:.4rem}
+  .check{color:var(--green);font-weight:800}
+
+  /* Hero art */
+  .hero-art{position:relative;aspect-ratio:1/1;max-width:460px;justify-self:end;width:100%}
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:46% 54% 58% 42% / 50% 44% 56% 50%;z-index:1}
+  .blob{position:absolute;inset:6% 4% 8% 2%;background:linear-gradient(150deg,#DCEDE4 0%,#F4EBD8 100%);border-radius:46% 54% 58% 42% / 50% 44% 56% 50%;box-shadow:inset 0 0 0 1px rgba(20,108,84,.08)}
+  .pet-big{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(5rem,15vw,9rem);filter:drop-shadow(0 22px 30px rgba(20,60,45,.18));transform:translateY(-2%)}
+  .float-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem;box-shadow:var(--shadow);font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:.45rem;animation:bob 5s ease-in-out infinite;z-index:3;white-space:nowrap}
+  .float-card .fi{font-size:1.1rem;line-height:1}
+  .fc1{top:6%;right:-1%}
+  .fc2{bottom:16%;left:-2%;animation-delay:1.2s}
+  .fc3{bottom:3%;right:8%;animation-delay:.6s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media (prefers-reduced-motion:reduce){.float-card{animation:none}}
+
+  /* Trust strip */
+  .trust-strip{border-block:1px solid var(--line);background:var(--surface)}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.15rem 0}
+  .trust-item{display:flex;align-items:center;gap:.65rem;font-size:.88rem}
+  .trust-item .ic{width:36px;height:36px;border-radius:10px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:1.05rem;flex:none}
+  .trust-item b{display:block;font-size:.9rem}
+  .trust-item small{color:var(--muted);font-size:.76rem}
+
+  /* Section */
+  section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+  .section-head p{color:var(--muted);margin:.4rem 0 0;max-width:52ch;font-size:.98rem}
+  .link-arrow{font-weight:700;color:var(--green);font-size:.9rem;white-space:nowrap}
+  .link-arrow:hover{text-decoration:underline}
+
+  /* Products */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d6cebd}
+  .card-media{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:clamp(3.4rem,7vw,4.4rem);overflow:hidden}
+  .card-media::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(20,108,84,.08) 1.4px,transparent 1.5px);background-size:16px 16px;opacity:.5}
+  .card-media .emoji{position:relative;z-index:1;filter:drop-shadow(0 12px 16px rgba(20,60,45,.15))}
+  .card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+  .card:hover .card-img{transform:scale(1.06)}
+  .card-media:has(.card-img)::after{display:none}
+  .card-media-btn{position:absolute;inset:0;padding:0;border:none;background:none;cursor:zoom-in;display:block}
+  .card-media-btn:focus-visible{outline-offset:-4px}
+  .badge{position:absolute;top:.8rem;left:.8rem;z-index:2;background:var(--ink);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .6rem;border-radius:999px}
+  .badge.hot{background:var(--amber);color:#3a2a08}
+  .badge.disc{left:auto;right:.8rem;background:#C0392B;color:#fff;font-size:.75rem;letter-spacing:.02em}
+  .zoom-hint{position:absolute;right:.6rem;bottom:.6rem;z-index:2;background:rgba(255,253,248,.94);border:1px solid var(--line);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s}
+  .card:hover .zoom-hint{opacity:1;transform:scale(1)}
+  .tier-hint{display:flex;gap:.4rem;margin-top:.7rem;flex-wrap:wrap}
+  .tier-hint span{font-size:.72rem;font-weight:800;color:var(--green-dark);background:var(--green-soft);padding:.22rem .5rem;border-radius:6px}
+  .card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+  .card-body h3{font-size:1.18rem;margin-bottom:.3rem}
+  .card-desc{color:var(--muted);font-size:.86rem;margin:0 0 .8rem;flex:1}
+  .rating{font-size:.78rem;color:#B07B25;font-weight:700;display:flex;align-items:center;gap:.3rem;margin-bottom:.7rem}
+  .rating small{color:var(--muted);font-weight:500}
+  .price-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto}
+  .price{display:flex;align-items:baseline;gap:.45rem}
+  .price b{font-size:1.28rem;font-family:"Fraunces",serif}
+  .price s{color:#a9a396;font-size:.85rem}
+  .add-btn{background:var(--ink);color:#fff;border:none;border-radius:999px;padding:.6rem .95rem;font-weight:700;font-size:.83rem;display:inline-flex;align-items:center;gap:.35rem;transition:background .2s,transform .15s}
+  .add-btn:hover{background:var(--green)}
+  .add-btn:active{transform:scale(.96)}
+
+  /* Featured */
+  .feature{background:var(--green);color:#EAF4EF;border-radius:calc(var(--radius) + 8px);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;align-items:center}
+  .feature-copy{padding:clamp(1.8rem,4vw,3.2rem)}
+  .feature-tag{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;margin-bottom:1rem}
+  .feature h2{font-size:clamp(1.8rem,3.4vw,2.7rem);color:#fff}
+  .feature p{color:#C9E0D6;max-width:44ch;margin:.8rem 0 1.4rem}
+  .feature ul{list-style:none;padding:0;margin:0 0 1.7rem;display:grid;gap:.55rem}
+  .feature li{display:flex;gap:.6rem;align-items:flex-start;font-size:.93rem;color:#E4F1EB}
+  .feature li .tick{color:var(--amber);font-weight:900}
+  .feature .btn-primary{background:var(--amber);color:#3a2a08}
+  .feature .btn-primary:hover{background:#e69a26}
+  .feature-visual{position:relative;min-height:320px;display:grid;place-items:center;background:radial-gradient(circle at 60% 40%, #1c8065 0%, #0E4E3C 70%);height:100%;overflow:hidden}
+  .feature-img{width:100%;height:100%;min-height:320px;object-fit:cover}
+  .feature-visual .emoji{font-size:clamp(5rem,14vw,9rem);filter:drop-shadow(0 20px 30px rgba(0,0,0,.3))}
+  .feature-visual .ring{position:absolute;border:1.5px dashed rgba(242,169,59,.5);border-radius:50%}
+  .ring.r1{width:62%;aspect-ratio:1;animation:spin 26s linear infinite}
+  .ring.r2{width:80%;aspect-ratio:1;border-color:rgba(255,255,255,.2);animation:spin 40s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:step}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.3rem}
+  .step .num{width:42px;height:42px;border-radius:12px;background:var(--amber-soft);color:#8a5a0c;display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem;margin-bottom:1rem}
+  .step h3{font-size:1.15rem;margin-bottom:.35rem}
+  .step p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .review{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+  .stars{color:#E0A33A;letter-spacing:2px;font-size:.95rem;margin-bottom:.7rem}
+  .review p{margin:0 0 1rem;font-size:.94rem}
+  .who{display:flex;align-items:center;gap:.6rem;font-size:.85rem}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+  .who b{display:block;font-size:.88rem}
+  .who small{color:var(--muted)}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:.7rem}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 1.1rem}
+  .faq summary{cursor:pointer;font-weight:700;padding:1.05rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.96rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.3rem;color:var(--green);font-weight:400;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{margin:0 0 1.05rem;color:var(--muted);font-size:.9rem;max-width:62ch}
+
+  /* CTA band */
+  .cta-band{background:var(--amber-soft);border-block:1px solid #F3E2C2}
+  .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:clamp(2rem,4vw,2.8rem) 0}
+  .cta-inner h2{font-size:clamp(1.5rem,2.6vw,2.1rem);max-width:26ch}
+  .cta-inner p{color:#6b5526;margin:.4rem 0 0;font-size:.92rem}
+
+  /* Footer */
+  footer.site{background:var(--ink);color:#c8d2cc;padding:3rem 0 1.5rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem;margin-bottom:2.2rem}
+  footer.site h3{color:#fff;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .9rem;font-weight:800}
+  footer.site a{display:block;color:#aebbb4;font-size:.9rem;padding:.28rem 0}
+  footer.site a:hover{color:#fff}
+  .foot-brand{font-family:"Fraunces",serif;font-size:1.5rem;color:#fff;display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem}
+  .foot-brand .mark{width:34px;height:34px;background:var(--green);border-radius:10px;display:grid;place-items:center;font-size:1rem}
+  .foot-brand + p{font-size:.88rem;max-width:34ch;color:#aebbb4}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8d9a93}
+
+  /* Cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(18,30,26,.45);backdrop-filter:blur(2px);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--surface);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1),visibility .3s;box-shadow:-20px 0 50px -20px rgba(0,0,0,.3);visibility:hidden}
+  .drawer.open{transform:none;visibility:visible}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.3rem;border-bottom:1px solid var(--line)}
+  .drawer-head h2{font-size:1.35rem}
+  .icon-btn{background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:1.15rem;line-height:1;display:grid;place-items:center;color:var(--ink)}
+  .icon-btn:hover{background:var(--cream)}
+  .drawer-body{flex:1;overflow-y:auto;padding:1.1rem 1.3rem}
+  .empty-cart{text-align:center;padding:3rem 1rem;color:var(--muted)}
+  .empty-cart .e{font-size:2.6rem;margin-bottom:.6rem}
+  .empty-cart b{display:block;color:var(--ink);font-family:"Fraunces",serif;font-size:1.2rem;margin-bottom:.3rem}
+  .cart-item{display:flex;gap:.85rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .ci-media{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font-size:1.7rem;flex:none;overflow:hidden}
+  .ci-media img{width:100%;height:100%;object-fit:cover}
+  .ci-info{flex:1;min-width:0}
+  .ci-info h3{margin:0 0 .15rem;font-size:.92rem;font-weight:700}
+  .ci-info .ci-price{font-size:.85rem;color:var(--muted)}
+  .ci-off{font-size:.78rem;color:#C0392B;font-weight:700;margin-top:.1rem}
+  .upsell-btn{margin-top:.5rem;background:var(--amber-soft);color:#7a4f06;border:1px dashed #E2C48C;border-radius:8px;padding:.35rem .6rem;font-size:.75rem;font-weight:800;width:100%;text-align:left;transition:background .15s}
+  .upsell-btn:hover{background:#FBE2B6}
+  .ci-row{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .qty button{background:none;border:none;width:28px;height:28px;font-size:1rem;color:var(--ink);display:grid;place-items:center}
+  .qty button:hover{background:var(--cream)}
+  .qty span{min-width:26px;text-align:center;font-size:.85rem;font-weight:700}
+  .remove{background:none;border:none;color:#b2624f;font-size:.78rem;font-weight:700}
+  .remove:hover{text-decoration:underline}
+  .drawer-foot{border-top:1px solid var(--line);padding:1.1rem 1.3rem 1.3rem;background:var(--surface)}
+  .sum-row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:.45rem}
+  .sum-row.total{color:var(--ink);font-weight:800;font-size:1.1rem;margin:.7rem 0 1rem;font-family:"Fraunces",serif}
+  .free-note{font-size:.78rem;color:var(--green);background:var(--green-soft);border-radius:8px;padding:.5rem .7rem;margin-bottom:.8rem;text-align:center;font-weight:600}
+  .drawer-foot .btn{width:100%}
+
+  /* Checkout modal */
+  .modal{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .22s,visibility .22s;visibility:hidden}
+  .modal.open{opacity:1;pointer-events:auto;visibility:visible}
+  .modal-card{background:var(--surface);border-radius:var(--radius);width:min(520px,100%);max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);transform:translateY(14px);transition:transform .22s}
+  .modal.open .modal-card{transform:none}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+  .modal-head h2{font-size:1.25rem}
+  .form{padding:1.3rem 1.4rem 1.5rem;display:grid;gap:.9rem}
+  .field{display:grid;gap:.3rem}
+  .field label{font-size:.82rem;font-weight:700}
+  .field input,.field select,.field textarea{font-family:inherit;font-size:.95rem;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(20,108,84,.12)}
+  .field.two{grid-template-columns:1fr 1fr;gap:.7rem}
+  .field.two .field{display:grid}
+  .hint{font-size:.76rem;color:var(--muted)}
+  .order-summary{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;font-size:.86rem}
+  .order-summary .os-row{display:flex;justify-content:space-between;margin:.25rem 0;color:var(--muted)}
+  .order-summary .os-row.total{color:var(--ink);font-weight:800;border-top:1px dashed var(--line);padding-top:.5rem;margin-top:.5rem}
+  .order-summary .os-row.brand{color:#C0392B;font-weight:700}
+  .form .btn{width:100%;margin-top:.2rem}
+  .error{color:#b0402b;font-size:.78rem;display:none}
+  .field.invalid input{border-color:#b0402b}
+  .field.invalid .error{display:block}
+
+  /* Məhsul qalereyası */
+  .gallery-card{background:var(--surface);border-radius:var(--radius);width:min(760px,100%);max-height:94vh;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);transform:translateY(14px);transition:transform .22s;display:flex;flex-direction:column}
+  .modal.open .gallery-card{transform:none}
+  .gallery-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.20rem;border-bottom:1px solid var(--line)}
+  .gallery-head h2{font-size:1.15rem;line-height:1.3}
+  .gallery-main{position:relative;background:var(--cream);display:grid;place-items:center;aspect-ratio:1/1;max-height:52vh;overflow:hidden}
+  .gallery-main img{width:100%;height:100%;object-fit:contain}
+  .g-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,253,248,.92);color:var(--ink);font-size:1.5rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.13);transition:background .15s}
+  .g-nav:hover{background:#fff}
+  .g-nav[disabled]{opacity:.3;cursor:default}
+  #galPrev{left:.7rem}
+  #galNext{right:.7rem}
+  .gallery-thumbs{display:flex;gap:.5rem;padding:.8rem 1.2rem;overflow-x:auto;border-bottom:1px solid var(--line)}
+  .g-thumb{flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--cream);transition:border-color .15s}
+  .g-thumb img{width:100%;height:100%;object-fit:cover}
+  .g-thumb[aria-selected="true"]{border-color:var(--green)}
+  .g-thumb:focus-visible{outline-offset:2px}
+  .g-vid{display:grid;place-items:center;width:100%;height:100%;background:var(--green-dark);color:#fff;font-size:1.1rem}
+  .gallery-foot{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem 1.2rem;flex-wrap:wrap}
+  .g-price{display:flex;align-items:baseline;gap:.5rem;flex:1}
+  .g-price b{font-family:"Fraunces",serif;font-size:1.5rem}
+  .g-price s{color:#a9a396;font-size:.95rem}
+
+  /* Checkout uğur ekranı */  .checkout-success{padding:2rem 1.6rem 2.2rem;text-align:center}
+  .cs-icon{width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:2rem;display:grid;place-items:center;margin:0 auto 1rem;font-weight:700}
+  .checkout-success h3{font-size:1.35rem;margin-bottom:.5rem}
+  .checkout-success > p{color:var(--muted);font-size:.88rem;margin:0 0 .4rem}
+  .cs-number{font-family:"Fraunces",serif;font-size:1.5rem;font-weight:700;letter-spacing:.02em;background:var(--cream);border:1px dashed var(--line);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.3rem}
+  .cs-kv{margin:0 0 1.5rem;display:grid;gap:.7rem;text-align:left}
+  .cs-kv > div{display:grid;gap:.15rem;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem}
+  .cs-kv dt{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .cs-kv dd{margin:0;font-size:.88rem}
+  .cs-actions{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+  .cs-actions .btn{flex:1;min-width:140px}
+  .cs-hint{font-size:.78rem;color:var(--muted);margin:.9rem 0 0}
+
+  /* Toast */
+  .toast{position:fixed;bottom:1.4rem;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.75rem 1.15rem;border-radius:999px;font-size:.86rem;font-weight:600;z-index:130;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:.5rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:900px){ .toast{bottom:5.2rem} }
+  .toast .tick{color:var(--amber)}
+
+  body.lock{overflow:hidden}
+
+  /* Mobil sticky səbət */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));display:none;align-items:center;gap:.8rem;box-shadow:0 -8px 24px -12px rgba(20,60,45,.3)}
+  .sticky-cta .sc-info{flex:1;min-width:0}
+  .sticky-cta .sc-info b{display:block;font-family:"Fraunces",serif;font-size:1.15rem;line-height:1.1}
+  .sticky-cta .sc-info small{font-size:.74rem;color:var(--muted)}
+  .sticky-cta .btn{padding:.7rem 1.2rem;font-size:.9rem;flex:none}
+  @media (max-width:900px){
+    .sticky-cta.show{display:flex}
+    body{padding-bottom:0}
+  }
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .hero-art{justify-self:center;max-width:320px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .feature{grid-template-columns:1fr}
+    .feature-visual{min-height:240px;order:-1}
+    .steps,.reviews{grid-template-columns:1fr 1fr}
+    .trust-grid{grid-template-columns:1fr 1fr;gap:1.1rem}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    nav.links{display:none}
+    .menu-toggle{display:grid}
+  }
+  @media (max-width:600px){
+    .announce .container{font-size:.72rem;padding:.5rem 1rem;gap:.35rem}
+    .announce .dot{display:none}
+    .announce .camp-text{display:inline}
+    .announce .camp-text b:first-of-type{display:inline}
+    .sticky-cta .btn{padding:.65rem 1rem}
+    .modal{padding:0;place-items:stretch}
+    .gallery-card{width:100%;max-height:100vh;height:100%;border-radius:0}
+    .gallery-main{max-height:none;flex:1;min-height:0}
+    .gallery-head{padding:.85rem 1rem}
+    .gallery-foot{padding:.9rem 1rem 1.1rem;position:sticky;bottom:0;background:var(--surface)}
+    .grid{grid-template-columns:1fr}
+    .steps,.reviews{grid-template-columns:1fr}
+    .section-head{align-items:flex-start}
+    .field.two{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+    .cta-inner{flex-direction:column;align-items:flex-start}
+    .hero-trust{gap:.8rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Əsas məzmuna keç</a>
+
+<div class="announce" id="announceBar">
+  <div class="container">
+    <span class="camp-text">🎉 <b id="campName">Yeni il endirimi</b> — bütün məhsullarda <b>2 al −10%, 3 al −15%</b></span>
+    <span class="dot"></span>
+    <span class="countdown" id="countdown" aria-live="off"></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Pəncə ana səhifə">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.6" cy="9.6" rx="2.05" ry="2.65"/><ellipse cx="12" cy="7.6" rx="2.1" ry="2.8"/><ellipse cx="17.4" cy="9.6" rx="2.05" ry="2.65"/><path d="M12 12.1c3.45 0 6.3 2.55 6.3 5.2 0 2.05-1.65 3.15-3.7 2.8-1.75-.3-3.45-.3-5.2 0-2.05.35-3.7-.75-3.7-2.8 0-2.65 2.85-5.2 6.3-5.2z"/></svg></span> Pəncə
+    </a>
+    <nav class="links" aria-label="Əsas naviqasiya">
+      <a href="#products">Məhsullar</a>
+      <a href="#feature">Seçilmiş</a>
+      <a href="#how">Necə işləyir</a>
+      <a href="#reviews">Rəylər</a>
+      <a href="#faq">Suallar</a>
+    </nav>
+    <div class="nav-right">
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyunu aç" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Səbəti aç">
+        <span aria-hidden="true">🛒</span> Səbət <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products">Məhsullar</a>
+    <a href="#feature">Seçilmiş</a>
+    <a href="#how">Necə işləyir</a>
+    <a href="#reviews">Rəylər</a>
+    <a href="#faq">Suallar</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top" style="padding-bottom:1.5rem">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">🐾 Pet parent-lər üçün</span>
+        <h1>Sevimli dostunuz üçün <em>daha sağlam</em> bir gündəlik.</h1>
+        <p class="lede">Pişik və itləriniz üçün seçilmiş, keyfiyyətli məhsullar. Uzun araşdırma etməyə vaxt yoxdur — biz seçdik, siz sevin.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Məhsullara bax →</a>
+          <a href="#feature" class="btn btn-ghost">Ən çox satılan</a>
+        </div>
+        <div class="hero-trust">
+          <span><span class="check">✓</span> 2.400+ məmnun müştəri</span>
+          <span><span class="check">✓</span> 4.9 ★ reytinq</span>
+          <span><span class="check">✓</span> 14 gün qaytarma</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="blob"></div>
+        <img class="hero-photo" src="img/brush-1.webp" width="900" height="900"
+             alt="Pişik üçün tükləmə fırçası" fetchpriority="high" decoding="async" />
+        <div class="float-card fc1"><span class="fi">⭐</span> 4.9 / 5</div>
+        <div class="float-card fc2"><span class="fi">📦</span> Trek nömrəsi</div>
+        <div class="float-card fc3"><span class="fi">💧</span> Sağlam böyrəklər</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item"><span class="ic" aria-hidden="true">🛡️</span><div><b>Təhlükəsiz ödəniş</b><small>Bank köçürməsi və ya kart</small></div></div>
+      <div class="trust-item"><span class="ic" aria-hidden="true">📦</span><div><b>İzlənilən çatdırılma</b><small>Hər sifarişə trek nömrəsi</small></div></div>
+      <div class="trust-item"><span class="ic" aria-hidden="true">🔄</span><div><b>14 gün qaytarma</b><small>Razı qalmasanız</small></div></div>
+      <div class="trust-item"><span class="ic" aria-hidden="true">✅</span><div><b>Orijinal məhsul</b><small>Birbaşa istehsalçıdan</small></div></div>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section id="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Bəyənilən məhsullar</h2>
+          <p>Hər biri real problemi həll edir. Səbətə atın — qapınıza çatdırılır.</p>
+        </div>
+        <a href="#feature" class="link-arrow">Ən çox satılan →</a>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section id="feature" style="padding-top:0">
+    <div class="container">
+      <div class="feature">
+        <div class="feature-copy">
+          <span class="feature-tag">Ən çox satılan · 8/8 bal</span>
+          <h2>Axan Su Fontanı</h2>
+          <p>Pişiklər duran suyu sevmir. Axan su onları cəlb edir — nəticədə gündə 3 dəfə çox su içirlər. Böyrək sağlamlığı üçün ən sadə addım.</p>
+          <ul>
+            <li><span class="tick">✓</span> Səssiz nasos — gecə də narahat etmir</li>
+            <li><span class="tick">✓</span> 2 litr həcm, filtrli təmiz su</li>
+            <li><span class="tick">✓</span> USB ilə işləyir, enerji qənaətli</li>
+            <li><span class="tick">✓</span> Yuyulması asan, davamlı material</li>
+          </ul>
+          <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-primary" data-add="fountain">Səbətə at — 45 ₼</button>
+            <span style="font-size:.85rem;color:#BFD9CE">Səbətdə: trek nömrəsi ilə izləmə</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <img class="feature-img" src="img/fountain-3-c.webp" width="900" height="900"
+               alt="Avtomatik axan su fontanı — yaşıl model" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section id="how" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Necə işləyir?</h2>
+          <p>Üç sadə addım — qeydiyyat yox, kart məlumatı yox.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Məhsulu seç</h3><p>Bəyəndiyinizi səbətə atın. Qiymətlər əvvəlcədən aydındır.</p></div>
+        <div class="step"><div class="num">2</div><h3>Sifarişi göndər</h3><p>Ad, telefon və ünvanı yazın. Sifariş dərhal təchizatçıya ötürülür.</p></div>
+        <div class="step"><div class="num">3</div><h3>Qapına çatdırılır</h3><p>Məhsul birbaşa anbardan yola düşür. Trek nömrəsini alırsınız.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Müştərilər nə deyir?</h2>
+          <p>Real sifarişlər, real rəylər.</p>
+        </div>
+      </div>
+      <div class="reviews">
+        <div class="review">
+          <div class="stars" aria-label="5 ulduz">★★★★★</div>
+          <p>"Fontanı aldım, pişiyim indi gündə 3-4 dəfə su içir. Əvvəl təxminən heç içmirdi. Çox razıyam."</p>
+          <div class="who"><span class="avatar">A</span><div><b>Aysel M.</b><small>Bakı</small></div></div>
+        </div>
+        <div class="review">
+          <div class="stars" aria-label="5 ulduz">★★★★★</div>
+          <p>"Aktiv topu sifariş etdim, iki həftə sonra gəldi. İtim özü ilə oynayır, enerjisini atır. Tövsiyə edirəm."</p>
+          <div class="who"><span class="avatar">R</span><div><b>Rəşad K.</b><small>Sumqayıt</small></div></div>
+        </div>
+        <div class="review">
+          <div class="stars" aria-label="5 ulduz">★★★★★</div>
+          <p>"Tük əlcəyi sadə görünür amma işləyir. Qara paltarda tük qalmadı. Qiymət də münasibdir."</p>
+          <div class="who"><span class="avatar">N</span><div><b>Nərmin Ə.</b><small>Bakı</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="section-head" style="justify-content:center;text-align:center">
+        <div>
+          <h2>Tez-tez verilən suallar</h2>
+          <p style="margin-inline:auto">Axtardığınızı tapmadınız? Bizə yazın.</p>
+        </div>
+      </div>
+      <div class="faq">
+        <details><summary>Çatdırılma nə qədər vaxt aparır?</summary><p>Məhsullar birbaşa beynəlxalq anbardan göndərilir. Orta çatdırılma müddəti 12–20 iş günüdür. Hər sifariş üçün trek nömrəsi verilir — yolda olan paketi izləyə bilərsiniz.</p></details>
+        <details><summary>Ödəniş necə edilir?</summary><p>Sifarişi göndərdikdən sonra 24 saat ərzində sizinlə əlaqə saxlayırıq və bank köçürməsi və ya kartla ödəniş linkini göndəririk. Ödəniş təsdiqləndikdən sonra məhsul yola düşür.</p></details>
+        <details><summary>Məhsulu qaytara bilərəm?</summary><p>Bəli. Məhsulu aldığınız gündən 14 gün ərzində istifadə edilməmiş halda qaytara bilərsiniz.</p></details>
+        <details><summary>Zəmanət var?</summary><p>Məhsul zədəli gələrsə və ya təsvirə uyğun deyilsə, 14 gün ərzində əvəz edirik və ya pulu qaytarırıq.</p></details>
+        <details><summary>Hansı şəhərlərə çatdırırsınız?</summary><p>Bütün Azərbaycan üzrə. Bakı, Sumqayıt, Gəncə, Mingəçevir və digər şəhərlər.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <div class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Dostunuz bunu sevəcək. Siz də.</h2>
+        <p>İndi sifariş verin — sabah qapınızda.</p>
+      </div>
+      <a href="#products" class="btn btn-primary">Məhsullara bax →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19"><ellipse cx="6.6" cy="9.6" rx="2.05" ry="2.65"/><ellipse cx="12" cy="7.6" rx="2.1" ry="2.8"/><ellipse cx="17.4" cy="9.6" rx="2.05" ry="2.65"/><path d="M12 12.1c3.45 0 6.3 2.55 6.3 5.2 0 2.05-1.65 3.15-3.7 2.8-1.75-.3-3.45-.3-5.2 0-2.05.35-3.7-.75-3.7-2.8 0-2.65 2.85-5.2 6.3-5.2z"/></svg></span> Pəncə</div>
+        <p>Sevimli dostunuz üçün seçilmiş məhsullar. Bakıdan, qayğı ilə.</p>
+      </div>
+      <div>
+        <h3>Mağaza</h3>
+        <a href="#products">Bütün məhsullar</a>
+        <a href="#feature">Seçilmiş</a>
+        <a href="#reviews">Rəylər</a>
+        <a href="/track">Sifarişi izlə</a>
+      </div>
+      <div>
+        <h3>Kömək</h3>
+        <a href="#faq">Suallar</a>
+        <a href="/track">Sifarişi izlə</a>
+        <a href="/haqqimizda#catdirilma">Çatdırılma</a>
+        <a href="/haqqimizda#qaytarma">Qaytarma</a>
+      </div>
+      <div>
+        <h3>Əlaqə</h3>
+        <a href="tel:+994542235903">+994 54 223 59 03</a>
+        <a href="mailto:salam@pence.az">salam@pence.az</a>
+        <a href="/haqqimizda">Haqqımızda</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Pəncə. Bütün hüquqlar qorunur.</span>
+      <span>Sifarişlər 12–20 iş günü · 14 gün qaytarma · Trek nömrəsi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobil sticky CTA -->
+<div class="sticky-cta" id="stickyCta" hidden>
+  <div class="sc-info">
+    <b id="scPrice">0 ₼</b>
+    <small id="scCount">0 məhsul</small>
+  </div>
+  <button class="btn btn-primary" id="scBtn">Səbətə bax →</button>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" hidden></div>
+
+<!-- Cart drawer -->
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="cartTitle">Səbətiniz</h2>
+    <button class="icon-btn" id="closeCart" aria-label="Səbəti bağla">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" hidden>
+    <div class="free-note" id="freeNote"></div>
+    <div class="sum-row"><span>Məhsullar</span><span id="subtotal">0 ₼</span></div>
+    <div class="sum-row" id="discountRow" hidden><span>Endirim</span><span id="discountAmount" style="color:#C0392B">−0 ₼</span></div>
+    <div class="sum-row"><span>Çatdırılma</span><span id="delivery">0 ₼</span></div>
+    <div class="sum-row total"><span>Cəm</span><span id="total">0 ₼</span></div>
+    <button class="btn btn-primary" id="checkoutBtn">Sifarişi tamamla →</button>
+  </div>
+</aside>
+
+<!-- Checkout modal -->
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="checkoutTitle">Sifarişi tamamla</h2>
+      <button class="icon-btn" id="closeCheckout" aria-label="Pəncərəni bağla">✕</button>
+    </div>
+    <form class="form" id="orderForm" novalidate>
+      <div class="field two">
+        <div class="field" id="f-first">
+          <label for="firstName">Ad *</label>
+          <input id="firstName" name="firstName" autocomplete="given-name" required />
+          <span class="error">Adınızı yazın</span>
+        </div>
+        <div class="field" id="f-last">
+          <label for="lastName">Soyad *</label>
+          <input id="lastName" name="lastName" autocomplete="family-name" required />
+          <span class="error">Soyadınızı yazın</span>
+        </div>
+      </div>
+      <div class="field" id="f-phone">
+        <label for="phone">Telefon *</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+994 54 223 59 03" autocomplete="tel" required />
+        <span class="error">Düzgün telefon nömrəsi yazın</span>
+      </div>
+      <div class="field" id="f-city">
+        <label for="city">Şəhər *</label>
+        <select id="city" name="city" required>
+          <option value="">Seçin</option>
+          <option>Bakı</option>
+          <option>Sumqayıt</option>
+          <option>Gəncə</option>
+          <option>Mingəçevir</option>
+          <option>Şəki</option>
+          <option>Lənkəran</option>
+          <option>Digər</option>
+        </select>
+        <span class="error">Şəhər seçin</span>
+      </div>
+      <div class="field" id="f-address">
+        <label for="address">Ünvan *</label>
+        <input id="address" name="address" placeholder="Küçə, bina, mənzil" autocomplete="street-address" required />
+        <span class="error">Ünvanı yazın</span>
+      </div>
+      <div class="field">
+        <label for="note">Qeyd (istəyə bağlı)</label>
+        <textarea id="note" name="note" rows="2" placeholder="Məs: gündüz zəng edin"></textarea>
+      </div>
+      <div class="order-summary" id="orderSummary"></div>
+      <button class="btn btn-primary" type="submit">Sifarişi tamamla →</button>
+      <p class="hint" style="text-align:center;margin:0">Sifarişiniz qeydə alınır və dərhal təchizatçıya ötürülür.</p>
+    </form>
+    <div class="checkout-success" id="checkoutSuccess" hidden>
+      <div class="cs-icon" aria-hidden="true">✓</div>
+      <h3>Sifarişiniz qəbul edildi!</h3>
+      <p>Sifariş nömrəniz:</p>
+      <div class="cs-number" id="successNumber">—</div>
+      <dl class="cs-kv">
+        <div><dt>Məbləğ</dt><dd id="successTotal">—</dd></div>
+        <div><dt>Növbəti addım</dt><dd>24 saat ərzində sizinlə əlaqə saxlayıb ödənişi təsdiqləyəcəyik.</dd></div>
+      </dl>
+      <div class="cs-actions">
+        <a class="btn btn-primary" id="successTrack" href="/track" target="_blank" rel="noopener">Sifarişi izlə</a>
+        <button class="btn btn-ghost" type="button" id="successClose">Bağla</button>
+      </div>
+      <p class="cs-hint">Bu nömrəni saxlayın — sifarişin vəziyyətini istənilən vaxt yoxlaya bilərsiniz.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tick">✓</span><span id="toastText"></span></div>
+
+<!-- Məhsul galereyası -->
+<div class="modal gallery" id="gallery" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" aria-hidden="true">
+  <div class="gallery-card">
+    <div class="gallery-head">
+      <h2 id="galleryTitle">Məhsul</h2>
+      <button class="icon-btn" id="closeGallery" aria-label="Qalereyanı bağla">✕</button>
+    </div>
+    <div class="gallery-main">
+      <button class="g-nav" id="galPrev" aria-label="Əvvəlki şəkil">‹</button>
+      <img id="galleryImg" src="" alt="" width="900" height="900" /><video id="galleryVideo" playsinline controls muted preload="metadata" style="display:none;width:100%;height:100%;object-fit:contain"></video>
+      <button class="g-nav" id="galNext" aria-label="Növbəti şəkil">›</button>
+    </div>
+    <div class="gallery-thumbs" id="galleryThumbs" role="tablist" aria-label="Məhsul şəkilləri"></div>
+    <div class="gallery-foot">
+      <div class="g-price">
+        <b id="galleryPrice">—</b>
+        <s id="galleryOld"></s>
+      </div>
+      <button class="btn btn-primary" id="galleryAdd">Səbətə at</button>
+    </div>
+  </div>
+</div>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Pəncə",
+  "description": "Pişik və itlər üçün seçilmiş keyfiyyətli məhsullar. Azərbaycan üzrə çatdırılma, trek nömrəsi ilə izləmə.",
+  "url": "https://pence.az/",
+  "telephone": "+994542235903",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bakı", "addressCountry": "AZ" },
+  "currenciesAccepted": "AZN",
+  "paymentAccepted": "Bank transfer, Credit Card",
+  "priceRange": "19-89 AZN"
+}
+</script>
+
+<script>
+/* ====== KONFİQURASİYA ====== */
+let FREE_SHIP_LIMIT = 50;   // ₼ — serverdən yenilənir
+let SHIP_FEE = 5;           // ₼ — serverdən yenilənir
+const ASSET_V = "3";        // şəkil keşini qırmaq üçün versiya
+
+/* Kampaniya — REAL bitiş tarixi. Vaxtı keçəndə avtomatik söndürülür. */
+const CAMPAIGN = {
+  name: "Yeni il endirimi",
+  endsAt: new Date("2026-12-31T23:59:00+04:00"),
+  // Çoxlu alım pillələri: [adet, endirim %]
+  tiers: [
+    { qty: 3, off: 15, label: "3 al — 15% endirim" },
+    { qty: 2, off: 10, label: "2 al — 10% endirim" }
+  ]
+};
+
+function campaignActive(){
+  return Date.now() < CAMPAIGN.endsAt.getTime();
+}
+
+/* Verilən miqdara görə endirim faizi */
+function tierOff(qty){
+  if(!campaignActive()) return 0;
+  const t = CAMPAIGN.tiers.find(t => qty >= t.qty);
+  return t ? t.off : 0;
+}
+
+/* Səbətdəki ümumi endirim */
+function cartDiscount(){
+  if(!campaignActive()) return { amount: 0, label: "" };
+  let amount = 0;
+  const lines = [];
+  for(const [id, qty] of Object.entries(cart)){
+    const p = byId(id);
+    if(!p) continue;
+    const off = tierOff(qty);
+    if(off > 0){
+      amount += Math.round(p.price * qty * off / 100);
+      lines.push(`${p.name} ×${qty}: −${off}%`);
+    }
+  }
+  return { amount, label: lines.join(", ") };
+}
+
+let PRODUCTS = [
+  { id:"fountain", name:"Axan Su Fontanı", desc:"Pişiyiniz daha çox su içsin — böyrək sağlamlığı üçün.", emoji:"💧", bg:"#E3F2EE", price:45, old:59, rating:4.9, reviews:214, tag:"Ən çox satılan", hot:true, images:["img/fountain-3-c","img/fountain-5-c","img/fountain-1-c"], video:"video/ads/fountain-1.mp4" },
+  { id:"glove", name:"Tük Təmizləyici Əlcək", desc:"Qara paltarda tük qalmır — bir hərəkətlə təmiz.", emoji:"🧤", bg:"#F0EDE3", price:19, old:25, rating:4.8, reviews:176, tag:"", hot:false, images:["img/glove-1","img/glove-3","img/glove-2"], video:"video/ads/glove-1.mp4" },
+  { id:"ball", name:"Pəncə Aktiv Top", desc:"Özü yuvarlanır — darıxan dostunuz üçün əyləncə.", emoji:"🎾", bg:"#FFF0DA", price:29, old:39, rating:4.8, reviews:132, tag:"Yeni", hot:false, images:["img/ball-1","img/ball-2","img/ball-3"], video:"video/ads/ball-1.mp4" },
+  { id:"brush", name:"Tükləmə Fırçası", desc:"Tükləri asanlıqla yığır, düymə ilə boşaldılır.", emoji:"🪮", bg:"#EAF0FA", price:25, old:32, rating:4.7, reviews:98, tag:"", hot:false, images:["img/brush-1","img/brush-2","img/brush-3"], video:"video/ads/brush-1.mp4" },
+  { id:"clipper", name:"Dırnaq Qayçısı", desc:"Təhlükəsiz kəsim — evdə rahat dırnaq baxımı.", emoji:"✂️", bg:"#EDE7DE", price:15, old:22, rating:4.6, reviews:64, tag:"Sərfəli", hot:false, images:["img/clipper-1","img/clipper-2","img/clipper-3"], video:"video/ads/clipper-1.mp4" },
+  { id:"sisal", name:"Dönən Oyuncaq Platforması", desc:"Kedinin diqqətini çəkir — divanı və pərdələri qoruyur.", emoji:"🧶", bg:"#E7F0E4", price:35, old:45, rating:4.7, reviews:51, tag:"", hot:false, images:["img/sisal-1","img/sisal-2","img/sisal-3"] }
+];
+
+/* ====== STATE ====== */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("pence_cart") || "{}"); } catch(e){ cart = {}; }
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+
+function saveCart(){ localStorage.setItem("pence_cart", JSON.stringify(cart)); }
+function money(n){ return n + " ₼"; }
+function byId(id){ return PRODUCTS.find(p => p.id === id); }
+
+/* ====== RENDER PRODUCTS ====== */
+function renderProducts(){
+  $("#productGrid").innerHTML = PRODUCTS.map(p => {
+    const imgs = p.images || [];
+    const main = imgs[0] ? `${imgs[0]}-sm.webp?v=${ASSET_V}` : "";
+    const full = imgs[0] ? `${imgs[0]}.webp?v=${ASSET_V}` : "";
+    const disc = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+    return `
+    <article class="card">
+      <div class="card-media" style="background:${p.bg}">
+        ${p.tag ? `<span class="badge ${p.hot ? "hot" : ""}">${p.tag}</span>` : ""}
+        ${disc >= 5 ? `<span class="badge disc">−${disc}%</span>` : ""}
+        ${main
+          ? `<button class="card-media-btn" data-view="${p.id}" aria-label="${p.name} — şəkillərə bax">
+               <img class="card-img" src="${main}" srcset="${main} 400w, ${full} 900w"
+                  sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 400px"
+                  width="400" height="400" alt="${p.name}" loading="eager" decoding="async" />
+               <span class="zoom-hint" aria-hidden="true">🔍</span>
+             </button>`
+          : `<span class="emoji" aria-hidden="true">${p.emoji}</span>`}
+      </div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <p class="card-desc">${p.desc}</p>
+        <div class="rating"><span aria-hidden="true">★</span> ${p.rating} <small>(${p.reviews} rəy)</small></div>
+        <div class="price-row">
+          <div class="price"><b>${money(p.price)}</b>${p.old ? `<s>${money(p.old)}</s>` : ""}</div>
+          <button class="add-btn" data-add="${p.id}" aria-label="${p.name} səbətə at">Səbətə at</button>
+        </div>
+        ${campaignActive() ? `<div class="tier-hint"><span>2 al −10%</span><span>3 al −15%</span></div>` : ""}
+      </div>
+    </article>
+  `;}).join("");
+}
+
+/* ====== CART ====== */
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function cartSubtotal(){ return Object.entries(cart).reduce((sum,[id,q])=> sum + (byId(id)?.price || 0) * q, 0); }
+
+function renderCart(){
+  const count = cartCount();
+  $("#cartCount").textContent = count;
+  const body = $("#cartBody");
+  const items = Object.entries(cart).filter(([,q])=>q>0);
+
+  if(!items.length){
+    body.innerHTML = `<div class="empty-cart"><div class="e">🐾</div><b>Səbət boşdur</b><p>Bəyəndiyiniz məhsulu səbətə atın.</p></div>`;
+    $("#cartFoot").hidden = true;
+    return;
+  }
+
+  body.innerHTML = items.map(([id,q])=>{
+    const p = byId(id); if(!p) return "";
+    const thumb = p.images?.[0] ? `${p.images[0]}-sm.webp?v=${ASSET_V}` : "";
+    const off = tierOff(q);
+    const lineSum = p.price * q;
+    const nextTier = campaignActive() ? CAMPAIGN.tiers.filter(t => t.qty > q).sort((a,b)=>a.qty-b.qty)[0] : null;
+    return `
+      <div class="cart-item">
+        <div class="ci-media" style="background:${p.bg}">
+          ${thumb
+            ? `<img src="${thumb}" width="400" height="400" alt="" loading="lazy" />`
+            : `<span aria-hidden="true">${p.emoji}</span>`}
+        </div>
+        <div class="ci-info">
+          <h3>${p.name}</h3>
+          <div class="ci-price">${money(p.price)} × ${q} = <b>${money(lineSum)}</b></div>
+          ${off > 0 ? `<div class="ci-off">−${off}% endirim: <b>−${money(Math.round(lineSum*off/100))}</b></div>` : ""}
+          <div class="ci-row">
+            <div class="qty" aria-label="${p.name} sayı">
+              <button data-dec="${id}" aria-label="Azalt">−</button>
+              <span>${q}</span>
+              <button data-inc="${id}" aria-label="Artır">+</button>
+            </div>
+            <button class="remove" data-remove="${id}">Sil</button>
+          </div>
+          ${nextTier ? `<button class="upsell-btn" data-inc="${id}">+1 əlavə et → ${nextTier.off}% endirim</button>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+
+  const sub = cartSubtotal();
+  const disc = cartDiscount();
+  const afterDisc = sub - disc.amount;
+  const fee = afterDisc >= FREE_SHIP_LIMIT ? 0 : SHIP_FEE;
+  $("#subtotal").textContent = money(sub);
+  const discRow = $("#discountRow");
+  if(disc.amount > 0){
+    discRow.hidden = false;
+    $("#discountAmount").textContent = "−" + money(disc.amount);
+  } else {
+    discRow.hidden = true;
+  }
+  $("#delivery").textContent = fee === 0 ? "Pulsuz" : money(fee);
+  $("#total").textContent = money(afterDisc + fee);
+  $("#freeNote").textContent = fee === 0
+    ? "🎉 Pulsuz çatdırılma aktivdir!"
+    : `Pulsuz çatdırılma üçün ${money(FREE_SHIP_LIMIT - afterDisc)} əlavə edin`;
+  $("#cartFoot").hidden = false;
+  updateOrderSummary();
+  updateSticky();
+}
+
+function updateOrderSummary(){
+  const box = $("#orderSummary");
+  if(!box) return;
+  const items = Object.entries(cart).filter(([,q])=>q>0);
+  const sub = cartSubtotal();
+  const disc = cartDiscount();
+  const afterDisc = sub - disc.amount;
+  const fee = afterDisc >= FREE_SHIP_LIMIT ? 0 : SHIP_FEE;
+  box.innerHTML =
+    items.map(([id,q])=>{const p=byId(id);return `<div class="os-row"><span>${p.name} × ${q}</span><span>${money(p.price*q)}</span></div>`;}).join("") +
+    (disc.amount > 0 ? `<div class="os-row brand"><span>Endirim</span><span>−${money(disc.amount)}</span></div>` : "") +
+    `<div class="os-row"><span>Çatdırılma</span><span>${fee===0?"Pulsuz":money(fee)}</span></div>` +
+    `<div class="os-row total"><span>Cəm</span><span>${money(afterDisc+fee)}</span></div>`;
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  saveCart(); renderCart(); toast("Səbətə əlavə edildi");
+}
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  saveCart(); renderCart();
+}
+
+/* ====== DRAWER / MODAL ====== */
+const overlay = $("#overlay");
+const cartEl = $("#cart");
+const checkoutEl = $("#checkout");
+let lastFocused = null;
+
+function openCart(){
+  lastFocused = document.activeElement;
+  cartEl.classList.add("open"); overlay.hidden = false;
+  requestAnimationFrame(()=>overlay.classList.add("open"));
+  cartEl.setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+  $("#closeCart").focus();
+}
+function closeCart(){
+  cartEl.classList.remove("open"); overlay.classList.remove("open");
+  cartEl.setAttribute("aria-hidden","true");
+  document.body.classList.remove("lock");
+  setTimeout(()=>{ if(!checkoutEl.classList.contains("open")) overlay.hidden = true; }, 260);
+  lastFocused && lastFocused.focus();
+}
+function openCheckout(){
+  if(!cartCount()) return;
+  resetCheckout();
+  lastFocused = document.activeElement;
+  updateOrderSummary();
+  checkoutEl.classList.add("open"); overlay.hidden = false;
+  requestAnimationFrame(()=>overlay.classList.add("open"));
+  checkoutEl.setAttribute("aria-hidden","false");
+  document.body.classList.add("lock");
+  setTimeout(()=>$("#firstName").focus(), 60);
+}
+function closeCheckout(){
+  checkoutEl.classList.remove("open");
+  checkoutEl.setAttribute("aria-hidden","true");
+  if(!cartEl.classList.contains("open")){
+    overlay.classList.remove("open");
+    document.body.classList.remove("lock");
+    setTimeout(()=>{ overlay.hidden = true; }, 260);
+  }
+  lastFocused && lastFocused.focus();
+}
+
+function trapFocus(e, container){
+  if(e.key !== "Tab") return;
+  const f = $$('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])', container)
+    .filter(el => el.offsetParent !== null);
+  if(!f.length) return;
+  const first = f[0], last = f[f.length-1];
+  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+
+/* ====== TOAST ====== */
+let toastTimer;
+function toast(msg){
+  $("#toastText").textContent = msg;
+  const t = $("#toast");
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* ====== ORDER ====== */
+function validate(){
+  let ok = true;
+  const checks = [
+    ["f-first", $("#firstName").value.trim().length >= 2],
+    ["f-last", $("#lastName").value.trim().length >= 2],
+    ["f-phone", /^[+\d][\d\s()-]{6,}$/.test($("#phone").value.trim())],
+    ["f-city", $("#city").value !== ""],
+    ["f-address", $("#address").value.trim().length >= 5]
+  ];
+  checks.forEach(([id, valid])=>{
+    const el = document.getElementById(id);
+    el.classList.toggle("invalid", !valid);
+    if(!valid) ok = false;
+  });
+  if(!ok){
+    const firstBad = $(".field.invalid input, .field.invalid select", $("#orderForm"));
+    firstBad && firstBad.focus();
+  }
+  return ok;
+}
+
+/* ====== EVENTS ====== */
+document.addEventListener("click", (e)=>{
+  const add = e.target.closest("[data-add]");
+  if(add){ addToCart(add.dataset.add); return; }
+  const inc = e.target.closest("[data-inc]");
+  if(inc){ changeQty(inc.dataset.inc, 1); return; }
+  const dec = e.target.closest("[data-dec]");
+  if(dec){ changeQty(dec.dataset.dec, -1); return; }
+  const rem = e.target.closest("[data-remove]");
+  if(rem){ delete cart[rem.dataset.remove]; saveCart(); renderCart(); return; }
+});
+
+$("#cartBtn").addEventListener("click", openCart);
+$("#closeCart").addEventListener("click", closeCart);
+
+const menuToggle = $("#menuToggle");
+const mobileMenu = $("#mobileMenu");
+menuToggle.addEventListener("click", ()=>{
+  const open = mobileMenu.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "✕" : "☰";
+  menuToggle.setAttribute("aria-label", open ? "Menyunu bağla" : "Menyunu aç");
+});
+$$("#mobileMenu a").forEach(a=>a.addEventListener("click", ()=>{
+  mobileMenu.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.textContent = "☰";
+}));
+$("#checkoutBtn").addEventListener("click", openCheckout);
+$("#closeCheckout").addEventListener("click", closeCheckout);
+overlay.addEventListener("click", ()=>{
+  if(galleryEl.classList.contains("open")) closeGallery();
+  else if(checkoutEl.classList.contains("open")) closeCheckout();
+  else closeCart();
+});
+
+document.addEventListener("keydown", (e)=>{
+  if(e.key === "Escape"){
+    if(checkoutEl.classList.contains("open")) closeCheckout();
+    else if(cartEl.classList.contains("open")) closeCart();
+  }
+  if(cartEl.classList.contains("open") && !checkoutEl.classList.contains("open")) trapFocus(e, cartEl);
+  if(checkoutEl.classList.contains("open")) trapFocus(e, checkoutEl);
+});
+
+$("#orderForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  if(!validate()) return;
+  const btn = $("#orderForm button[type=submit]");
+  btn.disabled = true;
+  btn.textContent = "Göndərilir…";
+
+  const payload = {
+    items: Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({ id, qty:q })),
+    customer: {
+      name: ($("#firstName").value.trim() + " " + $("#lastName").value.trim()).trim(),
+      phone: $("#phone").value.trim(),
+      city: $("#city").value,
+      address: $("#address").value.trim(),
+      note: $("#note").value.trim()
+    }
+  };
+
+  try {
+    const res = await fetch("/api/order", {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || data.ok === false) throw new Error(data.error || "Sifariş göndərilmədi");
+
+    cart = {}; saveCart(); renderCart();
+    showSuccess(data.orderNumber, data.total);
+  } catch(err){
+    toast(err.message || "Xəta baş verdi. Yenidən cəhd edin.", true);
+    btn.disabled = false;
+    btn.textContent = "Sifarişi tamamla →";
+  }
+});
+
+// ── Uğur ekranı ──
+function showSuccess(orderNumber, total){
+  const form = $("#orderForm");
+  form.hidden = true;
+  const box = $("#checkoutSuccess");
+  box.hidden = false;
+  $("#successNumber").textContent = orderNumber;
+  $("#successTotal").textContent = money(total);
+  const trackLink = $("#successTrack");
+  if (trackLink) trackLink.href = "/track?no=" + encodeURIComponent(orderNumber);
+  $("#checkoutTitle").textContent = "Sifariş qəbul edildi";
+  $("#closeCheckout").focus();
+}
+function resetCheckout(){
+  $("#orderForm").hidden = false;
+  $("#checkoutSuccess").hidden = true;
+  $("#checkoutTitle").textContent = "Sifarişi tamamla";
+  $("#orderForm").reset();
+  $$(".field", $("#orderForm")).forEach(f=>f.classList.remove("invalid"));
+  const btn = $("#orderForm button[type=submit]");
+  btn.disabled = false;
+  btn.textContent = "Sifarişi tamamla →";
+}
+
+$("#successClose").addEventListener("click", ()=>{ closeCheckout(); resetCheckout(); });
+
+$$("#orderForm input, #orderForm select").forEach(el=>{
+  el.addEventListener("input", ()=> el.closest(".field").classList.remove("invalid"));
+  el.addEventListener("change", ()=> el.closest(".field").classList.remove("invalid"));
+});
+
+/* ====== İl ====== */
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ====== Kataloqu serverdən sinxronlaşdır ====== */
+async function syncCatalog(){
+  try{
+    const res = await fetch("/api/catalog");
+    if(!res.ok) return;
+    const data = await res.json();
+    if(data.freeShipLimit) FREE_SHIP_LIMIT = data.freeShipLimit;
+    if(data.shipFee) SHIP_FEE = data.shipFee;
+    if(Array.isArray(data.products) && data.products.length){
+      const byId = new Map(data.products.map(p=>[p.id, p]));
+      PRODUCTS = PRODUCTS.map(p=>{
+        const s = byId.get(p.id);
+        return s ? { ...p, price:s.price, old:s.old ?? p.old } : p;
+      });
+      renderProducts();
+      renderCart();
+    }
+  }catch{ /* statik rejimdə səssiz keç */ }
+}
+
+/* ====== QALEREYA ====== */
+const galleryEl = $("#gallery");
+let galProduct = null;
+let galIndex = 0;
+let galLastFocus = null;
+
+let galItems = [];
+
+function openGallery(id){
+  const p = byId(id);
+  if(!p || ((!p.images || !p.images.length) && !p.video)) return;
+  galProduct = p;
+  galIndex = 0;
+  galLastFocus = document.activeElement;
+
+  $("#galleryTitle").textContent = p.name;
+  $("#galleryPrice").textContent = money(p.price);
+  const oldEl = $("#galleryOld");
+  oldEl.textContent = p.old ? money(p.old) : "";
+  oldEl.style.display = p.old ? "" : "none";
+
+  // Birinci video (varsa), sonra şəkillər
+  galItems = [];
+  if(p.video) galItems.push({ type:"video", src:p.video });
+  (p.images || []).forEach(src => galItems.push({ type:"img", src }));
+
+  $("#galleryThumbs").innerHTML = galItems.map((it, i) => `
+    <button class="g-thumb" role="tab" data-thumb="${i}"
+            aria-selected="${i === 0}" aria-label="${it.type==="video" ? "Video" : "Şəkil " + i}">
+      ${it.type === "video"
+        ? `<span class="g-vid" aria-hidden="true">▶</span>`
+        : `<img src="${it.src}-sm.webp?v=${ASSET_V}" width="400" height="400" alt="" loading="lazy" />`}
+    </button>`).join("");
+
+  showGalleryImage(0);
+
+  galleryEl.classList.add("open");
+  galleryEl.setAttribute("aria-hidden","false");
+  overlay.hidden = false;
+  requestAnimationFrame(()=>overlay.classList.add("open"));
+  document.body.classList.add("lock");
+  $("#closeGallery").focus();
+}
+
+function showGalleryImage(i){
+  if(!galProduct || !galItems.length) return;
+  galIndex = (i + galItems.length) % galItems.length;
+  const it = galItems[galIndex];
+  const img = $("#galleryImg");
+  const vid = $("#galleryVideo");
+
+  if(it.type === "video"){
+    img.style.display = "none";
+    vid.style.display = "block";
+    if(vid.getAttribute("src") !== it.src){
+      vid.src = it.src;
+    }
+    vid.play().catch(()=>{});
+  } else {
+    vid.pause();
+    vid.style.display = "none";
+    img.style.display = "";
+    img.src = `${it.src}.webp?v=${ASSET_V}`;
+    img.alt = `${galProduct.name} — şəkil ${galIndex}`;
+  }
+
+  $$("#galleryThumbs .g-thumb").forEach((t, idx)=>{
+    t.setAttribute("aria-selected", String(idx === galIndex));
+  });
+  $("#galPrev").disabled = galItems.length < 2;
+  $("#galNext").disabled = galItems.length < 2;
+}
+
+function closeGallery(){
+  galleryEl.classList.remove("open");
+  galleryEl.setAttribute("aria-hidden","true");
+  overlay.classList.remove("open");
+  if(!cartEl.classList.contains("open") && !checkoutEl.classList.contains("open")){
+    document.body.classList.remove("lock");
+    setTimeout(()=>{ overlay.hidden = true; }, 260);
+  }
+  galProduct = null;
+  galLastFocus && galLastFocus.focus();
+}
+
+document.addEventListener("click", (e)=>{
+  const view = e.target.closest("[data-view]");
+  if(view){ openGallery(view.dataset.view); return; }
+  const thumb = e.target.closest("[data-thumb]");
+  if(thumb){ showGalleryImage(Number(thumb.dataset.thumb)); return; }
+});
+
+$("#closeGallery").addEventListener("click", closeGallery);
+$("#galPrev").addEventListener("click", ()=> showGalleryImage(galIndex - 1));
+$("#galNext").addEventListener("click", ()=> showGalleryImage(galIndex + 1));
+$("#galleryAdd").addEventListener("click", ()=>{
+  if(!galProduct) return;
+  const id = galProduct.id;
+  closeGallery();
+  addToCart(id);
+});
+
+// Klaviatura
+document.addEventListener("keydown", (e)=>{
+  if(!galleryEl.classList.contains("open")) return;
+  if(e.key === "ArrowLeft"){ e.preventDefault(); showGalleryImage(galIndex - 1); }
+  else if(e.key === "ArrowRight"){ e.preventDefault(); showGalleryImage(galIndex + 1); }
+  else if(e.key === "Escape"){ closeGallery(); }
+  else trapFocus(e, galleryEl);
+});
+
+// Svayp (mobil)
+let touchX = null;
+$(".gallery-main").addEventListener("touchstart", (e)=>{ touchX = e.touches[0].clientX; }, {passive:true});
+$(".gallery-main").addEventListener("touchend", (e)=>{
+  if(touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(dx) > 45) showGalleryImage(galIndex + (dx < 0 ? 1 : -1));
+  touchX = null;
+}, {passive:true});
+
+/* ====== KAMPANİYA: geri sayım ====== */
+function pad2(n){ return String(n).padStart(2,"0"); }
+
+function updateCountdown(){
+  const el = $("#countdown");
+  if(!el) return;
+  if(!campaignActive()){
+    $("#announceBar").hidden = true;
+    document.querySelectorAll(".tier-hint").forEach(el => el.remove());
+    return;
+  }
+  const left = CAMPAIGN.endsAt.getTime() - Date.now();
+  if(left <= 0){ updateCountdown(); return; }
+  const d = Math.floor(left / 86400000);
+  const h = Math.floor(left % 86400000 / 3600000);
+  const m = Math.floor(left % 3600000 / 60000);
+  const s = Math.floor(left % 60000 / 1000);
+  el.textContent = d > 0 ? `${d} gün ${pad2(h)}:${pad2(m)}:${pad2(s)}` : `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+}
+
+$("#campName").textContent = CAMPAIGN.name;
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ====== MOBİL STICKY SƏBƏT ====== */
+function updateSticky(){
+  const el = $("#stickyCta");
+  if(!el) return;
+  const n = cartCount();
+  const sub = cartSubtotal();
+  const disc = cartDiscount();
+  const total = sub - disc.amount;
+  if(n > 0){
+    el.hidden = false;
+    el.classList.add("show");
+    $("#scPrice").textContent = money(total);
+    $("#scCount").textContent = `${n} məhsul${disc.amount ? " · endirim tətbiq olundu" : ""}`;
+  } else {
+    el.classList.remove("show");
+    el.hidden = true;
+  }
+}
+$("#scBtn").addEventListener("click", openCart);
+
+/* ====== INIT ====== */
+renderProducts();
+renderCart();
+syncCatalog();
+</script>
+</body>
+</html>
