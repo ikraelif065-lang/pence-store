@@ -1,8 +1,8 @@
-services:
+﻿services:
   - type: web
     name: pence-store
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: cd server && npm ci --omit=dev
     startCommand: cd server && node src/server.js
     healthCheckPath: /health
@@ -33,3 +33,4 @@ services:
         value: "2026-12-31T23:59:00+04:00"
       - key: ADMIN_TOKEN
         sync: false
+
