@@ -45,6 +45,12 @@
 - Gerçek ürün çekimleri (CJ)
 - Azerbaycan dilinde hook + fayda + fiyat + CTA
 - Tam reklam planı: `REKLAM.md`
+- **FB Ads Manager kurulum rehberi: `REKLAM-KURULUM.md`**
+
+### Facebook Pixel
+- 5 hadisə izlənir: PageView, ViewContent, AddToCart, InitiateCheckout, Purchase
+- Pixel ID boş olsa script yüklenmir (sayt yavaşlamır)
+- `FB_PIXEL_ID` env ilə aktivləşir
 
 ---
 
@@ -90,13 +96,27 @@ Railway → Settings → Billing → Add payment method
 ```
 Hobby plan: $5/ay (~256 TL). 30 gün trial kart olmadan çalışır.
 
-### 4. CJ bakiyesi (ilk siparişte)
+### 4. Facebook Business Manager (pulsuz)
+```
+business.facebook.com → Create account → Pəncə
+```
+Sonra **Events Manager → Pixel yarat** → ID'yi `server/.env` → `FB_PIXEL_ID`'ye yaz.
+
+Detaylı: **`REKLAM-KURULUM.md`**
+
+### 5. ⚠️ REKLAM HESABI KARTI (yalnız sən)
+```
+Business Settings → Ad Accounts → Create → Billing → Add card
+```
+Para birimi **USD** seç (AZN desteklenmiyor). Minimum $10.
+
+### 6. CJ bakiyesi (ilk siparişte)
 ```
 cjdropshipping.com → My CJ → Wallet → Deposit
 ```
 $30 önerilir (~1.537 TL).
 
-### 5. ⚠️ Domain (opsiyonel, sonra)
+### 7. ⚠️ Domain (opsiyonel, sonra)
 `pence.az` — AZNIC veya Namecheap. Bu adımda ödeme gerekir.
 
 ---
