@@ -325,6 +325,8 @@
   .cs-actions{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
   .cs-actions .btn{flex:1;min-width:140px}
   .cs-hint{font-size:.78rem;color:var(--muted);margin:.9rem 0 0}
+  .cs-contact{font-size:.82rem;color:var(--muted);margin:.5rem 0 0;padding-top:.8rem;border-top:1px solid var(--line)}
+  .cs-contact a{color:var(--green);font-weight:700;white-space:nowrap}
 
   /* Toast */
   .toast{position:fixed;bottom:1.4rem;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.75rem 1.15rem;border-radius:999px;font-size:.86rem;font-weight:600;z-index:130;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:.5rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
@@ -704,6 +706,7 @@
         <button class="btn btn-ghost" type="button" id="successClose">Bağla</button>
       </div>
       <p class="cs-hint">Bu nömrəni saxlayın — sifarişin vəziyyətini istənilən vaxt yoxlaya bilərsiniz.</p>
+      <p class="cs-contact">Sualınız var? <a href="tel:+994542235903">+994 54 223 59 03</a></p>
     </div>
   </div>
 </div>
@@ -754,6 +757,39 @@
 let FREE_SHIP_LIMIT = 50;   // ₼ — serverdən yenilənir
 let SHIP_FEE = 5;           // ₼ — serverdən yenilənir
 const ASSET_V = "3";        // şəkil keşini qırmaq üçün versiya
+
+/* ====== META (FACEBOOK) PIXEL ====== */
+let PIXEL_READY = false;
+
+function initPixel(pixelId){
+  if(!pixelId || PIXEL_READY || window.__pixelLoading) return;
+  window.__pixelLoading = true;
+  !function(f,b,e,v,n,t,s){
+    if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)
+  }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', pixelId);
+  window.fbq('track', 'PageView');
+  PIXEL_READY = true;
+}
+
+/** Pixel hadisəsi — pixel yoxdursa səssiz keçir */
+function fbTrack(event, data){
+  if(!PIXEL_READY || typeof window.fbq !== "function") return;
+  try { window.fbq('track', event, data || {}); } catch(_) {}
+}
+
+// Səhifədə "səbətə at" düyməsi varsa ViewContent (kataloq baxışı)
+document.addEventListener("DOMContentLoaded", () => {
+  window.addEventListener("load", () => {
+    setTimeout(() => fbTrack('ViewContent', { content_type: 'product', content_name: 'Kataloq' }), 1200);
+  });
+});
+
 
 /* Kampaniya — REAL bitiş tarixi. Vaxtı keçəndə avtomatik söndürülür. */
 const CAMPAIGN = {
@@ -934,6 +970,16 @@ function updateOrderSummary(){
 function addToCart(id){
   cart[id] = (cart[id] || 0) + 1;
   saveCart(); renderCart(); toast("Səbətə əlavə edildi");
+  const p = byId(id);
+  if(p){
+    fbTrack('AddToCart', {
+      content_type: 'product',
+      content_ids: [id],
+      content_name: p.name,
+      value: p.price,
+      currency: 'AZN'
+    });
+  }
 }
 function changeQty(id, delta){
   cart[id] = (cart[id] || 0) + delta;
@@ -966,6 +1012,15 @@ function openCheckout(){
   if(!cartCount()) return;
   resetCheckout();
   lastFocused = document.activeElement;
+  const sub = cartSubtotal();
+  const disc = cartDiscount();
+  fbTrack('InitiateCheckout', {
+    content_type: 'product',
+    content_ids: Object.keys(cart),
+    num_items: cartCount(),
+    value: sub - disc.amount,
+    currency: 'AZN'
+  });
   updateOrderSummary();
   checkoutEl.classList.add("open"); overlay.hidden = false;
   requestAnimationFrame(()=>overlay.classList.add("open"));
@@ -1117,6 +1172,12 @@ function showSuccess(orderNumber, total){
   $("#successTotal").textContent = money(total);
   const trackLink = $("#successTrack");
   if (trackLink) trackLink.href = "/track?no=" + encodeURIComponent(orderNumber);
+  fbTrack('Purchase', {
+    value: total,
+    currency: 'AZN',
+    content_type: 'product',
+    num_items: cartCount() || undefined
+  });
   $("#checkoutTitle").textContent = "Sifariş qəbul edildi";
   $("#closeCheckout").focus();
 }
@@ -1150,11 +1211,12 @@ async function syncCatalog(){
     const data = await res.json();
     if(data.freeShipLimit) FREE_SHIP_LIMIT = data.freeShipLimit;
     if(data.shipFee) SHIP_FEE = data.shipFee;
+    if(data.pixelId) initPixel(data.pixelId);
     if(Array.isArray(data.products) && data.products.length){
       const byId = new Map(data.products.map(p=>[p.id, p]));
       PRODUCTS = PRODUCTS.map(p=>{
         const s = byId.get(p.id);
-        return s ? { ...p, price:s.price, old:s.old ?? p.old } : p;
+        return s ? { ...p, price:s.price, old:s.old ?? p.old, stock:s.stock ?? null } : p;
       });
       renderProducts();
       renderCart();
@@ -1176,6 +1238,14 @@ function openGallery(id){
   galProduct = p;
   galIndex = 0;
   galLastFocus = document.activeElement;
+
+  fbTrack('ViewContent', {
+    content_type: 'product',
+    content_ids: [p.id],
+    content_name: p.name,
+    value: p.price,
+    currency: 'AZN'
+  });
 
   $("#galleryTitle").textContent = p.name;
   $("#galleryPrice").textContent = money(p.price);

@@ -202,10 +202,23 @@ Videolar həm də **saytda məhsul qalereyasında** oynayır — dönüşümü a
 
 Tam reklam planı, kopirayt və büdcə → **`REKLAM.md`**
 
+**Addım-addım FB Ads Manager quraşdırma → `REKLAM-KURULUM.md`**
+
 ```bash
 cd server
 node scripts/build-ads.js    # klipləri yenidən yarat
 ```
+
+### Facebook Pixel
+
+Reklamın işləməsi üçün **mütləqdir**. `server/.env`:
+
+```env
+FB_PIXEL_ID=1234567890123456
+```
+
+İzlənən hadisələr: `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout`, `Purchase`.
+ID boş olsa script yüklənmir — sayt yavaşlamır.
 
 ## Fayl strukturu
 

@@ -197,7 +197,14 @@ app.get("/api/catalog", async (req, res) => {
     freeShipLimit: FREE_SHIP_LIMIT,
     shipFee: SHIP_FEE,
     campaignEndsAt: process.env.CAMPAIGN_ENDS_AT || "2026-12-31T23:59:00+04:00",
-    products: catalog.map((p) => ({ id: p.id, name: p.name, price: p.price, old: p.old }))
+    pixelId: process.env.FB_PIXEL_ID || "",
+    products: catalog.map((p) => ({
+      id: p.id,
+      name: p.name,
+      price: p.price,
+      old: p.old,
+      stock: p.stock ?? null
+    }))
   });
 });
 
