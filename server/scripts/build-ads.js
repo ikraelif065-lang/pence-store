@@ -147,6 +147,7 @@ function discountPct(ad) {
 const GRAD = "gradients=s=1080x1920:c0=0x1FA36B:c1=0x146C54:c2=0x0E3F31:n=3:x0=540:y0=0:x1=540:y1=1920:d=10";
 const END_START = 6.7; // son ~2.3 san endirim kartı
 const END = `gte(t\\,${END_START})`;
+const END_OV = `gte(t,${END_START})`;
 const CTA = "Sifariş: pence-store.onrender.com";
 const OFFER_LINE = "2 al -10%  ·  3 al -15%";
 const SHIP_LINE = "50₼-dən pulsuz çatdırılma";
@@ -230,9 +231,10 @@ for (const ad of ADS) {
     "[bgblur][main]overlay=(W-w)/2:(H-h)/2-60[base]",
     // alt blok üçün tünd panel
     `[base]drawbox=x=0:y=${L.panelY}:w=1080:h=600:color=${TEAL}@0.86:t=fill[panel]`,
-    "[panel]" + main.concat(end).join(",") + "[v0]",
-    "[1:v]setsar=1[grad]",
-    `[v0][grad]overlay=enable='${END}'[v]`
+    "[panel]" + main.join(",") + "[v0]",
+    "[1:v]setpts=PTS-STARTPTS,setsar=1,format=yuv420p," + end.join(",") + "[grad]",
+    "[v0]setpts=PTS-STARTPTS,setsar=1[vs]",
+    `[vs][grad]overlay=enable='gte(t\\,${END_START})':shortest=1,format=yuv420p[v]`
   ].join(";");
 
   try {
@@ -265,3 +267,4 @@ for (const ad of ADS) {
 
 await fs.writeFile(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
 console.log("\n" + manifest.length + " reklam hazır → " + OUT);
+
