@@ -1,4 +1,4 @@
-# Pəncə — Reklam Playbook (Aralık 2026)
+﻿# Pəncə — Reklam Playbook (Aralık 2026)
 
 Bu dosya, Pəncə için Meta reklamlarında **ne yapacağını, neden yapacağını, ne zaman duracağını** anlatır.
 Azerice reklam metinleri ve hook'lar dahil. Diğer dosyalar: `REKLAM.md` (kısa plan), `REKLAM-KURULUM.md` (tıklama rehberi).
@@ -263,3 +263,20 @@ Yarın sabah sende:
 5. 48 saat dokunma; günde 1 kez tabloyu doldur.
 
 Sonra bende: sonuçlara göre karar (kapat / büyüt / yeni hook), gerekirse yeni video kurgusu ve retargeting kurulumu.
+
+---
+
+## 11. Bazar araşdırması (Bakı, dekabr 2026) — qiymət qərarı
+
+| Məhsul | Bizim qiymət | Bakı mağazaları | Qərar |
+|---|---|---|---|
+| Axan Su Fontanı | 45₼ (əvvəl 59₼) | PetKit 74.9-174.9₼, Baku Electronics 79.99-199.99₼, Nunbell 46₼ (2-si-1-də) | **Rəqabətli ✅ — qiymət yazılır** |
+| Tük Təmizləyici Əlcək | 19₼ | Nunbell 9₼, Beeztees 13-15₼ | Baha ❌ — qiymət yazılmır, təklif yazılır |
+| Tüklətmə Fırçası | 25₼ | Beeztees 15-16₼, PetKit 24.9₼ | Baha ❌ |
+| Dırnaq Qayçısı | 15₼ | Beeztees 8₼, PetKit LED 19.9₼ | Orta ❌ |
+| Pəncə Top | 29₼ | interaktiv oyuncaqlar 8-29₼ | Yüksək ❌ |
+| Dönən Platforma | 35₼ | birbaşa müqayisə tapılmadı | Təsdiqlənməyib ❌ |
+
+Qayda: yalnız **rəqabətli** məhsulda qiymət yaz; qalanlarında "2 al -10%, 3 al -15%, 50₼-dən pulsuz çatdırılma" təklifi yaz. Qiymətləri baha göstərmək reklamı öldürür.
+
+Reklam videolarında qiymət formatı: köhnə qiymət **qırmızı + üstündən qırmızı xətt**, yeni qiymət **yaşıl, böyük**, video sonunda 2.3 saniyəlik endirim kartı (-%22). server/scripts/build-ads.js ilə yenidən qurulur.
