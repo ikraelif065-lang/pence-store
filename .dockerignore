@@ -1,0 +1,9 @@
+node_modules
+server/node_modules
+server/data/*.json
+server/data/*.corrupt-*
+.git
+.env
+server/.env
+video/raw
+*.log
