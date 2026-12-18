@@ -107,6 +107,14 @@ export async function updateOrder(id, patch) {
   return orders[idx];
 }
 
+export async function deleteOrder(id) {
+  const orders = await getOrders();
+  const next = orders.filter((o) => o.id !== id);
+  if (next.length === orders.length) return false;
+  await writeJson(ORDERS_FILE, next);
+  return true;
+}
+
 export function nextOrderNumber() {
   const d = new Date();
   const stamp = [

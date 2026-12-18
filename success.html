@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ödəniş təsdiqi — Pəncə</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23B85C38'/%3E%3Cpath d='M12 19.4s-6.2-3.7-6.2-7.9A3.8 3.8 0 0 1 12 8.5a3.8 3.8 0 0 1 6.2 3c0 4.2-6.2 7.9-6.2 7.9z' fill='%23fff'/%3E%3C/svg%3E" />
+<style>
+  :root{--clay:#B85C38;--ink:#2A2320;--muted:#7A6B60;--cream:#FDF9F4;--line:#EBDFD2;--sage:#6F8F6B}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);display:grid;place-items:center;min-height:100vh;padding:22px;line-height:1.6}
+  .card{background:#FFFCF7;border:1px solid var(--line);border-radius:24px;padding:38px 30px;max-width:540px;width:100%;text-align:center;box-shadow:0 24px 60px -36px rgba(70,42,26,.4)}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none;color:inherit;margin-bottom:22px}
+  .brand i{width:34px;height:34px;border-radius:10px;background:var(--clay);display:grid;place-items:center;color:#fff;font-style:normal;font-size:17px}
+  .ico{width:76px;height:76px;border-radius:50%;background:#ECF2E8;color:#4f6f4b;display:grid;place-items:center;font-size:36px;margin:0 auto 18px}
+  .spin{width:46px;height:46px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--clay);animation:sp 1s linear infinite;margin:0 auto 18px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  h1{font-size:27px;margin:0 0 8px;line-height:1.2}
+  p{color:var(--muted);margin:6px 0;font-size:15px}
+  .num{display:inline-block;background:#F8E7DE;border:1px dashed var(--clay);border-radius:12px;padding:10px 20px;font-weight:800;margin:14px 0;letter-spacing:.03em}
+  .btn{display:inline-block;background:#2A2320;color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;margin:8px 6px 0}
+  .btn.ghost{background:transparent;color:#2A2320;border:2px solid #2A2320}
+  .err{color:#a93226;font-weight:600}
+</style>
+</head>
+<body>
+  <div class="card">
+    <a class="brand" href="/"><i>🐾</i>Pəncə</a>
+    <div id="pending" class="spin" aria-hidden="true"></div>
+    <div id="done" class="ico" hidden>✓</div>
+    <h1 id="title">Ödəniş təsdiqlənir…</h1>
+    <p id="msg">Bir az gözləyin, ödənişi Stripe ilə yoxlayırıq.</p>
+    <div class="num" id="num" hidden></div>
+    <p id="total" hidden></p>
+    <p id="next" hidden></p>
+    <div>
+      <a class="btn" id="trackBtn" href="/track" hidden>Sifarişi izlə</a>
+      <a class="btn ghost" href="/">Mağazaya qayıt</a>
+    </div>
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+function show(ok, data){
+  $("pending").hidden = true;
+  $("done").hidden = false;
+  if(ok){
+    $("title").textContent = "Təşəkkürlər! Ödəniş alındı.";
+    $("msg").textContent = "Sifarişiniz təsdiqləndi. Qəbz e-poçtunuza göndərildi.";
+    if(data.orderNumber){
+      $("num").textContent = data.orderNumber; $("num").hidden = false;
+      const t = $("trackBtn"); t.hidden = false; t.href = "/track?no=" + encodeURIComponent(data.orderNumber);
+    }
+    if(data.total != null){ $("total").textContent = "Məbləğ: " + data.total + " ₼"; $("total").hidden = false; }
+    $("next").textContent = "Sifarişiniz hazırlanır və ən qısa zamanda yola salınacaq.";
+    $("next").hidden = false;
+    try { localStorage.removeItem("pence_cart"); } catch {}
+  } else {
+    $("done").style.background = "#ffe9e5"; $("done").style.color = "#a93226"; $("done").textContent = "!";
+    $("title").textContent = "Ödəniş təsdiqlənmədi";
+    $("msg").innerHTML = '<span class="err">' + (data.error || "Xəta baş verdi.") + '</span><br />Kartınızdan məbləğ çıxılıbsa, qəbz ilə bizimlə əlaqə saxlayın: +994 54 223 59 03';
+  }
+}
+(async () => {
+  const sessionId = new URLSearchParams(location.search).get("session_id");
+  if(!sessionId){ show(false, { error: "Ödəniş istinadı yoxdur." }); return; }
+  try {
+    const res = await fetch("/api/checkout/confirm?session_id=" + encodeURIComponent(sessionId));
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || !data.ok){ show(false, data); return; }
+    if(data.paid) show(true, data);
+    else show(false, { error: "Ödəniş hələ tamamlanmayıb." });
+  } catch {
+    show(false, { error: "Şəbəkə xətası. Səhifəni yeniləyin." });
+  }
+})();
+</script>
+</body>
+</html>

@@ -244,3 +244,13 @@ pence-store/
 - `/admin` linkini müştərilərə göstərmə
 - `ADMIN_TOKEN` uzun olsun
 - Server `server/`, `data/`, `.env` sorğularına 404 qaytarır
+
+## Kart odemesi (Stripe)
+
+- .env icinde STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_CURRENCY=usd, STRIPE_AZN_RATE=1.70 olmalidir.
+- Kokdaki stripe-key-ayarla.ps1 -Key sk_test_... scripti her iki saytin .env faylina key'i yazir.
+- Checkout -> Stripe Checkout (kart/Apple Pay/Google Pay) -> /success sehifesi odenisi sunucuda tesdiq edir.
+- Admin panelde odenis statusu ve 'Odenis alindi' / 'Odenilib' gorunur.
+- Qiymetler AZN-dir; Stripe AZN qebul etmir, ona gore mebleg STRIPE_CURRENCY ve STRIPE_AZN_RATE ile cevrilir.
+- Canlida webhook: https://DOMEN/api/stripe/webhook (checkout.session.completed, checkout.session.async_payment_succeeded).
+

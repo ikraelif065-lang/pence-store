@@ -689,8 +689,8 @@
         <textarea id="note" name="note" rows="2" placeholder="Məs: gündüz zəng edin"></textarea>
       </div>
       <div class="order-summary" id="orderSummary"></div>
-      <button class="btn btn-primary" type="submit">Sifarişi tamamla →</button>
-      <p class="hint" style="text-align:center;margin:0">Sifarişiniz qeydə alınır və dərhal təchizatçıya ötürülür.</p>
+      <button class="btn btn-primary" type="submit" id="orderSubmit">Sifarişi tamamla →</button>
+      <p class="hint" style="text-align:center;margin:0" id="orderHint">Sifarişiniz qeydə alınır və dərhal təchizatçıya ötürülür.</p>
     </form>
     <div class="checkout-success" id="checkoutSuccess" hidden>
       <div class="cs-icon" aria-hidden="true">✓</div>
@@ -756,7 +756,20 @@
 /* ====== KONFİQURASİYA ====== */
 let FREE_SHIP_LIMIT = 50;   // ₼ — serverdən yenilənir
 let SHIP_FEE = 5;           // ₼ — serverdən yenilənir
+let STRIPE_ENABLED = false; // kart ödənişi (Stripe) aktivdir?
 const ASSET_V = "3";        // şəkil keşini qırmaq üçün versiya
+
+function submitLabel(){
+  return STRIPE_ENABLED ? "Kartla ödə →" : "Sifarişi tamamla →";
+}
+function applyPayMode(){
+  const btn = $("#orderSubmit");
+  const hint = $("#orderHint");
+  if(btn) btn.textContent = submitLabel();
+  if(hint) hint.textContent = STRIPE_ENABLED
+    ? "Kartla təhlükəsiz ödəniş (Stripe) · Visa, Mastercard, Apple Pay, Google Pay"
+    : "Sifarişiniz qeydə alınır və dərhal təchizatçıya ötürülür.";
+}
 
 /* ====== META (FACEBOOK) PIXEL ====== */
 let PIXEL_READY = false;
@@ -1131,7 +1144,7 @@ $("#orderForm").addEventListener("submit", async (e)=>{
   if(!validate()) return;
   const btn = $("#orderForm button[type=submit]");
   btn.disabled = true;
-  btn.textContent = "Göndərilir…";
+  btn.textContent = STRIPE_ENABLED ? "Ödəniş səhifəsinə keçid…" : "Göndərilir…";
 
   const payload = {
     items: Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({ id, qty:q })),
@@ -1145,7 +1158,7 @@ $("#orderForm").addEventListener("submit", async (e)=>{
   };
 
   try {
-    const res = await fetch("/api/order", {
+    const res = await fetch(STRIPE_ENABLED ? "/api/checkout" : "/api/order", {
       method:"POST",
       headers:{ "Content-Type":"application/json" },
       body: JSON.stringify(payload)
@@ -1153,12 +1166,17 @@ $("#orderForm").addEventListener("submit", async (e)=>{
     const data = await res.json().catch(()=>({}));
     if(!res.ok || data.ok === false) throw new Error(data.error || "Sifariş göndərilmədi");
 
+    if(STRIPE_ENABLED && data.url){
+      window.location.href = data.url; // Stripe güvenli ödeme sayfası
+      return;
+    }
+
     cart = {}; saveCart(); renderCart();
     showSuccess(data.orderNumber, data.total);
   } catch(err){
     toast(err.message || "Xəta baş verdi. Yenidən cəhd edin.", true);
     btn.disabled = false;
-    btn.textContent = "Sifarişi tamamla →";
+    btn.textContent = submitLabel();
   }
 });
 
@@ -1187,9 +1205,10 @@ function resetCheckout(){
   $("#checkoutTitle").textContent = "Sifarişi tamamla";
   $("#orderForm").reset();
   $$(".field", $("#orderForm")).forEach(f=>f.classList.remove("invalid"));
+  applyPayMode();
   const btn = $("#orderForm button[type=submit]");
   btn.disabled = false;
-  btn.textContent = "Sifarişi tamamla →";
+  btn.textContent = submitLabel();
 }
 
 $("#successClose").addEventListener("click", ()=>{ closeCheckout(); resetCheckout(); });
@@ -1212,6 +1231,10 @@ async function syncCatalog(){
     if(data.freeShipLimit) FREE_SHIP_LIMIT = data.freeShipLimit;
     if(data.shipFee) SHIP_FEE = data.shipFee;
     if(data.pixelId) initPixel(data.pixelId);
+    if(typeof data.stripeEnabled === "boolean"){
+      STRIPE_ENABLED = data.stripeEnabled;
+      applyPayMode();
+    }
     if(Array.isArray(data.products) && data.products.length){
       const byId = new Map(data.products.map(p=>[p.id, p]));
       PRODUCTS = PRODUCTS.map(p=>{
@@ -1401,6 +1424,9 @@ $("#scBtn").addEventListener("click", openCart);
 renderProducts();
 renderCart();
 syncCatalog();
+if(location.search.includes("checkout=cancelled")){
+  setTimeout(()=>toast("Ödəniş ləğv edildi. Səbətiniz qorunub."), 400);
+}
 </script>
 </body>
 </html>

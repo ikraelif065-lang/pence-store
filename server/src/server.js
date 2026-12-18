@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import Stripe from "stripe";
 import * as cj from "./cj.js";
 import {
   getCatalog,
@@ -9,6 +10,7 @@ import {
   getOrders,
   saveOrder,
   updateOrder,
+  deleteOrder,
   nextOrderNumber
 } from "./store.js";
 
@@ -18,13 +20,145 @@ const ROOT = path.join(__dirname, "..", ".."); // pence-store/
 const app = express();
 app.disable("x-powered-by");
 app.set("trust proxy", 1); // Railway/Proxy arxasında real IP
-app.use(express.json({ limit: "32kb" }));
+app.use(
+  express.json({
+    limit: "32kb",
+    verify(req, res, buf) {
+      req.rawBody = buf;
+    }
+  })
+);
 
 const PORT = Number(process.env.PORT || 3000);
 const FREE_SHIP_LIMIT = Number(process.env.FREE_SHIP_LIMIT || 50);
 const SHIP_FEE = Number(process.env.SHIP_FEE || 5);
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 const IS_PROD = process.env.NODE_ENV === "production";
+
+/* ── Stripe (kart ödənişi) ───────────────────────────────── */
+// Qiymətlər AZN-dir; Stripe AZN dəstəkləmir, ona görə məbləğ STRIPE_CURRENCY-yə
+// (default USD) STRIPE_AZN_RATE (1 vahid = neçə AZN) ilə çevrilir.
+const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || "";
+const stripe = STRIPE_SECRET_KEY ? new Stripe(STRIPE_SECRET_KEY) : null;
+const STRIPE_CURRENCY = (process.env.STRIPE_CURRENCY || "usd").toLowerCase();
+const STRIPE_AZN_RATE = Number(process.env.STRIPE_AZN_RATE || 1.7);
+const SITE_URL = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/$/, "");
+
+function aznToStripeCents(azn) {
+  return Math.max(0, Math.round((Number(azn) / STRIPE_AZN_RATE) * 100));
+}
+
+function parseOrderInput(body) {
+  const { items, customer } = body || {};
+  if (!Array.isArray(items) || items.length === 0) return { error: "Səbət boşdur" };
+  if (items.length > 20) return { error: "Çox sayda məhsul" };
+  if (!customer || typeof customer !== "object") return { error: "Müştəri məlumatı çatışmır" };
+  return { items, customer };
+}
+
+function validateCustomer(customer) {
+  const name = String(customer.name || "").trim();
+  const phone = String(customer.phone || "").trim();
+  const city = String(customer.city || "").trim();
+  const address = String(customer.address || "").trim();
+  const note = String(customer.note || "").trim().slice(0, 500);
+  if (name.length < 2) return { error: "Ad düzgün deyil" };
+  if (!/^[+\d][\d\s()\-]{6,}$/.test(phone)) return { error: "Telefon düzgün deyil" };
+  if (!city) return { error: "Şəhər seçilməyib" };
+  if (address.length < 5) return { error: "Ünvan düzgün deyil" };
+  return { customer: { name, phone, city, address, note } };
+}
+
+async function priceOrder(items) {
+  const catalog = await getCatalog();
+  const lines = [];
+  for (const raw of items) {
+    const product = catalog.find((p) => p.id === raw?.id);
+    const qty = Math.floor(Number(raw?.qty));
+    if (!product) return { error: "Naməlum məhsul" };
+    if (!Number.isFinite(qty) || qty < 1 || qty > 10) return { error: "Yanlış miqdar" };
+    lines.push({ id: product.id, name: product.name, qty, price: product.price, sum: product.price * qty });
+  }
+
+  const subtotal = lines.reduce((s, l) => s + l.sum, 0);
+  const tiers = [
+    { qty: 3, off: 15 },
+    { qty: 2, off: 10 }
+  ];
+  const campaignEnd = new Date(process.env.CAMPAIGN_ENDS_AT || "2026-12-31T23:59:00+04:00");
+  const campaignOn = Date.now() < campaignEnd.getTime();
+
+  let discount = 0;
+  const discountLines = [];
+  if (campaignOn) {
+    for (const l of lines) {
+      const tier = tiers.find((t) => l.qty >= t.qty);
+      if (tier) {
+        const d = Math.round((l.sum * tier.off) / 100);
+        discount += d;
+        discountLines.push({ id: l.id, qty: l.qty, off: tier.off, amount: d });
+      }
+    }
+  }
+
+  const afterDiscount = subtotal - discount;
+  const shipping = afterDiscount >= FREE_SHIP_LIMIT ? 0 : SHIP_FEE;
+  const total = afterDiscount + shipping;
+  return { lines, subtotal, discount, discountLines, afterDiscount, shipping, total };
+}
+
+async function buildOrder(body) {
+  const parsed = parseOrderInput(body);
+  if (parsed.error) return { status: 400, error: parsed.error };
+  const checked = validateCustomer(parsed.customer);
+  if (checked.error) return { status: 400, error: checked.error };
+  const priced = await priceOrder(parsed.items);
+  if (priced.error) return { status: 400, error: priced.error };
+
+  const order = await saveOrder({
+    id: nextOrderNumber(),
+    number: null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    status: "new",
+    customer: checked.customer,
+    items: priced.lines,
+    subtotal: priced.subtotal,
+    discount: priced.discount,
+    discountLines: priced.discountLines,
+    shipping: priced.shipping,
+    total: priced.total,
+    payment: { paid: false, paidAt: null, method: null, note: "" },
+    cj: null
+  });
+  order.number = order.id;
+  await updateOrder(order.id, { number: order.id });
+  return { order, priced };
+}
+
+async function markOrderPaid(orderId, session) {
+  const orders = await getOrders();
+  const order = orders.find((o) => o.id === orderId);
+  if (!order) return null;
+  if (order.payment?.paid) return order;
+  const updated = await updateOrder(orderId, {
+    payment: {
+      ...(order.payment || {}),
+      paid: true,
+      paidAt: new Date().toISOString(),
+      method: "stripe",
+      note: "Stripe Checkout",
+      sessionId: session?.id || null,
+      amountCents: session?.amount_total ?? null,
+      currency: session?.currency || STRIPE_CURRENCY
+    }
+  });
+  await notifyTelegram(
+    `💳 <b>Kart ödənişi alındı</b> ${order.number || order.id}\n` +
+      `Məbləğ: ${order.total} ₼\n${order.customer.name} · ${order.customer.phone}`
+  );
+  return updated;
+}
 
 /* ── Köməkçilər ──────────────────────────────────────────── */
 
@@ -198,6 +332,7 @@ app.get("/api/catalog", async (req, res) => {
     shipFee: SHIP_FEE,
     campaignEndsAt: process.env.CAMPAIGN_ENDS_AT || "2026-12-31T23:59:00+04:00",
     pixelId: process.env.FB_PIXEL_ID || "",
+    stripeEnabled: !!stripe,
     products: catalog.map((p) => ({
       id: p.id,
       name: p.name,
@@ -273,97 +408,11 @@ app.get("/api/track/:number", (req, res) => {
 
 app.post("/api/order", rateLimit, async (req, res) => {
   try {
-    const { items, customer } = req.body || {};
+    const result = await buildOrder(req.body);
+    if (result.error) return res.status(result.status).json({ ok: false, error: result.error });
+    const { order } = result;
 
-    if (!Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({ ok: false, error: "Səbət boşdur" });
-    }
-    if (items.length > 20) {
-      return res.status(400).json({ ok: false, error: "Çox sayda məhsul" });
-    }
-    if (!customer || typeof customer !== "object") {
-      return res.status(400).json({ ok: false, error: "Müştəri məlumatı çatışmır" });
-    }
-
-    const catalog = await getCatalog();
-    const lines = [];
-
-    for (const raw of items) {
-      const product = catalog.find((p) => p.id === raw?.id);
-      const qty = Math.floor(Number(raw?.qty));
-      if (!product) return res.status(400).json({ ok: false, error: "Naməlum məhsul" });
-      if (!Number.isFinite(qty) || qty < 1 || qty > 10) {
-        return res.status(400).json({ ok: false, error: "Yanlış miqdar" });
-      }
-      lines.push({
-        id: product.id,
-        name: product.name,
-        qty,
-        price: product.price,
-        sum: product.price * qty
-      });
-    }
-
-    const name = String(customer.name || "").trim();
-    const phone = String(customer.phone || "").trim();
-    const city = String(customer.city || "").trim();
-    const address = String(customer.address || "").trim();
-    const note = String(customer.note || "").trim().slice(0, 500);
-
-    if (name.length < 2) return res.status(400).json({ ok: false, error: "Ad düzgün deyil" });
-    if (!/^[+\d][\d\s()\-]{6,}$/.test(phone)) {
-      return res.status(400).json({ ok: false, error: "Telefon düzgün deyil" });
-    }
-    if (!city) return res.status(400).json({ ok: false, error: "Şəhər seçilməyib" });
-    if (address.length < 5) return res.status(400).json({ ok: false, error: "Ünvan düzgün deyil" });
-
-    const subtotal = lines.reduce((s, l) => s + l.sum, 0);
-
-    // Endirim — serverdə ÖZÜ hesablanır (frontendə güvənmirik)
-    const tiers = [
-      { qty: 3, off: 15 },
-      { qty: 2, off: 10 }
-    ];
-    const campaignEnd = new Date(process.env.CAMPAIGN_ENDS_AT || "2026-12-31T23:59:00+04:00");
-    const campaignOn = Date.now() < campaignEnd.getTime();
-
-    let discount = 0;
-    const discountLines = [];
-    if (campaignOn) {
-      for (const l of lines) {
-        const tier = tiers.find((t) => l.qty >= t.qty);
-        if (tier) {
-          const d = Math.round(l.sum * tier.off / 100);
-          discount += d;
-          discountLines.push({ id: l.id, qty: l.qty, off: tier.off, amount: d });
-        }
-      }
-    }
-
-    const afterDiscount = subtotal - discount;
-    const shipping = afterDiscount >= FREE_SHIP_LIMIT ? 0 : SHIP_FEE;
-    const total = afterDiscount + shipping;
-
-    const order = await saveOrder({
-      id: nextOrderNumber(),
-      number: null,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      status: "new",
-      customer: { name, phone, city, address, note },
-      items: lines,
-      subtotal,
-      discount,
-      discountLines,
-      shipping,
-      total,
-      payment: { paid: false, paidAt: null, method: null, note: "" },
-      cj: null
-    });
-    order.number = order.id;
-    await updateOrder(order.id, { number: order.id });
-
-    res.json({ ok: true, orderNumber: order.id, total });
+    res.json({ ok: true, orderNumber: order.id, total: order.total });
 
     // Cavabı göndərdikdən sonra CJ-ə ötür
     if (String(process.env.AUTO_FULFILL).toLowerCase() !== "false") {
@@ -378,6 +427,107 @@ app.post("/api/order", rateLimit, async (req, res) => {
   } catch (err) {
     log("sifariş xətası:", err.message);
     res.status(500).json({ ok: false, error: "Server xətası" });
+  }
+});
+
+/* ── API: Stripe kart ödənişi ────────────────────────────── */
+
+app.post("/api/checkout", rateLimit, async (req, res) => {
+  if (!stripe) {
+    return res.status(503).json({ ok: false, error: "Kart ödənişi hələ qurulmayıb" });
+  }
+  try {
+    const result = await buildOrder(req.body);
+    if (result.error) return res.status(result.status).json({ ok: false, error: result.error });
+    const { order } = result;
+
+    const line_items = order.items.map((l) => {
+      const dl = (order.discountLines || []).find((d) => d.id === l.id);
+      const lineNet = l.sum - (dl ? dl.amount : 0);
+      const unitCents = aznToStripeCents(lineNet / l.qty);
+      return {
+        quantity: l.qty,
+        price_data: {
+          currency: STRIPE_CURRENCY,
+          product_data: { name: l.name },
+          unit_amount: unitCents
+        }
+      };
+    });
+    if (order.shipping > 0) {
+      line_items.push({
+        quantity: 1,
+        price_data: {
+          currency: STRIPE_CURRENCY,
+          product_data: { name: "Çatdırılma" },
+          unit_amount: aznToStripeCents(order.shipping)
+        }
+      });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      client_reference_id: order.id,
+      metadata: { orderId: order.id },
+      line_items,
+      success_url: `${SITE_URL}/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${SITE_URL}/?checkout=cancelled`
+    });
+
+    await updateOrder(order.id, {
+      payment: { ...(order.payment || {}), method: "stripe", sessionId: session.id, currency: STRIPE_CURRENCY, aznRate: STRIPE_AZN_RATE }
+    });
+    res.json({ ok: true, orderNumber: order.id, url: session.url });
+  } catch (err) {
+    log("stripe checkout xətası:", err.message);
+    res.status(502).json({ ok: false, error: "Kart ödənişi başladılmadı. Yenidən cəhd edin." });
+  }
+});
+
+app.get("/api/checkout/confirm", async (req, res) => {
+  if (!stripe) return res.status(503).json({ ok: false, error: "Kart ödənişi qurulmayıb" });
+  const sessionId = String(req.query.session_id || "").trim();
+  if (!sessionId) return res.status(400).json({ ok: false, error: "Ödəniş istinadı yoxdur" });
+  try {
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const orderId = session.metadata?.orderId || session.client_reference_id;
+    const orders = await getOrders();
+    const order = orders.find((o) => o.id === orderId);
+    if (!order) return res.status(404).json({ ok: false, error: "Sifariş tapılmadı" });
+
+    if (session.payment_status === "paid" || session.status === "complete") {
+      await markOrderPaid(order.id, session);
+      return res.json({ ok: true, paid: true, orderNumber: order.id, total: order.total });
+    }
+    res.json({ ok: true, paid: false, orderNumber: order.id, total: order.total });
+  } catch (err) {
+    log("stripe confirm xətası:", err.message);
+    res.status(400).json({ ok: false, error: "Ödəniş təsdiqlənmədi" });
+  }
+});
+
+app.post("/api/stripe/webhook", async (req, res) => {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET || "";
+  if (!stripe || !secret) return res.status(503).end();
+  let event;
+  try {
+    event = stripe.webhooks.constructEvent(req.rawBody, req.get("stripe-signature") || "", secret);
+  } catch (err) {
+    log("stripe webhook imza xətası:", err.message);
+    return res.status(400).end();
+  }
+  try {
+    if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+      const session = event.data.object;
+      const orderId = session.metadata?.orderId || session.client_reference_id;
+      if (session.payment_status === "paid" || event.type === "checkout.session.async_payment_succeeded") {
+        await markOrderPaid(orderId, session);
+      }
+    }
+    res.json({ received: true });
+  } catch (err) {
+    log("stripe webhook xətası:", err.message);
+    res.status(500).end();
   }
 });
 
@@ -400,6 +550,8 @@ app.get("/api/admin/health", requireAdmin, async (req, res) => {
     autoFulfill: String(process.env.AUTO_FULFILL).toLowerCase() !== "false",
     payType: Number(process.env.CJ_PAY_TYPE || 2),
     sandbox: String(process.env.CJ_SANDBOX).toLowerCase() === "true",
+    stripeConfigured: !!stripe,
+    stripeCurrency: STRIPE_CURRENCY.toUpperCase(),
     balance: null
   };
 
@@ -438,6 +590,12 @@ app.post("/api/admin/orders/:id/status", requireAdmin, async (req, res) => {
   const order = await updateOrder(req.params.id, { status });
   if (!order) return res.status(404).json({ ok: false, error: "Tapılmadı" });
   res.json({ ok: true, order });
+});
+
+app.delete("/api/admin/orders/:id", requireAdmin, async (req, res) => {
+  const removed = await deleteOrder(req.params.id);
+  if (!removed) return res.status(404).json({ ok: false, error: "Tapılmadı" });
+  res.json({ ok: true });
 });
 
 /* Ödəniş vəziyyəti — ödəniş əl ilə qeyd olunur (bank köçürməsi) */
@@ -540,6 +698,7 @@ app.use(express.static(ROOT, {
 app.get("/admin", (req, res) => res.sendFile(path.join(ROOT, "admin.html")));
 app.get("/track", (req, res) => res.sendFile(path.join(ROOT, "track.html")));
 app.get("/haqqimizda", (req, res) => res.sendFile(path.join(ROOT, "about.html")));
+app.get("/success", (req, res) => res.sendFile(path.join(ROOT, "success.html")));
 
 app.get("/sitemap.xml", (req, res) => {
   const base = (process.env.SITE_URL || "https://pence.az").replace(/\/$/, "");
