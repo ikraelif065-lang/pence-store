@@ -65,7 +65,7 @@ export async function getCatalog() {
   const savedById = new Map(saved.map((p) => [p.id, p]));
   const merged = CATALOG.map((def) => {
     const existing = savedById.get(def.id);
-    return existing ? { ...def, ...existing, cost: def.cost, weight: def.weight } : { ...def };
+    return existing ? { ...def, ...existing, name: def.name, cost: def.cost, weight: def.weight } : { ...def };
   });
 
   const changed =
