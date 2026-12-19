@@ -757,17 +757,19 @@
 let FREE_SHIP_LIMIT = 50;   // ₼ — serverdən yenilənir
 let SHIP_FEE = 5;           // ₼ — serverdən yenilənir
 let STRIPE_ENABLED = false; // kart ödənişi (Stripe) aktivdir?
+let SHOPIER_ENABLED = false; // kart ödənişi (Shopier) aktivdir?
 const ASSET_V = "3";        // şəkil keşini qırmaq üçün versiya
 
+function cardEnabled(){ return SHOPIER_ENABLED || STRIPE_ENABLED; }
 function submitLabel(){
-  return STRIPE_ENABLED ? "Kartla ödə →" : "Sifarişi tamamla →";
+  return cardEnabled() ? "Kartla ödə →" : "Sifarişi tamamla →";
 }
 function applyPayMode(){
   const btn = $("#orderSubmit");
   const hint = $("#orderHint");
   if(btn) btn.textContent = submitLabel();
-  if(hint) hint.textContent = STRIPE_ENABLED
-    ? "Kartla təhlükəsiz ödəniş (Stripe) · Visa, Mastercard, Apple Pay, Google Pay"
+  if(hint) hint.textContent = cardEnabled()
+    ? "Kartla təhlükəsiz ödəniş · Visa, Mastercard, Apple Pay, Google Pay"
     : "Sifarişiniz qeydə alınır və dərhal təchizatçıya ötürülür.";
 }
 
@@ -1144,7 +1146,7 @@ $("#orderForm").addEventListener("submit", async (e)=>{
   if(!validate()) return;
   const btn = $("#orderForm button[type=submit]");
   btn.disabled = true;
-  btn.textContent = STRIPE_ENABLED ? "Ödəniş səhifəsinə keçid…" : "Göndərilir…";
+  btn.textContent = cardEnabled() ? "Ödəniş səhifəsinə keçid…" : "Göndərilir…";
 
   const payload = {
     items: Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({ id, qty:q })),
@@ -1158,7 +1160,8 @@ $("#orderForm").addEventListener("submit", async (e)=>{
   };
 
   try {
-    const res = await fetch(STRIPE_ENABLED ? "/api/checkout" : "/api/order", {
+    const endpoint = SHOPIER_ENABLED ? "/api/shopier/checkout" : STRIPE_ENABLED ? "/api/checkout" : "/api/order";
+    const res = await fetch(endpoint, {
       method:"POST",
       headers:{ "Content-Type":"application/json" },
       body: JSON.stringify(payload)
@@ -1166,6 +1169,17 @@ $("#orderForm").addEventListener("submit", async (e)=>{
     const data = await res.json().catch(()=>({}));
     if(!res.ok || data.ok === false) throw new Error(data.error || "Sifariş göndərilmədi");
 
+    if(SHOPIER_ENABLED && data.fields){
+      const f = document.createElement("form");
+      f.method = "POST"; f.action = data.action; f.style.display = "none";
+      Object.entries(data.fields).forEach(([k,v])=>{
+        const i = document.createElement("input");
+        i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i);
+      });
+      document.body.appendChild(f);
+      f.submit();
+      return;
+    }
     if(STRIPE_ENABLED && data.url){
       window.location.href = data.url; // Stripe güvenli ödeme sayfası
       return;
@@ -1233,6 +1247,10 @@ async function syncCatalog(){
     if(data.pixelId) initPixel(data.pixelId);
     if(typeof data.stripeEnabled === "boolean"){
       STRIPE_ENABLED = data.stripeEnabled;
+      applyPayMode();
+    }
+    if(typeof data.shopierEnabled === "boolean"){
+      SHOPIER_ENABLED = data.shopierEnabled;
       applyPayMode();
     }
     if(Array.isArray(data.products) && data.products.length){
@@ -1426,6 +1444,9 @@ renderCart();
 syncCatalog();
 if(location.search.includes("checkout=cancelled")){
   setTimeout(()=>toast("Ödəniş ləğv edildi. Səbətiniz qorunub."), 400);
+}
+if(location.search.includes("checkout=failed")){
+  setTimeout(()=>toast("Ödəniş uğursuz oldu. Yenidən cəhd edin."), 400);
 }
 </script>
 </body>

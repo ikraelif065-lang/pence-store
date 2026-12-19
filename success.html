@@ -63,7 +63,18 @@ function show(ok, data){
   }
 }
 (async () => {
-  const sessionId = new URLSearchParams(location.search).get("session_id");
+  const params = new URLSearchParams(location.search);
+  const shopierOrder = params.get("shopier");
+  if (shopierOrder) {
+    let total = null;
+    try {
+      const r = await (await fetch("/api/track/" + encodeURIComponent(shopierOrder))).json();
+      if (r && r.ok && r.order) total = r.order.total;
+    } catch (_) {}
+    show(true, { orderNumber: shopierOrder, total });
+    return;
+  }
+  const sessionId = params.get("session_id");
   if(!sessionId){ show(false, { error: "Ödəniş istinadı yoxdur." }); return; }
   try {
     const res = await fetch("/api/checkout/confirm?session_id=" + encodeURIComponent(sessionId));

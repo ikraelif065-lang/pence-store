@@ -3,6 +3,7 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Stripe from "stripe";
+import crypto from "node:crypto";
 import * as cj from "./cj.js";
 import {
   getCatalog,
@@ -28,6 +29,7 @@ app.use(
     }
   })
 );
+app.use(express.urlencoded({ extended: false, limit: "32kb" }));
 
 const PORT = Number(process.env.PORT || 3000);
 const FREE_SHIP_LIMIT = Number(process.env.FREE_SHIP_LIMIT || 50);
@@ -43,6 +45,23 @@ const stripe = STRIPE_SECRET_KEY ? new Stripe(STRIPE_SECRET_KEY) : null;
 const STRIPE_CURRENCY = (process.env.STRIPE_CURRENCY || "usd").toLowerCase();
 const STRIPE_AZN_RATE = Number(process.env.STRIPE_AZN_RATE || 1.7);
 const SITE_URL = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/$/, "");
+
+/* ── Shopier (Türkiye kart ödemesi) ──────────────────────── */
+const SHOPIER_API_KEY = process.env.SHOPIER_API_KEY || "";
+const SHOPIER_API_SECRET = process.env.SHOPIER_API_SECRET || "";
+const SHOPIER_CURRENCY = (process.env.SHOPIER_CURRENCY || "TRY").toUpperCase();
+const SHOPIER_AZN_RATE = Number(process.env.SHOPIER_AZN_RATE || 0.041);
+const shopierEnabled = Boolean(SHOPIER_API_KEY && SHOPIER_API_SECRET);
+
+function aznToShopier(azn) {
+  return Math.max(1, Math.round(Number(azn) / SHOPIER_AZN_RATE));
+}
+
+function shopierSignature(secret, ...parts) {
+  return crypto.createHmac("sha256", secret).update(parts.join("")).digest("base64");
+}
+
+/* ── Shopier (Türkiye kart ödemesi) ──────────────────────── */
 
 function aznToStripeCents(azn) {
   return Math.max(0, Math.round((Number(azn) / STRIPE_AZN_RATE) * 100));
@@ -146,8 +165,8 @@ async function markOrderPaid(orderId, session) {
       ...(order.payment || {}),
       paid: true,
       paidAt: new Date().toISOString(),
-      method: "stripe",
-      note: "Stripe Checkout",
+      method: order.payment?.method === "shopier" ? "shopier" : "stripe",
+      note: order.payment?.method === "shopier" ? "Shopier" : "Stripe Checkout",
       sessionId: session?.id || null,
       amountCents: session?.amount_total ?? null,
       currency: session?.currency || STRIPE_CURRENCY
@@ -333,6 +352,7 @@ app.get("/api/catalog", async (req, res) => {
     campaignEndsAt: process.env.CAMPAIGN_ENDS_AT || "2026-12-31T23:59:00+04:00",
     pixelId: process.env.FB_PIXEL_ID || "",
     stripeEnabled: !!stripe,
+    shopierEnabled,
     products: catalog.map((p) => ({
       id: p.id,
       name: p.name,
@@ -503,6 +523,110 @@ app.get("/api/checkout/confirm", async (req, res) => {
   } catch (err) {
     log("stripe confirm xətası:", err.message);
     res.status(400).json({ ok: false, error: "Ödəniş təsdiqlənmədi" });
+  }
+});
+
+/* ── Shopier: form POST ile ödeme ───────────────────────── */
+
+app.post("/api/shopier/checkout", rateLimit, async (req, res) => {
+  if (!shopierEnabled) {
+    return res.status(503).json({ ok: false, error: "Kart ödənişi hələ qurulmayıb" });
+  }
+  try {
+    const result = await buildOrder(req.body);
+    if (result.error) return res.status(result.status).json({ ok: false, error: result.error });
+    const { order } = result;
+
+    const randomNr = Math.floor(100000 + Math.random() * 900000);
+    const total = aznToShopier(order.total);
+    const c = order.customer;
+    const nameParts = String(c.name || "").split(" ");
+    const firstName = nameParts.shift() || c.name;
+    const lastName = nameParts.join(" ") || firstName;
+    const fields = {
+      API_key: SHOPIER_API_KEY,
+      website_index: 1,
+      platform_order_id: order.id,
+      product_name: order.items.map((i) => `${i.name} x${i.qty}`).join(", ").slice(0, 200),
+      product_type: 0,
+      buyer_name: firstName,
+      buyer_surname: lastName,
+      buyer_email: `order-${order.id}@pence.az`,
+      buyer_account_age: 0,
+      buyer_id_nr: order.id,
+      buyer_phone: c.phone,
+      billing_address: c.address,
+      billing_city: c.city,
+      billing_country: "Azerbaijan",
+      billing_postcode: "AZ1000",
+      shipping_address: c.address,
+      shipping_city: c.city,
+      shipping_country: "Azerbaijan",
+      shipping_postcode: "AZ1000",
+      total_order_value: total,
+      currency: SHOPIER_CURRENCY === "TRY" ? 0 : SHOPIER_CURRENCY === "USD" ? 1 : 2,
+      platform: 0,
+      is_in_frame: 0,
+      current_language: 0,
+      modul_version: "1.0.4",
+      random_nr: randomNr
+    };
+    fields.signature = shopierSignature(
+      SHOPIER_API_SECRET,
+      String(randomNr) + String(order.id) + String(total) + String(fields.currency)
+    );
+    fields.callback = `${SITE_URL}/api/shopier/callback`;
+
+    await updateOrder(order.id, {
+      payment: {
+        ...(order.payment || {}),
+        method: "shopier",
+        sessionId: String(randomNr),
+        currency: SHOPIER_CURRENCY,
+        amount: total
+      }
+    });
+    res.json({
+      ok: true,
+      orderNumber: order.id,
+      action: "https://www.shopier.com/ShowProduct/api_pay4.php",
+      fields
+    });
+  } catch (err) {
+    log("shopier checkout xətası:", err.message);
+    res.status(502).json({ ok: false, error: "Kart ödənişi başladılmadı. Yenidən cəhd edin." });
+  }
+});
+
+app.post("/api/shopier/callback", async (req, res) => {
+  try {
+    if (!shopierEnabled) return res.status(503).send("Shopier not configured");
+    const body = req.body || {};
+    const orderId = String(body.platform_order_id || "");
+    const randomNr = String(body.random_nr || "");
+    const sig = String(body.signature || "");
+    const expected = shopierSignature(SHOPIER_API_SECRET, randomNr + orderId);
+    const valid = sig && expected && sig.length === expected.length &&
+      crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+    const paid = String(body.payment_status || "").toLowerCase() === "success" || body.payment_status === undefined;
+
+    if (!valid) {
+      log("shopier callback: invalid signature", orderId);
+      return res.redirect(`/?checkout=failed&order=${encodeURIComponent(orderId)}`);
+    }
+    const orders = await getOrders();
+    const order = orders.find((o) => o.id === orderId);
+    if (!order) return res.redirect(`/?checkout=failed`);
+
+    if (paid) {
+      await markOrderPaid(orderId, { id: `shopier-${randomNr}`, amount_total: body.total_order_value || null, currency: SHOPIER_CURRENCY });
+      return res.redirect(`/success?shopier=${encodeURIComponent(orderId)}`);
+    }
+    await updateOrder(orderId, { payment: { ...(order.payment || {}), method: "shopier", note: "Ödəniş uğursuz" } });
+    res.redirect(`/?checkout=failed&order=${encodeURIComponent(orderId)}`);
+  } catch (err) {
+    log("shopier callback xətası:", err.message);
+    res.redirect("/?checkout=failed");
   }
 });
 
