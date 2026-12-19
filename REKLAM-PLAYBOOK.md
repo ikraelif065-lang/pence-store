@@ -3,7 +3,7 @@
 Bu dosya, Pəncə için Meta reklamlarında **ne yapacağını, neden yapacağını, ne zaman duracağını** anlatır.
 Azerice reklam metinleri ve hook'lar dahil. Diğer dosyalar: `REKLAM.md` (kısa plan), `REKLAM-KURULUM.md` (tıklama rehberi).
 
-> Güncel durum: site canlı → **https://pence-store.onrender.com** (pence.az değil! reklamda gerçek link kullanılacak)
+> Güncel durum: site canlı → **https://pence-store-production.up.railway.app** (pence-store-production.up.railway.app değil! reklamda gerçek link kullanılacak)
 > Pixel: **Pəncə Pixel** `1148639651499114` (siteye bağlı, PageView/ViewContent/AddToCart/InitiateCheckout/Purchase)
 > FB sayfası: **Pəncə** `facebook.com/61597308284707`
 > Reklam hesabı: `1619106968634670` — eksik olan tek şey: **ödeme kartı**.
@@ -57,7 +57,7 @@ Kaynak: Meta Business "Best practices for Meta ads delivery", Meta "creative div
 ## 2. İlk 7 günün planı (8₼/gün ≈ 200 TL)
 
 ### Gün 0 (bu akşam / yarın sabah): 20 dakikalık kurulum
-1. Ads Manager → **Faturalandırma** → kart ekle (pence.az üzerinden kart; USD/TRY fark etmez, hesap para birimi TL ise TL çeker).
+1. Ads Manager → **Faturalandırma** → kart ekle (pence-store-production.up.railway.app üzerinden kart; USD/TRY fark etmez, hesap para birimi TL ise TL çeker).
 2. Facebook sayfasına **en az 3 gönderi** koy (bugün yok). Reklam incelemesi ve güven için sayfa boş görünmesin:
    - Ürün tanıtım postu (fontan veya əlсək),
    - "Çatdırılma və zəmanət" açıklama postu,
@@ -84,7 +84,7 @@ Kaynak: Meta Business "Best practices for Meta ads delivery", Meta "creative div
   3. `ball-1.mp4` — metin C (Top) — *top 45-90 gün riski varsa çıkar, yerine `clipper-1.mp4`*
 - Reklam adı: `PENCE_GLOVE_VID_A_2026-12`
 - CTA: **Alışverişe Git (Shop Now)**
-- Bağlantı: `https://pence-store.onrender.com/?utm_source=facebook&utm_medium=paid&utm_campaign=pence_sales_01&utm_content=glove_a` (her reklamın `content`'i farklı)
+- Bağlantı: `https://pence-store-production.up.railway.app/?utm_source=facebook&utm_medium=paid&utm_campaign=pence_sales_01&utm_content=glove_a` (her reklamın `content`'i farklı)
 - Başlık (headline): `Tək Əlcək — 19₼` / açıklama: `Çatdırılma 2-4 həftə · 50₼-dən pulsuz`
 - Reklam ayarları → **Düzenlemeler** (Advantage+ creative enhancements): otomatik metin/görsel eklentilerini gözden geçir; fiyatı bozabilecek "ürün etiketi" türevlerini kapat.
 - Program: 7/24 açık başla. (İstersen 10 gün sonra sadece 12:00-24:00 yap — ilk hafta veri toplamak için kısıtlama.)
@@ -155,7 +155,7 @@ Mevcut `video/ads/` klipleri 9:16, 9 sn, üstte Azerice hook, altta fiyat + CTA.
 0-2 sn  : problem/ilgi çekici kare  — "Bunu görmədən tükqaytaran almayın"
 2-10 sn : ürün kullanımı, tek çekim — sonuç görünür (tüy toplanır, pişi içir)
 10-15 sn: "2 ədəd alana 10% endirim, 50₼-dən pulsuz çatdırılma"
-15-18 sn: "pence.az" veya ekranda link sticker + WhatsApp
+15-18 sn: "pence-store-production.up.railway.app" veya ekranda link sticker + WhatsApp
 ```
 Ses: konuşma Azericede net; üstüne trend/neşeli müzik düşük volum. Altyazı gömülü.
 
@@ -163,7 +163,7 @@ Ses: konuşma Azericede net; üstüne trend/neşeli müzik düşük volum. Altya
 
 ## 5. Hazır reklam metinleri (kopyala-yapıştır)
 
-> Not: `pence.az` yerine şimdilik linki Ads Manager'a giriyorsun; metinde site adı yazacaksan **pence.az** domaini henüz alınmadıysa **yazma** — "linki aşağıda" de.
+> Not: `pence-store-production.up.railway.app` yerine şimdilik linki Ads Manager'a giriyorsun; metinde site adı yazacaksan **pence-store-production.up.railway.app** domaini henüz alınmadıysa **yazma** — "linki aşağıda" de.
 
 ### A) Tək Əlcək — əsas (problem+çözüm)
 - Primary: `Qara paltarda tük qalıb? 🐾 5 saniyədə bir hərəkətlə təmizlə. 19₼ — 25₼ əvəzinə.`
@@ -242,7 +242,7 @@ Ayrı bir kampanya: `PENCE_RETARGET` · bütçe **2₼/gün** (toplamın %10-15'
 5. Reklam metninde 20 gün teslimat vaadi → iade dalgası.
 6. Sahte yorum/gerçek olmayan "500 müşteri" → AZ müşterisi fark eder, güven biter. (2026 araştırması: sahte sayaç dönüşümü düşürüyor.)
 7. Kartı eklemeden kampanya yayınlamaya çalışmak (yayınlanmaz, taslak kalır).
-8. Site linkine `pence.az` yazmak — domain alınmadı; **onrender.com** linki kullan.
+8. Site linkine **pence-store-production.up.railway.app** yaz (domain alinmadi).
 9. Reklamı başlatıp 1 saat sonra "satış yok" diye kapatmak.
 10. WhatsApp'a geç gelen mesajlara cevap vermemek. Sipariş gelince **ilk 5 dakika** içinde aramak satışı 2 katına çıkarır.
 

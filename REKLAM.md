@@ -20,7 +20,7 @@ Məzmun: real məhsul çəkilişi (CJ-dən), üstdə hook, altdan panel + qiymə
 0-3s   HOOK      — problem sualı ("Pişiyiniz su içmir?")
 3-8s   MƏHSUL    — real istifadə görüntüsü
 8-9s   QİYMƏT    — 45₼ (köhnə 59₼)
-       CTA       — "Sifariş: pence.az"
+       CTA       — "Sifariş: https://pence-store-production.up.railway.app"
 ```
 
 **Niyə belə:** ilk 3 saniyə hər şeydir. İnsan 4-cü saniyədə sürüşdürür. Hook problem sualı olmalı — xüsusiyyət deyil.
@@ -64,7 +64,7 @@ Kampaniya: PET_TEST_2026 (Satış)
 > 🚚 12-20 iş günü çatdırılma · Trek nömrəsi
 > 💰 45 ₼ (əvvəl 59 ₼)
 >
-> 👉 Sifariş: pence.az
+> 👉 Sifariş: https://pence-store-production.up.railway.app
 
 ### Tük əlcəyi
 > **Qara paltarda tük qalıb?**
@@ -75,7 +75,7 @@ Kampaniya: PET_TEST_2026 (Satış)
 > ✅ Yuyulur, təkrar istifadə
 >
 > 💰 19 ₼ (əvvəl 25 ₼)
-> 👉 pence.az
+> 👉 pence-store-production.up.railway.app
 
 ### Aktiv top
 > **İşdə olanda itiniz darıxır?**
@@ -83,7 +83,7 @@ Kampaniya: PET_TEST_2026 (Satış)
 > Özü yuvarlanır, işıq verir — siz yoxkən də əylənir.
 >
 > 💰 29 ₼ (əvvəl 39 ₼)
-> 👉 pence.az
+> 👉 pence-store-production.up.railway.app
 
 ## Nəticəni necə oxumalı
 

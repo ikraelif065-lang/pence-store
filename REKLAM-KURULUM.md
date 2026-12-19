@@ -27,7 +27,7 @@ Bu sənəd reklamı sıfırdan qurmağı göstərir.
 |---|---|
 | Business name | `Pəncə` |
 | Your name | öz adın |
-| Business email | `salam@pence.az` |
+| Business email | `salam@pence-store-production.up.railway.app` |
 
 Sonra **Business Settings → Accounts → Pages → Add** → Facebook səhifəsi yarat (`Pəncə`).
 
