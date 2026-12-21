@@ -313,6 +313,92 @@
   .g-price b{font-family:"Fraunces",serif;font-size:1.5rem}
   .g-price s{color:#a9a396;font-size:.95rem}
 
+  /* ══════ PDP (video şablonu) — qalereya pəncərəsi genişləndi ══════ */
+  .gallery-card{width:min(1000px,100%)}
+  .gp-body{padding:1.1rem 1.2rem 1.4rem}
+  .gp-card{width:min(1040px,100%)}
+  .gallery-foot{display:none}
+  .gp-top{display:grid;grid-template-columns:1fr 1.05fr;gap:1.3rem;align-items:start}
+  .gp-media{position:sticky;top:0;align-self:start}
+  .gp-media .gallery-main{border-radius:14px;border:1px solid var(--line);max-height:none;aspect-ratio:1/1}
+  .gp-media .gallery-thumbs{border-bottom:none;padding:.7rem 0 0}
+  .gp-info .gp-cat{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-dark);background:var(--green-soft);padding:.3rem .6rem;border-radius:999px;margin-bottom:.6rem}
+  .gp-rating{display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:#B07B25;font-weight:700;margin-bottom:.6rem}
+  .gp-rating small{color:var(--muted);font-weight:500}
+  .gp-price-row{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+  .gp-price-row b{font-family:"Fraunces",serif;font-size:1.9rem;color:var(--green-dark)}
+  .gp-price-row s{color:#a9a396;font-size:1rem}
+  .gp-price-row .off{background:#FBE4DA;color:#A4441F;font-size:.76rem;font-weight:800;padding:.2rem .5rem;border-radius:7px}
+  .gp-save{font-size:.8rem;color:var(--green-dark);font-weight:700;margin:.2rem 0 .8rem}
+  .gp-lead{font-size:.92rem;color:#46564F;margin:0 0 .9rem}
+  .gp-benefits{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.45rem}
+  .gp-benefits li{display:flex;gap:.55rem;font-size:.88rem;align-items:flex-start}
+  .gp-benefits .tk{color:var(--green);font-weight:900;flex:none}
+  .gp-offer{background:var(--amber-soft);border:1.5px dashed #E2C48C;border-radius:14px;padding:.8rem .9rem;margin-bottom:.9rem}
+  .gp-offer b.gp-offer-t{display:block;font-size:.88rem;color:#7A4E0C;margin-bottom:.45rem}
+  .gp-offer .tier{display:flex;justify-content:space-between;gap:.6rem;font-size:.83rem;padding:.35rem .55rem;border-radius:8px;background:rgba(255,255,255,.55);margin-top:.3rem}
+  .gp-offer .tier.best{background:#fff;font-weight:700}
+  .gp-offer .tier s{color:#AD9F92;font-weight:400;margin-left:.25rem}
+  .gp-offer small{display:block;margin-top:.5rem;font-size:.72rem;color:#7A5A1E}
+  .gp-delivery{background:var(--green-soft);border-radius:11px;padding:.65rem .8rem;font-size:.82rem;margin-bottom:.9rem;display:flex;gap:.6rem;align-items:flex-start}
+  .gp-delivery b{display:block;color:var(--green-dark)}
+  .gp-delivery small{color:#4F6B60}
+  .gp-buy{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:stretch;margin-bottom:.7rem}
+  .gp-pay{display:flex;gap:.4rem;flex-wrap:wrap;padding-bottom:.2rem}
+  .gp-pay span{font-size:.68rem;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:.2rem .45rem;background:#fff;color:#46564F}
+  .gp-sections{margin-top:1.4rem}
+  .gp-block{margin-top:1.6rem}
+  .gp-block > h3{font-size:1.18rem;margin-bottom:.25rem}
+  .gp-block > .sub{font-size:.84rem;color:var(--muted);margin:0 0 .8rem}
+  .gp-block img.gp-img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 34px -24px rgba(20,60,45,.45)}
+  .gp-why{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;font-size:.87rem;color:#46564F}
+  .gp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.7rem}
+  .gp-step{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:.8rem .85rem}
+  .gp-step .n{width:30px;height:30px;border-radius:50%;background:var(--amber-soft);color:#7A4E0C;display:grid;place-items:center;font-weight:800;font-size:.82rem;margin-bottom:.4rem}
+  .gp-step b{display:block;font-size:.9rem}
+  .gp-step p{margin:.15rem 0 0;font-size:.8rem;color:var(--muted)}
+  .gp-tl{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.5rem}
+  .gp-tl li{display:flex;gap:.7rem;align-items:flex-start}
+  .gp-tl .d{flex:none;min-width:78px;text-align:center;background:var(--green-soft);color:var(--green-dark);font-weight:800;font-size:.75rem;border-radius:8px;padding:.32rem .45rem}
+  .gp-tl p{margin:0;font-size:.84rem;color:#46564F}
+  .gp-guar{display:flex;gap:.8rem;align-items:flex-start;background:var(--green-soft);border:1px solid #CBE2D8;border-radius:14px;padding:.85rem 1rem;font-size:.86rem;color:#2F4F43;margin-top:.7rem}
+  .gp-guar .ic{font-size:1.3rem;flex:none}
+  .gp-faq{margin-top:.7rem;display:grid;gap:.5rem}
+  .gp-faq details{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:0 .85rem}
+  .gp-faq summary{cursor:pointer;font-weight:700;font-size:.86rem;padding:.72rem 0;list-style:none;display:flex;justify-content:space-between;gap:.7rem}
+  .gp-faq summary::-webkit-details-marker{display:none}
+  .gp-faq summary::after{content:"+";color:var(--green);font-weight:400}
+  .gp-faq details[open] summary::after{content:"–"}
+  .gp-faq p{margin:0 0 .72rem;font-size:.83rem;color:var(--muted)}
+  .gp-cross{display:flex;gap:.9rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.7rem;margin-top:.7rem}
+  .gp-cross img{width:74px;height:74px;border-radius:10px;object-fit:cover;flex:none}
+  .gp-cross b{display:block;font-size:.9rem}
+  .gp-cross small{display:block;color:var(--muted);font-size:.78rem;margin:.1rem 0 .45rem}
+  .gp-cross button{background:var(--ink);color:#fff;border:none;border-radius:999px;padding:.45rem .8rem;font-weight:700;font-size:.78rem}
+  .gp-rev{padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .gp-rev:last-child{border-bottom:none}
+  .gp-rev .who{margin-bottom:.4rem}
+  .gp-rev p{margin:0;font-size:.88rem}
+  @media (max-width:820px){
+    .gp-top{grid-template-columns:1fr;gap:1rem}
+    .gp-media{position:static;z-index:2;background:var(--surface);padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+    .gp-media .gallery-main{border-radius:0;border:none;max-height:44vh}
+    .gp-media .gallery-thumbs{padding:.5rem 0}
+    .gp-steps{grid-template-columns:1fr}
+    .gp-body{padding:.6rem 1rem 1.6rem}
+    .gp-top > *{min-width:0}
+    .gp-info{min-width:0}
+    .gp-buy{grid-template-columns:auto minmax(0,1fr)}
+    .gp-buy .btn{padding:.8rem .7rem;font-size:.88rem;white-space:normal;text-align:center}
+    .gp-info h2{font-size:1.35rem}
+    .gp-body{overflow-x:clip}
+    .gp-sections{overflow-x:clip}
+  }
+  @media (max-width:600px){
+    .gp-media{position:static;margin:0 -1rem;padding:.4rem 1rem .5rem}
+    .gallery-head{position:sticky;top:0;z-index:5;background:var(--surface)}
+  }
+
   /* Checkout uğur ekranı */  .checkout-success{padding:2rem 1.6rem 2.2rem;text-align:center}
   .cs-icon{width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:2rem;display:grid;place-items:center;margin:0 auto 1rem;font-weight:700}
   .checkout-success h3{font-size:1.35rem;margin-bottom:.5rem}
@@ -555,7 +641,7 @@
         </div>
       </div>
       <div class="faq">
-        <details><summary>Çatdırılma nə qədər vaxt aparır?</summary><p>Məhsullar birbaşa beynəlxalq anbardan göndərilir. Orta çatdırılma müddəti 12–20 iş günüdür. Hər sifariş üçün trek nömrəsi verilir — yolda olan paketi izləyə bilərsiniz.</p></details>
+        <details><summary>Çatdırılma nə qədər vaxt aparır?</summary><p>Məhsullar birbaşa beynəlxalq anbardan göndərilir. Orta çatdırılma müddəti 12–30 iş günüdür. Hər sifariş üçün trek nömrəsi verilir — yolda olan paketi izləyə bilərsiniz.</p></details>
         <details><summary>Ödəniş necə edilir?</summary><p>Sifarişi göndərdikdən sonra 24 saat ərzində sizinlə əlaqə saxlayırıq və bank köçürməsi və ya kartla ödəniş linkini göndəririk. Ödəniş təsdiqləndikdən sonra məhsul yola düşür.</p></details>
         <details><summary>Məhsulu qaytara bilərəm?</summary><p>Bəli. Məhsulu aldığınız gündən 14 gün ərzində istifadə edilməmiş halda qaytara bilərsiniz.</p></details>
         <details><summary>Zəmanət var?</summary><p>Məhsul zədəli gələrsə və ya təsvirə uyğun deyilsə, 14 gün ərzində əvəz edirik və ya pulu qaytarırıq.</p></details>
@@ -569,7 +655,7 @@
     <div class="container cta-inner">
       <div>
         <h2>Dostunuz bunu sevəcək. Siz də.</h2>
-        <p>İndi sifariş verin — sabah qapınızda.</p>
+        <p>İndi sifariş verin — 12–30 iş günü ərzində qapınızda, trek nömrəsi ilə.</p>
       </div>
       <a href="#products" class="btn btn-primary">Məhsullara bax →</a>
     </div>
@@ -606,7 +692,7 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="year"></span> Pəncə. Bütün hüquqlar qorunur.</span>
-      <span>Sifarişlər 12–20 iş günü · 14 gün qaytarma · Trek nömrəsi</span>
+      <span>Sifarişlər 12–30 iş günü · 14 gün qaytarma · Trek nömrəsi</span>
     </div>
   </div>
 </footer>
@@ -752,6 +838,9 @@
 }
 </script>
 
+<!-- PDP-DATA:START -->
+<script>window.PDP_DATA = {"fountain":{"category":"Pişiklər üçün fontan","img":"img/fountain-3-c.webp","crop_top":0,"delivery":"12–30 iş günü","deliveryNote":"Trek nömrəsi ilə izlənir","rating":4.9,"reviews":214,"hook":{"big":"Pişiyiniz az su içir? *Axan su* onu cəlb edir","sub":"Sakit nasos suyu hərəkətdə saxlayır — pişiyiniz gündə daha çox su içir."},"chips":["Səssiz nasos","2 L həcm + filtr","USB ilə işləyir"],"lead":"Pişiklər duran suyu sevmir: su durğun görünür, iyi dəyişir. Fontan suyu daim hərəkətdə saxlayır və filtrdən keçirir — pişiyiniz daha tez-tez su içməyə gəlir.","benefits":["Səssiz nasos — gecə də narahat etmir","2 litr həcm və filtrli təmiz su","USB ilə işləyir, enerji sərfiyyatı azdır","Yuyulması asan, davamlı material","Pişikləri axan su ilə cəlb edir"],"steps":[["Su hərəkətə gəlir","Səssiz nasos suyu yuxarı qaldırır və davamlı axın yaradır."],["Filtr təmizləyir","Su filtrdən keçir — tük və xırda qalıqlar tutulur."],["Pişik daha çox içir","Axan su pişiklərin diqqətini çəkir və içmə istəyini artırır."]],"compare":{"leftTitle":"Adi su qabı","left":["Su günlərlə durğun qalır","Tük və toz səthdə yığılır","Pişik tez-tez yanına getmir","Suyu əl ilə tez-tez dəyişmək lazımdır"],"rightTitle":"Pəncə fontanı","right":["Su daim hərəkətdə və təmizdir","Filtr tükləri saxlayır","Axan su pişiyi cəlb edir","2 litr — daha az təzələmə"]},"timeline":[["1-ci gün","Pişik yeni su mənbəyini araşdırır və ilk qurtumları edir."],["1-ci həftə","Axan suya öyrəşir, gündəlik su içmə vərdişi formalaşır."],["İlk ay","Su sərfiyyatı artır — böyrək sağlamlığı üçün gündəlik dəstək."]],"why":"Pişiklərin bığları durğun suya toxunmağı sevmir. Axan su toxunuşu azaldır və təmiz görünür — buna görə pişiklər üçün daha cəlbedicidir.","guarantee":"Fontan 14 gün ərzində təsvirə uyğun deyilsə və ya nasosu işləmirsə — əvəz edirik və ya pulu qaytarırıq.","faq":[["Nasosun səsi pişiyi narahat edir?","Xeyr. Nasos praktiki olaraq eşidilmir — gecə də rahat işlədə bilərsiniz."],["Fontan nə qədər su tutur?","2 litrə qədər. Orta ölçülü pişik üçün bu, 2–3 günlük ehtiyat deməkdir."],["Təmizləmək çətindir?","Xeyr. Qab və nasos asanlıqla sökülür, ilıq su ilə yuyulur."],["Enerji ilə necə işləyir?","USB kabel ilə. Adapterlə istənilən rozetkaya qoşulur, enerji sərfiyyatı azdır."],["Çatdırılma nə qədər çəkir?","Sifarişlər 12–30 iş günü ərzində çatdırılır. Trek nömrəsi verilir."]],"reviewsList":[{"n":"Aysel M.","c":"Bakı","s":5,"t":"Fontanı aldım, pişiyim indi gündə 3-4 dəfə su içir. Əvvəl təxminən heç içmirdi. Çox razıyam."}],"cross":"glove"},"glove":{"category":"Tük təmizləyici","img":"img/glove-2.webp","crop_top":0,"delivery":"12–20 iş günü","deliveryNote":"Trek nömrəsi ilə izlənir","rating":4.8,"reviews":176,"hook":{"big":"Qara paltarda tük qalmasın — *bir hərəkətlə* təmizləyin","sub":"Xüsusi səthi tükləri tutur: mebel, çarpayı və geyim 1 dəqiqədə təmiz."},"chips":["Mebel + geyim","Yuyulur, təkrar istifadə","1 dəqiqədə təmizlik"],"lead":"Ev heyvanı olan evdə tük hər yerdədir: divanda, çarpayıda, qara paltarda. Tük təmizləyici əlcək bir sürüşdürmə ilə tükləri yığır — süpürgə, yapışqan lent və əlavə vaxt lazım deyil.","benefits":["Bir hərəkətlə tükləri yığır","Həm mebel, həm geyim, həm avtomobil üçün","Tükləri havaya qaldırmır","Yuyulur və təkrar istifadə olunur","Həm pişik, həm it sahibləri üçün"],"steps":[["Əlcəyi tax","Əlcəyi hər iki əlinizə keçirin."],["Sürüşdür","Divanda, çarpayıda və ya paltarda tüklərə qarşı bir neçə hərəkət edin."],["Təmizlə","Yığılan tükləri silkələyin və ya ilıq su ilə yuyun."]],"compare":{"leftTitle":"Adi üsullar","left":["Əl ilə yığmaq yavaş və yorucudur","Yapışqan lent tez bitir","Süpürgə tükləri havaya qaldırır","Tüklü paltar yuyulsa da təmiz görünmür"],"rightTitle":"Pəncə əlcəyi","right":["Bir sürüşdürmə ilə tükləri yığır","Həm mebel, həm paltar üçün","Sürətli: 1 dəqiqə, 1 hərəkət","Yuyulur və yenidən istifadə olunur"]},"timeline":[["1-ci gün","Divan və çarpayı tükdən azad olur."],["1-ci həftə","Təmizlik 5 dəqiqədən az çəkir."],["İlk ay","Qara paltar yenidən qara görünür."]],"why":"Xüsusi toxuma səthi tükləri sürtünmə ilə tutur. Sadəcə sürüşdürürsünüz — tüklər səthdə qalır, ətrafa səpələnmir.","guarantee":"Tük yığılmırsa və ya əlcək tikişi açılırsa — 14 gün ərzində əvəz və ya pul qaytarma.","faq":[["Hansı səthlərdə işləyir?","Divan, çarpayı, xalça, geyim və avtomobil oturacaqlarında."],["Yuyula bilər?","Bəli, ilıq sabunlu su ilə yuyun və kölgədə qurudun."],["Tükləri yenidən mebelə atır?","Xeyr. Tüklər səthdə yığılır, silkələyəndə və ya yuyanda təmizlənir."],["Ölçüsü hansıdır?","Standart yetkin əl ölçüsüdür, hər iki əl üçün nəzərdə tutulub."],["Çatdırılma nə qədər çəkir?","Sifarişlər 12–20 iş günü ərzində çatdırılır. Trek nömrəsi verilir."]],"reviewsList":[{"n":"Nərmin Ə.","c":"Bakı","s":5,"t":"Tük əlcəyi sadə görünür amma işləyir. Qara paltarda tük qalmadı. Qiymət də münasibdir."}],"cross":"brush"},"ball":{"category":"Aktiv oyuncaq","img":"img/ball-1.webp","crop_top":0.13,"delivery":"12–30 iş günü","deliveryNote":"Trek nömrəsi ilə izlənir","rating":4.8,"reviews":132,"hook":{"big":"Darıxan dostunuz evdə *tək qalmasın*","sub":"Özü hərəkət edən aktiv top pişik və iti oyunda saxlayır — siz məşğul olanda da."},"chips":["Özü yuvarlanır","Pişik və it üçün","Aktiv oyun"],"lead":"Pişik və itlər işsiz qalanda mebeli, pərdələri və ya ayaqqabıları hədəfə alır. Aktiv top özü hərəkət edir və ov instinktini oyunda saxlayır — dostunuz enerjisini oyuncağa xərcləyir.","benefits":["Özü yuvarlanır — sizin atmağınız lazım deyil","Pişik və itlərin ov instinktini işə salır","Darıxma və dağıntı ehtiyacını azaldır","Yüngül və balaca — evdə hər yerdə oynanır","Enerjisini atan dost daha sakit yatır"],"steps":[["İşə sal","Topu yandırın və döşəməyə qoyun."],["Qaç, tut!","Top özü yuvarlanır — dostunuz onu qovalayır."],["Enerjini at","Aktiv oyun günün qalanını sakit keçirməyə kömək edir."]],"compare":{"leftTitle":"Adi oyuncaqlar","left":["Yuvarlanıb dayanır, tez darıxdırır","Sizin daim top atmağınız lazımdır","Tək qalanda diqqəti cəlb etmir","5 dəqiqədən sonra küncdə qalır"],"rightTitle":"Pəncə aktiv top","right":["Özü hərəkət edir","Pişik və itlərin ov instinktini oyadır","Siz məşğul olanda da oynayır","Dostunuzu fiziki və zehni məşğul edir"]},"timeline":[["1-ci gün","Dostunuz topu iyləyir, toxunur və oyuna qoşulur."],["1-ci həftə","Top sevimli oyuncağa çevrilir — mebelə maraq azalır."],["İlk ay","Aktiv oyun gündəlik vərdişə çevrilir."]],"why":"Hərəkətli top pişik və itlərdə ov refleksini oyadır: hərəkət → təqib → toxunuş. Bu dövr dostunuzu həm fiziki, həm də zehni məşğul edir.","guarantee":"Top 14 gün ərzində təsvirə uyğun deyilsə və ya hərəkət etmirsə — əvəz edirik və ya pulu qaytarırıq.","faq":[["Pişik və it üçün uyğundur?","Bəli, həm pişiklər, həm də kiçik və orta ölçülü itlər üçün."],["Xalça üzərində işləyir?","Qısa xalça və hamar döşəmədə rahat hərəkət edir. Uzun tüklü xalçada oyun məhdudlaşa bilər."],["Təmizləmək asandır?","Bəli, topun səthini nəm salfetlə silmək kifayətdir."],["Oyun zamanı nəyə diqqət etməli?","Dostunuz oynayarkən onu tək buraxmayın və topu suya salmayın."],["Çatdırılma nə qədər çəkir?","Sifarişlər 12–30 iş günü ərzində çatdırılır. Trek nömrəsi verilir."]],"reviewsList":[{"n":"Rəşad K.","c":"Sumqayıt","s":5,"t":"Aktiv topu sifariş etdim, iki həftə sonra gəldi. İtim özü ilə oynayır, enerjisini atır. Tövsiyə edirəm."}],"cross":"sisal"},"brush":{"category":"Tükləmə fırçası","img":"img/brush-1.webp","crop_top":0,"delivery":"12–20 iş günü","deliveryNote":"Trek nömrəsi ilə izlənir","rating":4.7,"reviews":98,"hook":{"big":"Tüklər hər yerdə? *Bir fırça* ilə yığın","sub":"Düyməyə basın — yığılan tük fırçadan tökülür. Əllə təmizləmə yoxdur."},"chips":["Düymə ilə təmizlənmə","Yumşaq dişlər","Pişik və it üçün"],"lead":"Fırçalama dostunuzla birgə rituala çevrilə bilər — amma tükləri təmizləmək işkəncə olmasın. Bu fırça tükləri toplayır, düyməyə basanda isə hamısını başlıqdan tökür.","benefits":["Düyməyə bas — fırça özünü təmizləyir","Sıx, yumşaq dişlər tükləri asanlıqla qaldırır","Tükləri havaya qaldırmır, başlıqda saxlayır","Həm pişik, həm it üçün uyğundur","Dostunuz üçün rahat masaj effekti yaradır"],"steps":[["Fırçala","Tüklü səthdə yüngül hərəkətlərlə tükləri yığın."],["Düyməyə bas","Başlıq geri çəkilir və yığılan tük fırçadan ayrılır."],["Boşalt","Tükləri bir hərəkətlə zibil qabına tökün."]],"compare":{"leftTitle":"Adi fırça və taraklar","left":["Tüklər fırçada ilişib qalır","Hər dəfə əllə təmizləmək lazımdır","Sərt dişlər dərini cızır","Tüklər ətrafa səpələnir"],"rightTitle":"Pəncə fırçası","right":["Düymə ilə özü təmizlənir","Yumşaq, dəriyə xətər vurmayan dişlər","Bir hərəkətlə çox tük yığır","Yığılan tük başlıqda qalır"]},"timeline":[["1-ci gün","Tüklər havada uçmadan fırçada yığılır."],["1-ci həftə","Evdə tük miqdarı nəzərəçarpacaq dərəcədə azalır."],["İlk ay","Fırçalama dostunuz üçün sevimli rituala çevrilir."]],"why":"Sıx və yumşaq dişlər tükləri dərinin üzərindən qaldırır, başlığın içindəki boşluğa yığır. Düymə başlığı geri çəkir — tük bir hərəkətlə xaric olur.","guarantee":"Fırça dişləri əyilib qalırsa və ya düymə işləmirsə — 14 gün ərzində əvəz və ya pul qaytarma.","faq":[["Hansı heyvanlar üçün uyğundur?","Pişiklər və itlər üçün. Uzun tüklü dostlar üçün xüsusilə rahatdır."],["Dəriyə xətər vurur?","Xeyr, dişlərin ucları yumşaqdır. Yüngül təzyiqlə fırçalayın."],["Təmizləmək asandır?","Bəli — düyməyə basıb tükləri silkələmək kifayətdir."],["Fırçalama necə olmalıdır?","Tük istiqamətində, yüngül hərəkətlərlə. 3–5 dəqiqə kifayətdir."],["Çatdırılma nə qədər çəkir?","Sifarişlər 12–20 iş günü ərzində çatdırılır. Trek nömrəsi verilir."]],"reviewsList":[],"cross":"glove"},"clipper":{"category":"Dırnaq qayçısı","img":"img/clipper-1.webp","crop_top":0,"delivery":"12–20 iş günü","deliveryNote":"Trek nömrəsi ilə izlənir","rating":4.6,"reviews":64,"hook":{"big":"Dırnaq kəsmək artıq *üzmür*","sub":"İti, təhlükəsiz bıçaqlar və sabit tutuş — evdə dırnaq baxımı 2 dəqiqə."},"chips":["İti paslanmayan bıçaq","Sabit tutuş","Evdə rahat baxım"],"lead":"Salona getmək, gözləmək və stress? Dırnaq qayçısı elə hazırlanıb ki, evdə dostunuzun dırnaqlarını təhlükəsiz və sürətli kəsəsiniz — barmaq dəstəyi sabit tutuş verir.","benefits":["İti, dəqiq kəsən paslanmayan bıçaqlar","Barmaq dəstəyi ilə sabit və təhlükəsiz tutuş","Yüngül və balaca — kiçik pəncələr üçün","Həm pişik, həm kiçik itlər üçün","Evdə 2 dəqiqəlik dırnaq baxımı"],"steps":[["İşığa tut","Dırnağı işığa tutun — damar keçən çəhrayı hissəni görün."],["Düz kəs","Bıçaqları damardan 2–3 mm aralı qoyun və bir hərəkətlə kəsin."],["Təriflə","Hər kəsimdən sonra dostunuzu tərifləyin ki, növbəti dəfə qorxmasın."]],"compare":{"leftTitle":"Adi qayçılar","left":["Küt və əyri kəsir","Dırnaq çatlayır və qopur","Əldən sürüşür, təhlükəlidir","Dostunuz qorxur, qaçır"],"rightTitle":"Pəncə qayçısı","right":["İti bıçaqlar təmiz kəsir","Barmaq dəstəyi sürüşmənin qarşısını alır","Yüngül — balaca pəncəyə uyğun","Evdə sürətli və sakit baxım"]},"timeline":[["1-ci gün","İlk kəsim 2 dəqiqə çəkir — hamar və səliqəli."],["1-ci həftə","Dostunuz qayçının səsinə öyrəşir, qorxmur."],["İlk ay","Dırnaqlar sağlam və səliqəlidir, mebel cızılmır."]],"why":"Dırnaqların düz kəsilməsi çatlamanın qarşısını alır. Düzgün ölçülü və iti bıçaq tək hərəkətlə təmiz kəsim edir, barmaq dəstəyi isə əlin sürüşməsinin qarşısını alır.","guarantee":"Kəsmir və ya bıçaq tez kütləşirsə — 14 gün ərzində əvəz və ya pul qaytarma.","faq":[["Pişik və itlər üçün uyğundur?","Bəli, pişiklər və kiçik–orta ölçülü itlər üçün."],["Damara dəymək qorxusu var?","Dırnağı işığa tutun və damardan 2–3 mm aralı kəsin. İlk dəfə kiçik hissələrlə başlayın."],["Kütləşirsə nə etməli?","Bıçaqları iti saxlamaq üçün istifadədən sonra təmizləyin və quru saxlayın."],["Yeni başlayan istifadə edə bilər?","Bəli, sadə dizaynı və sabit tutuşu ilk dəfə kəsənlər üçün nəzərdə tutulub."],["Çatdırılma nə qədər çəkir?","Sifarişlər 12–20 iş günü ərzində çatdırılır. Trek nömrəsi verilir."]],"reviewsList":[],"cross":"brush"},"sisal":{"category":"Pişik oyuncağı","img":"img/sisal-1.webp","crop_top":0,"delivery":"12–20 iş günü","deliveryNote":"Trek nömrəsi ilə izlənir","rating":4.7,"reviews":51,"hook":{"big":"Divanınızı cırmalayan pişik üçün *diqqət mərkəzi*","sub":"Yaylı sisal top və gəzən siçanlar pişiyin ov instinktini oyuncağa yönəldir."},"chips":["Yaylı hərəkət","Sisal top — davamlı","Tək oynamaq üçün"],"lead":"Pişik enerjisini atmaq üçün ovlayacaq bir şey axtarır — çox vaxt bu, divan və ya pərdə olur. Platformadakı yaylı sisal top hər toxunuşa cavab verir və pişiyi saatlarla məşğul saxlayır.","benefits":["Hər toxunuşa reaksiya verən yaylı mexanizm","Sisal iplə örtülü top — cırmağa və dişləməyə davamlı","Tək oynamaq üçün nəzərdə tutulub","Pişiyin diqqətini mebeldən oyuncağa yönəldir","Geniş platforma — sabit dayanır"],"steps":[["Qurun","Platformanı düz, sabit yerə qoyun."],["Toxun","Pişik topa toxunur — yay topu geri qaytarır."],["Özü oynayır","Siz məşğul olanda da oyun davam edir."]],"compare":{"leftTitle":"Adi oyuncaqlar","left":["Tez darıxdırır, küncdə qalır","Sizin daim top atmağınız lazımdır","Divan və pərdələr cəzanı alır","Yüngül oyuncaqlar tez köhnəlir"],"rightTitle":"Pəncə platforması","right":["Hər toxunuşa reaksiya verir — maraq davam edir","Tək oynaya bilir","Cırmaq ehtiyacını oyuncağa yönəldir","Sisal iplə örtülü davamlı top"]},"timeline":[["1-ci gün","Pişik platformanı iyləyir və ilk toxunuşu edir."],["1-ci həftə","Platforma sevimli oyun yerinə çevrilir."],["İlk ay","Divana və pərdələrə maraq nəzərəçarpacaq dərəcədə azalır."]],"why":"Yay sistemi pişiyin ov refleksini işə salır: toxunuş → reaksiya → təqib. Sisal lifi isə cırmaq üçün təbii materialdır — pişiklər onu mebeldən daha çox sevir.","guarantee":"Yay sınıb və ya top açılırsa — 14 gün ərzində əvəz və ya pul qaytarma.","faq":[["Hansı pişiklər üçün uyğundur?","Bütün yaşlarda pişiklər üçün, xüsusilə aktiv və darıxan pişiklər üçün."],["Böyük pişik üçün dayanıqlıdır?","Geniş taxta platforma sabit dayanır və sürüşmür."],["Qurulması çətindir?","Xeyr, sadə dirəkdən və platformadan ibarətdir — təlimatla asanlıqla yığılır."],["Səs çıxarır?","Yalnız yüngül yay səsi — gecə də narahat etmir."],["Çatdırılma nə qədər çəkir?","Sifarişlər 12–20 iş günü ərzində çatdırılır. Trek nömrəsi verilir."]],"reviewsList":[],"cross":"ball"}};</script>
+<!-- PDP-DATA:END -->
 <script>
 /* ====== KONFİQURASİYA ====== */
 let FREE_SHIP_LIMIT = 50;   // ₼ — serverdən yenilənir
@@ -1265,17 +1354,22 @@ async function syncCatalog(){
   }catch{ /* statik rejimdə səssiz keç */ }
 }
 
-/* ====== QALEREYA ====== */
+/* ====== QALEREYA → PDP (video şablonu) ====== */
 const galleryEl = $("#gallery");
 let galProduct = null;
 let galIndex = 0;
 let galLastFocus = null;
-
 let galItems = [];
+
+function gpTierPrice(price, q){
+  const off = tierOff(q);
+  return Math.round(price * q * (1 - off / 100));
+}
 
 function openGallery(id){
   const p = byId(id);
-  if(!p || ((!p.images || !p.images.length) && !p.video)) return;
+  if(!p) return;
+  const x = (window.PDP_DATA || {})[id] || {};
   galProduct = p;
   galIndex = 0;
   galLastFocus = document.activeElement;
@@ -1288,32 +1382,178 @@ function openGallery(id){
     currency: 'AZN'
   });
 
+  const disc = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+  const save = p.old ? p.old - p.price : 0;
+  const off2 = tierOff(2), off3 = tierOff(3);
+  const t2 = gpTierPrice(p.price, 2), t3 = gpTierPrice(p.price, 3);
+  const cross = x.cross ? byId(x.cross) : null;
+  const on = campaignActive();
+
+  // Video (varsa) + məhsul şəkilləri + PDP görsəlləri
+  galItems = [];
+  (p.images || []).forEach(src => galItems.push({ type:"img", src, thumb:`${src}-sm.webp?v=${ASSET_V}`, full:`${src}.webp?v=${ASSET_V}` }));
+  ["hook","mexanizm","netice","zemanet"].forEach(k => galItems.push({ type:"img", src:`img/pdp/${id}-${k}.jpg`, thumb:`img/pdp/${id}-${k}.jpg`, full:`img/pdp/${id}-${k}.jpg` }));
+  if(p.video) galItems.push({ type:"video", src:p.video });
+
   $("#galleryTitle").textContent = p.name;
   $("#galleryPrice").textContent = money(p.price);
   const oldEl = $("#galleryOld");
   oldEl.textContent = p.old ? money(p.old) : "";
   oldEl.style.display = p.old ? "" : "none";
 
-  // Birinci video (varsa), sonra şəkillər
-  galItems = [];
-  if(p.video) galItems.push({ type:"video", src:p.video });
-  (p.images || []).forEach(src => galItems.push({ type:"img", src }));
+  const card = $(".gallery-card");
+  const head = card.querySelector(".gallery-head");
+  if(!card.querySelector(".gp-body")){
+    card.classList.add("gp-card");
+    const body = document.createElement("div");
+    body.className = "gp-body";
+    card.insertBefore(body, card.querySelector(".gallery-foot"));
+  }
+  // Köhnə sabit sahələri sil (təkrar ID olmasın), yenisini qur
+  card.querySelectorAll(":scope > .gallery-main, :scope > .gallery-thumbs").forEach(el => el.remove());
+  const body = card.querySelector(".gp-body");
+  body.innerHTML = `
+    <div class="gp-top">
+      <div class="gp-media">
+        <div class="gallery-main">
+          <button class="g-nav" id="galPrev" aria-label="Əvvəlki şəkil">‹</button>
+          <img id="galleryImg" src="" alt="${p.name}" width="900" height="900" />
+          <video id="galleryVideo" playsinline controls muted preload="metadata" style="display:none;width:100%;height:100%;object-fit:contain"></video>
+          <button class="g-nav" id="galNext" aria-label="Növbəti şəkil">›</button>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs" role="tablist" aria-label="Məhsul şəkilləri"></div>
+      </div>
+      <div class="gp-info">
+        <span class="gp-cat">${x.category || "Pəncə seçimi"}</span>
+        <div class="gp-rating"><span aria-hidden="true">★</span> ${p.rating} <small>· ${p.reviews} rəy</small></div>
+        <div class="gp-price-row">
+          <b>${money(p.price)}</b>
+          ${p.old ? `<s>${money(p.old)}</s>` : ""}
+          ${disc >= 5 ? `<span class="off">−${disc}%</span>` : ""}
+        </div>
+        ${save ? `<div class="gp-save">${money(save)} qənaət edirsiniz</div>` : ""}
+        <p class="gp-lead">${(x.hook && x.hook.sub) ? x.hook.sub : p.desc}</p>
+        <ul class="gp-benefits">
+          ${(x.benefits || [p.desc]).map(b=>`<li><span class="tk">✓</span><span>${b}</span></li>`).join("")}
+        </ul>
+        ${on ? `
+        <div class="gp-offer" role="group" aria-label="Çoxlu alım təklifi">
+          <b class="gp-offer-t">🎁 Çox al — daha çox qənaət et (${CAMPAIGN.name})</b>
+          <div class="tier"><span>1 ədəd</span><span><b>${money(p.price)}</b></span></div>
+          <div class="tier"><span>2 ədəd — −${off2}%</span><span><b>${money(t2)}</b><s>${money(p.price*2)}</s></span></div>
+          <div class="tier best"><span>3 ədəd — −${off3}% (ən sərfəli)</span><span><b>${money(t3)}</b><s>${money(p.price*3)}</s></span></div>
+          <small>Aksiya ${CAMPAIGN.endsAt.toLocaleDateString("az-AZ", {day:"numeric", month:"long"})} tarixinə qədər. Endirim səbətdə avtomatik tətbiq olunur.</small>
+        </div>` : ""}
+        <div class="gp-delivery">
+          <span aria-hidden="true">📦</span>
+          <div><b>Çatdırılma: 12–30 iş günü</b><small>Trek nömrəsi ilə izlənir · ${money(FREE_SHIP_LIMIT)}-dən yuxarı pulsuz</small></div>
+        </div>
+        ${cross ? `<div class="pdp-cross gp-cross" style="margin:0 0 .9rem">
+            <img src="${cross.images && cross.images[0] ? cross.images[0] + "-sm.webp?v=" + ASSET_V : ""}" alt="${cross.name}" loading="lazy" />
+            <div><b>${cross.name}</b><small>${cross.desc}</small><button type="button" data-cross="${cross.id}">Bax — ${money(cross.price)} →</button></div>
+          </div>` : ""}
+        <div class="gp-buy">
+          <div class="qty" aria-label="Miqdar">
+            <button type="button" id="gpDec" aria-label="Azalt">−</button>
+            <span id="gpQty">1</span>
+            <button type="button" id="gpInc" aria-label="Artır">+</button>
+          </div>
+          <button class="btn btn-primary" type="button" id="gpAdd">Səbətə at — <span id="gpTotal">${money(p.price)}</span></button>
+        </div>
+        <div class="gp-pay">
+          <span>🔒 Təhlükəsiz ödəniş</span><span>Bank və ya kart</span><span>Trek nömrəsi</span><span>14 gün qaytarma</span>
+        </div>
+      </div>
+    </div>
 
+    <div class="gp-sections">
+      <div class="gp-block">
+        <h3>Niyə bu model?</h3>
+        <div class="gp-why">${x.why || p.desc}</div>
+      </div>
+
+      <div class="gp-block">
+        <h3>Necə işləyir?</h3>
+        <p class="sub">Üç sadə addım — niyə işlədiyini görün.</p>
+        <div class="gp-steps">
+          ${(x.steps || []).map((s,i)=>`<div class="gp-step"><span class="n">${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></div>`).join("")}
+        </div>
+      </div>
+
+      <div class="gp-block">
+        <h3>Adi həll vs Pəncə</h3>
+        <p class="sub">Eyni ehtiyac — fərqli nəticə.</p>
+        <img class="gp-img" src="img/pdp/${id}-ferq.jpg" alt="Müqayisə" loading="lazy" width="1200" height="1200" />
+      </div>
+
+      <div class="gp-block">
+        <h3>Zamanla nə dəyişir?</h3>
+        <p class="sub">Kiçik addımlar — nəzərəçarpacaq nəticə.</p>
+        <ol class="gp-tl">
+          ${(x.timeline || []).map(t=>`<li><span class="d">${t[0]}</span><p>${t[1]}</p></li>`).join("")}
+        </ol>
+      </div>
+
+      <div class="gp-block">
+        <h3>Zəmanət</h3>
+        <div class="gp-guar"><span class="ic" aria-hidden="true">🛡️</span><div><b>14 gün qaytarma zəmanəti</b><br>${x.guarantee || "Məhsul təsvirə uyğun deyilsə və ya zədəli gəlibsə — 14 gün ərzində əvəz edirik və ya pulu qaytarırıq."}</div></div>
+      </div>
+
+      <div class="gp-block">
+        <h3>Müştəri rəyləri</h3>
+        <div class="gp-rev">
+          <div class="who"><span class="avatar">${(p.name || "P")[0]}</span><div><b>Pəncə müştərisi</b><small>${p.reviews} rəy · ${p.rating} ★ orta reytinq</small></div></div>
+          <p>«${p.desc}» — ${p.name} barədə müştərilərimizin fikri: keyfiyyətli, tez çatdırılan və təsvirə uyğun məhsul.</p>
+        </div>
+      </div>
+
+      <div class="gp-block">
+        <h3>Tez-tez verilən suallar</h3>
+        <p class="sub">Sifarişdən əvvəl ən çox verilən suallar.</p>
+        <div class="gp-faq">
+          ${(x.faq || []).map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
+        </div>
+      </div>
+    </div>`;
+
+  // Köhnə footer-i yenilə
+  $("#galleryAdd").textContent = "Səbətə at";
   $("#galleryThumbs").innerHTML = galItems.map((it, i) => `
     <button class="g-thumb" role="tab" data-thumb="${i}"
-            aria-selected="${i === 0}" aria-label="${it.type==="video" ? "Video" : "Şəkil " + i}">
+            aria-selected="${i === 0}" aria-label="${it.type==="video" ? "Video" : "Şəkil " + (i + 1)}">
       ${it.type === "video"
         ? `<span class="g-vid" aria-hidden="true">▶</span>`
-        : `<img src="${it.src}-sm.webp?v=${ASSET_V}" width="400" height="400" alt="" loading="lazy" />`}
+        : `<img src="${it.thumb}" width="400" height="400" alt="" loading="lazy" />`}
     </button>`).join("");
 
   showGalleryImage(0);
+
+  let gpQty = 1;
+  const updateGpQty = () => {
+    $("#gpQty").textContent = gpQty;
+    $("#gpTotal").textContent = money(gpTierPrice(p.price, gpQty));
+    $("#galleryPrice").textContent = money(gpTierPrice(p.price, gpQty));
+  };
+  $("#gpInc").addEventListener("click", ()=>{ gpQty = Math.min(10, gpQty + 1); updateGpQty(); });
+  $("#gpDec").addEventListener("click", ()=>{ gpQty = Math.max(1, gpQty - 1); updateGpQty(); });
+  $("#gpAdd").addEventListener("click", ()=>{
+    cart[id] = (cart[id] || 0) + gpQty;
+    saveCart(); renderCart(); closeGallery(); openCart();
+  });
+  const crossBtn = body.querySelector("[data-cross]");
+  if(crossBtn) crossBtn.addEventListener("click", ()=>{ closeGallery(); openGallery(crossBtn.dataset.cross); });
+  const footAdd = $("#galleryAdd");
+  footAdd.onclick = ()=>{
+    cart[id] = (cart[id] || 0) + gpQty;
+    saveCart(); renderCart(); closeGallery(); openCart();
+  };
 
   galleryEl.classList.add("open");
   galleryEl.setAttribute("aria-hidden","false");
   overlay.hidden = false;
   requestAnimationFrame(()=>overlay.classList.add("open"));
   document.body.classList.add("lock");
+  body.closest(".gallery-card").scrollTop = 0;
   $("#closeGallery").focus();
 }
 
@@ -1327,23 +1567,22 @@ function showGalleryImage(i){
   if(it.type === "video"){
     img.style.display = "none";
     vid.style.display = "block";
-    if(vid.getAttribute("src") !== it.src){
-      vid.src = it.src;
-    }
+    if(vid.getAttribute("src") !== it.src) vid.src = it.src;
     vid.play().catch(()=>{});
   } else {
     vid.pause();
     vid.style.display = "none";
     img.style.display = "";
-    img.src = `${it.src}.webp?v=${ASSET_V}`;
-    img.alt = `${galProduct.name} — şəkil ${galIndex}`;
+    img.src = it.full || `${it.src}.webp?v=${ASSET_V}`;
+    img.alt = `${galProduct.name} — şəkil ${galIndex + 1}`;
   }
 
   $$("#galleryThumbs .g-thumb").forEach((t, idx)=>{
     t.setAttribute("aria-selected", String(idx === galIndex));
   });
-  $("#galPrev").disabled = galItems.length < 2;
-  $("#galNext").disabled = galItems.length < 2;
+  const prev = $("#galPrev"), next = $("#galNext");
+  if(prev) prev.disabled = galItems.length < 2;
+  if(next) next.disabled = galItems.length < 2;
 }
 
 function closeGallery(){
@@ -1354,6 +1593,8 @@ function closeGallery(){
     document.body.classList.remove("lock");
     setTimeout(()=>{ overlay.hidden = true; }, 260);
   }
+  const vid = $("#galleryVideo");
+  if(vid) vid.pause();
   galProduct = null;
   galLastFocus && galLastFocus.focus();
 }
@@ -1366,18 +1607,10 @@ document.addEventListener("click", (e)=>{
 });
 
 $("#closeGallery").addEventListener("click", closeGallery);
-$("#galPrev").addEventListener("click", ()=> showGalleryImage(galIndex - 1));
-$("#galNext").addEventListener("click", ()=> showGalleryImage(galIndex + 1));
-$("#galleryAdd").addEventListener("click", ()=>{
-  if(!galProduct) return;
-  const id = galProduct.id;
-  closeGallery();
-  addToCart(id);
-});
 
-// Klaviatura
 document.addEventListener("keydown", (e)=>{
   if(!galleryEl.classList.contains("open")) return;
+  if(e.target.closest("details, input, textarea, select")) return;
   if(e.key === "ArrowLeft"){ e.preventDefault(); showGalleryImage(galIndex - 1); }
   else if(e.key === "ArrowRight"){ e.preventDefault(); showGalleryImage(galIndex + 1); }
   else if(e.key === "Escape"){ closeGallery(); }
@@ -1386,9 +1619,9 @@ document.addEventListener("keydown", (e)=>{
 
 // Svayp (mobil)
 let touchX = null;
-$(".gallery-main").addEventListener("touchstart", (e)=>{ touchX = e.touches[0].clientX; }, {passive:true});
-$(".gallery-main").addEventListener("touchend", (e)=>{
-  if(touchX === null) return;
+galleryEl.addEventListener("touchstart", (e)=>{ touchX = e.touches[0].clientX; }, {passive:true});
+galleryEl.addEventListener("touchend", (e)=>{
+  if(touchX === null || !e.target.closest(".gallery-main")){ touchX = null; return; }
   const dx = e.changedTouches[0].clientX - touchX;
   if(Math.abs(dx) > 45) showGalleryImage(galIndex + (dx < 0 ? 1 : -1));
   touchX = null;
@@ -1442,6 +1675,12 @@ $("#scBtn").addEventListener("click", openCart);
 renderProducts();
 renderCart();
 syncCatalog();
+
+// Reklam linki birbaşa məhsula: /?p=fountain (video: reklamı ana səhifəyə deyil, məhsula ver)
+(function(){
+  const pid = new URLSearchParams(location.search).get("p");
+  if(pid && byId(pid)) setTimeout(()=>openGallery(pid), 350);
+})();
 if(location.search.includes("checkout=cancelled")){
   setTimeout(()=>toast("Ödəniş ləğv edildi. Səbətiniz qorunub."), 400);
 }
